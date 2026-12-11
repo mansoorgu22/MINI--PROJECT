@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Centre Monitoring Dashboard | AI Training Centre Monitor</title>
+    <link rel="stylesheet" href="style.css?v=3.8">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="erp-theme.css?v=3.8">
+    <link rel="stylesheet" href="erp-futuristic.css?v=3.8">
+    <script src="erp-core.js?v=20261129n"></script>
+    <script src="erp-3d-effects.js?v=3.8"></script>
+    <style>
+        .centre-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .centre-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .centre-card:hover {
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary);
+        }
+
+        .centre-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .centre-card-header h3 {
+            font-size: 15px;
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+
+        .centre-card-header span {
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        .centre-card-metrics {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            background: var(--bg-main);
+            padding: 12px;
+            border-radius: var(--radius-sm);
+        }
+
+        .centre-metric-item p {
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        .centre-metric-item strong {
+            font-size: 16px;
+            color: var(--text-primary);
+        }
+
+        .live-ticker {
+            background: #0f172a;
+            color: white;
+            padding: 12px 18px;
+            border-radius: var(--radius-md);
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .pulse-dot {
+            width: 10px;
+            height: 10px;
+            background: #22c55e;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #22c55e;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+        }
+
+        @media (max-width: 1100px) {
+            .centre-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 600px) {
+            .centre-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard" id="dashboardShell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- ============================================
+         PREMIUM DARK NAVY SIDEBAR
+         ============================================ -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+
+        <!-- Brand -->
+        <div class="sidebar-top">
+            <div class="logo">
+                <div class="logo-mark">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div class="logo-text-group">
+                    <span class="logo-title" id="sidebarSchoolName">AI-Based Real-Time Monitoring</span>
+                    <span class="logo-subtitle">of Training Centres</span>
+                </div>
+            </div>
+            <button type="button" id="sidebarToggle" class="sidebar-toggle" title="Collapse Sidebar" aria-label="Toggle Sidebar">
+                <i class="fa-solid fa-angles-left"></i>
+            </button>
+        </div>
+
+        <!-- Navigation -->
+        <nav>
+            <div class="nav-section-label">Core Management</div>
+            <ul>
+                <li>
+                    <a href="index.html" title="Executive Dashboard">
+                        <i class="fa-solid fa-gauge-high"></i>
+                        <span class="nav-label">Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="student.html" title="Student Directory &amp; Admissions">
+                        <i class="fa-solid fa-user-graduate"></i>
+                        <span class="nav-label">Students</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="fees.html" title="Fee Management &amp; Receipts">
+                        <i class="fa-solid fa-file-invoice-dollar"></i>
+                        <span class="nav-label">Fee Management</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="academics.html" title="Teachers, Classes &amp; Academics">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                        <span class="nav-label">Academics</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="nav-section-label">AI Attendance &amp; Monitoring</div>
+            <ul>
+                <li>
+                    <a href="attendance.html" title="AI Face Recognition Terminal">
+                        <i class="fa-solid fa-camera"></i>
+                        <span class="nav-label">Face Recognition</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="attendance-manage.html" title="Attendance Logs &amp; Overrides">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                        <span class="nav-label">Manage Attendance</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="infrastructure.html" title="Infrastructure &amp; Assets">
+                        <i class="fa-solid fa-building-shield"></i>
+                        <span class="nav-label">Infrastructure</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="live-monitoring.html" class="active" title="Live Centre Monitoring">
+                        <i class="fa-solid fa-tower-broadcast"></i>
+                        <span class="nav-label">Live Monitoring</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="nav-section-label">Analytics &amp; System</div>
+            <ul>
+                <li>
+                    <a href="reports.html" title="Reports &amp; Exports">
+                        <i class="fa-solid fa-chart-bar"></i>
+                        <span class="nav-label">Reports &amp; Analytics</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="notifications.html" title="Important Notifications">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="nav-label">Notifications</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="settings.html" title="Centre Settings &amp; Access Control">
+                        <i class="fa-solid fa-sliders"></i>
+                        <span class="nav-label">Settings &amp; RBAC</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Footer -->
+        <div class="sidebar-footer">
+            <div class="sidebar-ai-badge">
+                <span class="pulse-dot"></span>
+                <span class="nav-label">Centralized Data Active</span>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- ============================================
+         MAIN WORKSPACE
+         ============================================ -->
+    <main class="main-content">
+
+        <!-- ——— Topbar ——— -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Open Navigation">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="page-heading-group">
+                    <span class="breadcrumb-trail">
+                        <i class="fa-solid fa-house" style="font-size:10px;"></i>
+                        <span>/</span>
+                        AI Centre Monitor
+                        <span>/</span>
+                        AI Attendance &amp; Monitoring
+                    </span>
+                    <h1>Live Centre Monitoring Dashboard</h1>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <!-- MongoDB Database Connection Status (Live Monitoring Exclusive) -->
+                <div class="db-status-badge online" id="dbStatusBadge" title="Primary Database: MongoDB (Active)">
+                    <i class="fa-solid fa-database"></i> <span>MongoDB: Connected</span>
+                </div>
+
+                <!-- AI System Status -->
+                <div class="ai-status-pill" title="Live Centre Telemetry Active">
+                    <span class="pulse-dot"></span>
+                    <span id="aiTelemetryStatus">Telemetry Live</span>
+                </div>
+
+                <!-- Live Clock -->
+                <div class="live-clock" title="Local Date &amp; Time">
+                    <i class="fa-regular fa-clock" style="font-size:12px;"></i>
+                    <span id="liveClock">--:--:--</span>
+                </div>
+
+                <!-- Dark Mode Toggle -->
+                <button type="button" id="themeToggle" class="icon-btn" title="Toggle Theme" aria-label="Toggle Dark Mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                
+                <!-- Notifications Bell -->
+                <a href="notifications.html" class="icon-btn notif-btn" title="Notifications" aria-label="Notifications" style="text-decoration:none;">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notif-badge" id="topbarNotifBadge">0</span>
+                </a>
+
+                <!-- User Profile Dropdown -->
+                <div class="user-menu-wrapper">
+                    <button type="button" id="userMenuBtn" class="user-profile-btn" aria-expanded="false" aria-haspopup="true">
+                        <span class="user-avatar" id="topbarUserAvatar">AD</span>
+                        <span class="user-name-label" id="topbarUserRoleLabel">Admin</span>
+                        <i class="fa-solid fa-chevron-down chevron-icon"></i>
+                    </button>
+                    <div id="userMenuDropdown" class="user-dropdown" hidden role="menu">
+                        <div class="user-dropdown-header">
+                            <strong id="dropdownUserName">System Administrator</strong>
+                            <span id="dropdownUserRole">Access Role: Admin</span>
+                        </div>
+                        <a href="student.html"><i class="fa-solid fa-user-graduate"></i> Student Management</a>
+                        <a href="fees.html"><i class="fa-solid fa-file-invoice-dollar"></i> Fee Management</a>
+                        <a href="attendance.html"><i class="fa-solid fa-camera"></i> Face Recognition</a>
+                        <a href="academics.html"><i class="fa-solid fa-chalkboard-user"></i> Academics</a>
+                        <a href="settings.html"><i class="fa-solid fa-sliders"></i> Settings &amp; RBAC</a>
+                        <div class="dropdown-divider"></div>
+                        <a href="login.html" class="dropdown-logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Sign Out</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Live Status Ticker & AI Telemetry Strip -->
+        <div class="live-radar-strip holo-border-glow">
+            <div class="live-radar-visual">
+                <div class="radar-ring-icon"><i class="fa-solid fa-satellite-dish"></i></div>
+                <div>
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <span class="pulse-dot"></span>
+                        <strong style="font-size: 12.5px; letter-spacing: 0.04em; color: #22d3ee;">LIVE TELEMETRY STREAM</strong>
+                    </div>
+                    <span id="liveTickerText" style="font-size: 13px; color:#cbd5e1; display:block; margin-top:2px;">Monitoring training centres &amp; biometric terminals in real-time...</span>
+                </div>
+            </div>
+            <div class="live-radar-chips">
+                <span class="live-radar-chip"><i class="fa-solid fa-microchip"></i> AI Engine: <strong>ACTIVE</strong></span>
+                <span class="live-radar-chip"><i class="fa-solid fa-network-wired"></i> Active Nodes: <strong id="radarActiveCentres">0</strong></span>
+                <span class="live-radar-chip"><i class="fa-solid fa-signal"></i> Presence Rate: <strong id="radarPresentRate">0%</strong></span>
+            </div>
+        </div>
+
+        <!-- Centre Monitoring KPI Stats Cards (7 Metrics) -->
+        <section class="stats" style="grid-template-columns: repeat(4, 1fr); margin-bottom: 20px;">
+            <div class="stat-card">
+                <div class="stat-icon blue"><i class="fa-solid fa-building-columns"></i></div>
+                <p>Total Centres</p>
+                <h2 id="totalCentresCount">1</h2>
+                <span>Registered training centre</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green"><i class="fa-solid fa-circle-check"></i></div>
+                <p>Active Centres</p>
+                <h2 id="activeCentresCount">1</h2>
+                <span class="good">Operational</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange" style="background:#fee2e2; color:#dc2626;"><i class="fa-solid fa-circle-pause"></i></div>
+                <p>Inactive Centres</p>
+                <h2 id="inactiveCentresCount">0</h2>
+                <span style="color:#dc2626;">Maintenance</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon purple"><i class="fa-solid fa-users"></i></div>
+                <p>Total Students</p>
+                <h2 id="totalStudentsCount">0</h2>
+                <span>Registered students</span>
+            </div>
+        </section>
+
+        <!-- Secondary Attendance KPI Row -->
+        <section class="stats" style="grid-template-columns: repeat(3, 1fr); margin-bottom: 25px;">
+            <div class="stat-card">
+                <div class="stat-icon green"><i class="fa-solid fa-user-check"></i></div>
+                <p>Present Today</p>
+                <h2 id="presentStudentsCount">0</h2>
+                <span id="presentRatioText">0% attendance</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange"><i class="fa-solid fa-user-xmark"></i></div>
+                <p>Absent Today</p>
+                <h2 id="absentStudentsCount">0</h2>
+                <span>Pending check-in</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon blue"><i class="fa-solid fa-chart-pie"></i></div>
+                <p>Overall Attendance Rate</p>
+                <h2 id="attendancePercentVal">0%</h2>
+                <span>Real-time aggregate</span>
+            </div>
+        </section>
+
+        <!-- Section: Centre-wise Monitoring Cards -->
+        <div class="page-header">
+            <div class="page-header-title">
+                <h2>Centre-Wise Telemetry &amp; Status</h2>
+                <p>Live progress, present/absent counts and last attendance timestamp per centre</p>
+            </div>
+            <div>
+                <button class="btn btn-outline" onclick="refreshLiveMonitoring()">
+                    <i class="fa-solid fa-rotate"></i> Refresh Now
+                </button>
+            </div>
+        </div>
+
+        <div class="centre-grid" id="centreCardsContainer">
+            <!-- Populated dynamically by live-monitoring.js -->
+        </div>
+
+        <!-- Section: Live Attendance Records Table with Real-time Filters -->
+        <div class="page-header">
+            <div class="page-header-title">
+                <h2>Today's Live Attendance Stream</h2>
+                <p>Actual face recognition logs synchronized instantly from attendance stations</p>
+            </div>
+        </div>
+
+        <!-- Monitoring Filters Bar -->
+        <div class="filter-bar">
+            <div class="filter-group">
+                <label>Select Centre</label>
+                <select id="monFilterCentre" class="filter-control" onchange="renderLiveRecordsTable()">
+                    <option value="">All Centres</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label>Select Date</label>
+                <input type="date" id="monFilterDate" class="filter-control" onchange="renderLiveRecordsTable()">
+            </div>
+
+            <div class="filter-group">
+                <label>Filter Status</label>
+                <select id="monFilterStatus" class="filter-control" onchange="renderLiveRecordsTable()">
+                    <option value="">All (Present &amp; Absent)</option>
+                    <option value="Present">Present Only</option>
+                    <option value="Absent">Absent Only</option>
+                </select>
+            </div>
+
+            <div class="filter-group" style="flex: 2;">
+                <label>Search Student</label>
+                <input type="text" id="monSearchStudent" class="filter-control" placeholder="Search by student name or ID..." oninput="renderLiveRecordsTable()">
+            </div>
+        </div>
+
+        <!-- Records Table -->
+        <div class="table-responsive">
+            <table class="erp-table">
+                <thead>
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Student Name</th>
+                        <th>Centre Name</th>
+                        <th>Date</th>
+                        <th>Scan Time</th>
+                        <th>Attendance Status</th>
+                        <th>Verification Method</th>
+                    </tr>
+                </thead>
+                <tbody id="liveRecordsTableBody">
+                    <!-- Populated dynamically by live-monitoring.js -->
+                </tbody>
+            </table>
+        </div>
+
+        <footer>
+            &copy; 2026 AI Training Centre Monitoring System - Live Monitoring Module.
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="live-monitoring.js"></script>
+
+</body>
+</html>

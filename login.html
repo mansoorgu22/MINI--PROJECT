@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | AI Training Centre Monitor (PS-95)</title>
+    <link rel="stylesheet" href="login.css?v=20261129a">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="erp-core.js?v=20261129n"></script>
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <!-- Left Section -->
+    <div class="login-left">
+
+        <div class="brand">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <h2>AI Centre Monitor</h2>
+        </div>
+
+        <div class="welcome-text">
+
+            <h1>AI-Based Real-Time Monitoring of Training Centres</h1>
+
+            <p>
+                Monitor trainee attendance, manage training centres
+                and maintain infrastructure compliance using AI.
+            </p>
+
+            <div class="features">
+
+                <div>
+                    <i class="fa-solid fa-user-check"></i>
+                    <span>Smart Biometric Attendance</span>
+                </div>
+
+                <div>
+                    <i class="fa-solid fa-building"></i>
+                    <span>Infrastructure &amp; Lab Monitoring</span>
+                </div>
+
+                <div>
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Real-Time Analytics &amp; Reports</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <p class="copyright">
+            &copy; 2026 AI Training Centre Monitor. All Rights Reserved.
+        </p>
+
+    </div>
+
+    <!-- Right Section -->
+    <div class="login-right">
+
+        <div class="login-box">
+
+            <div class="login-icon">
+                <i class="fa-solid fa-user-shield"></i>
+            </div>
+
+            <h2>Admin Login</h2>
+
+            <p class="subtitle">
+                Welcome back! Please login to your ERP account.
+            </p>
+
+            <form id="loginForm" autocomplete="off">
+
+                <div id="initialSetupBanner" class="setup-banner" hidden>
+                    <span><i class="fa-solid fa-triangle-exclamation"></i> No user accounts exist yet.</span>
+                    <button type="button" id="openInitialSetupBtn" class="setup-link-btn">Create First Super Admin</button>
+                </div>
+
+                <label for="username">Username or Email</label>
+
+                <div class="input-box">
+                    <i class="fa-solid fa-user"></i>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        autocomplete="username"
+                        placeholder="Enter your username or email"
+                        required>
+                </div>
+
+                <label for="password">Password</label>
+
+                <div class="input-box">
+                    <i class="fa-solid fa-lock"></i>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        autocomplete="current-password"
+                        placeholder="Enter your password"
+                        required>
+                    <i class="fa-solid fa-eye toggle-password"
+                       id="togglePassword"
+                       title="Show / Hide Password"></i>
+                </div>
+
+                <div class="options">
+                    <label class="remember">
+                        <input type="checkbox" id="remember">
+                        Remember Me
+                    </label>
+
+                    <a href="#" id="forgotPassword">
+                        Forgot Password?
+                    </a>
+                </div>
+
+                <button type="submit" id="loginBtn" class="login-btn">
+                    Login
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+                <p id="message" role="status" aria-live="polite"></p>
+
+            </form>
+
+            <div class="security">
+                <i class="fa-solid fa-shield-halved"></i>
+                Secure Admin Access
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Email OTP Password Recovery Modal -->
+<div class="auth-modal-backdrop" id="forgotPasswordModal" hidden aria-modal="true" role="dialog" aria-labelledby="recoveryModalTitle">
+    <div class="auth-modal">
+        <div class="auth-modal-header">
+            <h3 id="recoveryModalTitle"><i class="fa-solid fa-key"></i> Password Recovery</h3>
+            <button type="button" class="auth-modal-close" id="closeForgotModal" aria-label="Close">&times;</button>
+        </div>
+
+        <!-- 4-Step Progress Indicator -->
+        <div class="otp-stepper" id="otpStepper" aria-label="Recovery steps">
+            <div class="otp-step active" data-step="1"><span class="otp-step-num">1</span><span class="otp-step-lbl">Account</span></div>
+            <div class="otp-step-line"></div>
+            <div class="otp-step" data-step="2"><span class="otp-step-num">2</span><span class="otp-step-lbl">Verify OTP</span></div>
+            <div class="otp-step-line"></div>
+            <div class="otp-step" data-step="3"><span class="otp-step-num">3</span><span class="otp-step-lbl">Password</span></div>
+            <div class="otp-step-line"></div>
+            <div class="otp-step" data-step="4"><span class="otp-step-num">4</span><span class="otp-step-lbl">Done</span></div>
+        </div>
+
+        <!-- Step 1: Enter Registered Email or Mobile Number -->
+        <div id="otpStep1" class="auth-step-pane">
+            <p class="auth-modal-note">
+                Enter your registered email address or mobile number to receive a 6-digit verification code (valid for 5 minutes).
+            </p>
+            <form id="fpSendOtpForm" autocomplete="off">
+                <label for="fpContact">Registered Email or Mobile Number</label>
+                <div class="input-box">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="text" id="fpContact" autocomplete="off" placeholder="Enter registered email or mobile number" required>
+                </div>
+                <button type="submit" id="fpSendOtpBtn" class="login-btn">
+                    Send OTP
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+                <p id="fpStep1Msg" class="modal-msg" role="status" aria-live="polite"></p>
+            </form>
+        </div>
+
+        <!-- Step 2: Dedicated OTP Verification Screen -->
+        <div id="otpStep2" class="auth-step-pane" hidden>
+            <p class="auth-modal-note" id="fpOtpSentNote">
+                Enter the 6-digit verification code (expires in 5 minutes, maximum 5 attempts).
+            </p>
+
+            <!-- DEMO MODE OTP Box (strictly displayed ONLY when backend runs in non-production demo mode) -->
+            <div id="fpDemoOtpBanner" class="demo-otp-box" hidden>
+                <div class="demo-otp-head">
+                    <span class="demo-mode-badge">DEMO MODE</span>
+                    <span>Development Preview (disabled in production)</span>
+                </div>
+                <div class="demo-otp-code-row">
+                    <span>Generated OTP: <strong id="fpDemoOtpValue">------</strong></span>
+                    <button type="button" id="fpCopyOtpBtn" class="demo-copy-btn">Fill Code</button>
+                </div>
+            </div>
+
+            <form id="fpVerifyOtpForm" autocomplete="off">
+                <label for="fpOtpCode">6-Digit OTP Verification Code</label>
+                <div class="input-box otp-input-box">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <input
+                        type="text"
+                        id="fpOtpCode"
+                        class="otp-code-input"
+                        inputmode="numeric"
+                        pattern="[0-9]{6}"
+                        maxlength="6"
+                        autocomplete="one-time-code"
+                        placeholder="000000"
+                        required>
+                </div>
+
+                <button type="submit" id="fpVerifyOtpBtn" class="login-btn">
+                    Verify OTP
+                    <i class="fa-solid fa-circle-check"></i>
+                </button>
+
+                <div class="otp-secondary-actions">
+                    <button type="button" id="fpResendOtpBtn" class="otp-text-btn" disabled>Resend OTP (30s)</button>
+                    <button type="button" id="fpChangeEmailBtn" class="otp-text-btn">Change Email / Mobile</button>
+                </div>
+
+                <p id="fpStep2Msg" class="modal-msg" role="status" aria-live="polite"></p>
+            </form>
+        </div>
+
+        <!-- Step 3: Set New Password (revealed ONLY after OTP verification) -->
+        <div id="otpStep3" class="auth-step-pane" hidden>
+            <p class="auth-modal-note">
+                OTP verified. Create a strong new password (minimum 8 characters, including letters and numbers).
+            </p>
+            <form id="fpResetPasswordForm">
+                <label for="rpNewPassword">New Password</label>
+                <div class="input-box">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="rpNewPassword" autocomplete="new-password" placeholder="Minimum 8 chars (letters + numbers)" required>
+                    <i class="fa-solid fa-eye toggle-password" id="toggleResetNewPassword" title="Show / Hide Password"></i>
+                </div>
+
+                <label for="rpConfirmPassword">Confirm New Password</label>
+                <div class="input-box">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="rpConfirmPassword" autocomplete="new-password" placeholder="Re-enter new password" required>
+                    <i class="fa-solid fa-eye toggle-password" id="toggleResetConfirmPassword" title="Show / Hide Password"></i>
+                </div>
+
+                <button type="submit" id="fpResetBtn" class="login-btn">
+                    Reset Password
+                    <i class="fa-solid fa-check"></i>
+                </button>
+                <p id="fpStep3Msg" class="modal-msg" role="status" aria-live="polite"></p>
+            </form>
+        </div>
+
+        <!-- Step 4: Password Reset Successful -->
+        <div id="otpStep4" class="auth-step-pane otp-success-pane" hidden>
+            <div class="otp-success-icon">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h4>Password Reset Successful</h4>
+            <p class="auth-modal-note">
+                Your password has been updated securely and previous sessions have been signed out. You can now log in with your new password.
+            </p>
+            <button type="button" id="fpBackToLoginBtn" class="login-btn">
+                Return to Login
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- One-Time Initial Super Admin Setup Modal (locked once any user exists) -->
+<div class="auth-modal-backdrop" id="initialSetupModal" hidden aria-modal="true" role="dialog">
+    <div class="auth-modal">
+        <div class="auth-modal-header">
+            <h3><i class="fa-solid fa-user-plus"></i> Initial Super Admin Setup</h3>
+            <button type="button" class="auth-modal-close" id="closeSetupModal" aria-label="Close">&times;</button>
+        </div>
+        <p class="auth-modal-note">
+            Create the first Super Administrator account in MongoDB. This bootstrap option locks permanently after the first user is created.
+        </p>
+        <form id="initialSetupForm">
+            <label for="setupName">Full Name</label>
+            <div class="input-box">
+                <i class="fa-solid fa-id-card"></i>
+                <input type="text" id="setupName" placeholder="e.g. Rajesh Kumar" required>
+            </div>
+
+            <label for="setupUsername">Username</label>
+            <div class="input-box">
+                <i class="fa-solid fa-user"></i>
+                <input type="text" id="setupUsername" placeholder="e.g. superadmin" required>
+            </div>
+
+            <label for="setupEmail">Email Address</label>
+            <div class="input-box">
+                <i class="fa-solid fa-envelope"></i>
+                <input type="email" id="setupEmail" placeholder="admin@trainingcentre.org" required>
+            </div>
+
+            <label for="setupPassword">Password</label>
+            <div class="input-box">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="setupPassword" placeholder="Min 8 chars, letter + number" required>
+            </div>
+
+            <button type="submit" id="setupSubmitBtn" class="login-btn">Create Super Admin</button>
+            <p id="setupMsg" class="modal-msg"></p>
+        </form>
+    </div>
+</div>
+
+<script src="erp-3d-effects.js?v=3.8"></script>
+<script src="login.js?v=20261126c"></script>
+
+</body>
+</html>

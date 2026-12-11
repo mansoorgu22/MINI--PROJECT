@@ -1,0 +1,991 @@
+/* ==========================================================
+   AI TRAINING CENTRE MONITOR - FUTURISTIC 3D & GLASSMORPHISM LAYER
+   File: erp-futuristic.css
+   Enhances existing ERP styling with deep-navy + cyan futuristic
+   surfaces, 3D hover depth, ambient particles, and digital twin UI.
+   Compatible with both Dark (default) and Light themes.
+   ========================================================== */
+
+:root {
+    --holo-cyan: #22d3ee;
+    --holo-cyan-strong: #06b6d4;
+    --holo-blue: #3b82f6;
+    --holo-emerald: #10b981;
+    --holo-amber: #f59e0b;
+    --holo-glow-cyan: rgba(34, 211, 238, 0.24);
+    --holo-glow-blue: rgba(59, 130, 246, 0.24);
+}
+
+/* ---------- Ambient Background Canvas ---------- */
+#erpAmbientCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.22;
+    transition: opacity 0.4s ease;
+}
+
+body.dark-theme #erpAmbientCanvas {
+    opacity: 0.65;
+}
+
+.dashboard {
+    position: relative;
+    z-index: 1;
+}
+
+/* Prevent flex-column shrinkage from crushing welcome banner or sections */
+.main-content > * {
+    flex-shrink: 0;
+}
+
+/* Subtle page fade entrance without creating transform containing blocks */
+@keyframes erpMainEnter {
+    from {
+        opacity: 0.72;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.main-content > section,
+.main-content > .erp-section,
+.main-content > .filter-bar,
+.main-content > .stats-primary,
+.main-content > .stats-secondary {
+    animation: erpMainEnter 0.36s ease-out both;
+}
+
+#faceOverlay {
+    z-index: 3 !important;
+}
+
+/* ==========================================================
+   DARK FUTURISTIC GLASSMORPHISM OVERRIDES
+   ========================================================== */
+body.dark-theme {
+    background-color: #030712 !important;
+    background-image:
+        radial-gradient(ellipse 75% 45% at 18% 6%, rgba(6, 182, 212, 0.12), transparent 62%),
+        radial-gradient(ellipse 65% 42% at 88% 82%, rgba(37, 99, 235, 0.12), transparent 65%),
+        linear-gradient(180deg, #040814 0%, #070e20 55%, #050a16 100%) !important;
+    color: #e2e8f0;
+    --bg-main: #040814;
+    --bg-page: #040814;
+    --bg-surface: rgba(12, 20, 40, 0.78);
+    --bg-card: rgba(12, 20, 40, 0.78);
+    --bg-panel: rgba(12, 20, 40, 0.78);
+    --bg-muted: rgba(17, 29, 54, 0.78);
+    --border-color: rgba(56, 189, 248, 0.16);
+    --border-default: rgba(56, 189, 248, 0.16);
+    --border-strong: rgba(34, 211, 238, 0.35);
+    --erp-surface: rgba(12, 20, 40, 0.82);
+    --erp-surface-muted: rgba(17, 29, 54, 0.78);
+    --erp-border: rgba(56, 189, 248, 0.18);
+    --erp-slate-900: #f1f5f9;
+    --erp-slate-700: #cbd5e1;
+    --erp-slate-600: #94a3b8;
+    --erp-slate-500: #94a3b8;
+}
+
+body.dark-theme .sidebar {
+    background: linear-gradient(180deg, rgba(6, 11, 25, 0.94) 0%, rgba(7, 14, 32, 0.96) 100%) !important;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-right: 1px solid rgba(56, 189, 248, 0.16);
+    box-shadow: 6px 0 32px rgba(2, 6, 23, 0.65);
+}
+
+body.dark-theme .sidebar nav ul li a.active,
+body.dark-theme .sidebar > a.active {
+    background: linear-gradient(90deg, rgba(34, 211, 238, 0.18) 0%, rgba(37, 99, 235, 0.14) 100%) !important;
+    border: 1px solid rgba(34, 211, 238, 0.28);
+    box-shadow: 0 4px 18px rgba(6, 182, 212, 0.14);
+    color: #f8fafc !important;
+}
+
+body.dark-theme .topbar {
+    background: rgba(8, 14, 30, 0.76) !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.16) !important;
+    box-shadow: 0 8px 30px rgba(2, 6, 23, 0.45);
+}
+
+body.dark-theme .stat-card,
+body.dark-theme .panel,
+body.dark-theme .erp-card,
+body.dark-theme .centre-card,
+body.dark-theme .shortcut-card,
+body.dark-theme .filter-bar,
+body.dark-theme .notif-card,
+body.dark-theme .compliance-card,
+body.dark-theme .infra-card {
+    background: linear-gradient(155deg, rgba(13, 23, 46, 0.84) 0%, rgba(8, 15, 32, 0.88) 100%) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(56, 189, 248, 0.16) !important;
+    box-shadow: 0 10px 30px -10px rgba(2, 6, 23, 0.75), inset 0 1px 0 rgba(148, 163, 184, 0.08);
+}
+
+body.dark-theme .modal-content {
+    background: linear-gradient(160deg, rgba(12, 22, 44, 0.96) 0%, rgba(8, 15, 32, 0.98) 100%) !important;
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(56, 189, 248, 0.24) !important;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 36px rgba(6, 182, 212, 0.12);
+}
+
+/* Form controls inside dark glass panels */
+body.dark-theme input:not([type="checkbox"]):not([type="radio"]),
+body.dark-theme select,
+body.dark-theme textarea {
+    background-color: rgba(15, 23, 42, 0.85);
+    color: #f1f5f9;
+    border-color: rgba(56, 189, 248, 0.22);
+}
+
+body.dark-theme input:not([type="checkbox"]):not([type="radio"]):focus,
+body.dark-theme select:focus,
+body.dark-theme textarea:focus {
+    border-color: #22d3ee;
+    box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.16);
+}
+
+body.dark-theme table thead th {
+    background: rgba(15, 27, 52, 0.9) !important;
+    color: #94a3b8 !important;
+    border-bottom-color: rgba(56, 189, 248, 0.2) !important;
+}
+
+body.dark-theme table tbody tr:hover {
+    background: rgba(34, 211, 238, 0.06) !important;
+}
+
+/* ==========================================================
+   3D CARD INTERACTION & HOLOGRAPHIC SHEEN
+   ========================================================== */
+.erp-3d-tilt {
+    position: relative;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.28s ease,
+                border-color 0.28s ease;
+    transform-style: preserve-3d;
+}
+
+.erp-3d-tilt::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    background: radial-gradient(
+        260px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(34, 211, 238, 0.14),
+        transparent 68%
+    );
+}
+
+.erp-3d-tilt:hover {
+    border-color: rgba(34, 211, 238, 0.42) !important;
+    box-shadow:
+        0 18px 36px -12px rgba(2, 6, 23, 0.65),
+        0 0 24px -6px rgba(34, 211, 238, 0.24) !important;
+}
+
+body:not(.dark-theme) .erp-3d-tilt:hover {
+    box-shadow:
+        0 16px 34px -10px rgba(15, 23, 42, 0.14),
+        0 0 18px -4px rgba(14, 165, 233, 0.18) !important;
+}
+
+.erp-3d-tilt:hover::after {
+    opacity: 1;
+}
+
+/* Animated Glowing Border Accent */
+.holo-border-glow {
+    position: relative;
+}
+
+.holo-border-glow::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(125deg,
+        rgba(34, 211, 238, 0.45),
+        rgba(59, 130, 246, 0.12) 40%,
+        rgba(16, 185, 129, 0.25) 70%,
+        rgba(34, 211, 238, 0.45)
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0.72;
+}
+
+/* Subtle Futuristic Welcome Banner Upgrade */
+.welcome-banner.holo-banner {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 24px;
+    padding: 26px 32px;
+    min-height: auto;
+    height: auto;
+    flex-shrink: 0;
+    overflow: visible;
+    width: 100%;
+    box-sizing: border-box;
+    background:
+        radial-gradient(ellipse 65% 90% at 88% 12%, rgba(34, 211, 238, 0.18), transparent 60%),
+        radial-gradient(ellipse 50% 70% at 15% 90%, rgba(59, 130, 246, 0.20), transparent 65%),
+        linear-gradient(135deg, #060e20 0%, #0f1d3d 52%, #091328 100%) !important;
+    border: 1px solid rgba(56, 189, 248, 0.28) !important;
+    box-shadow:
+        0 20px 48px -14px rgba(2, 6, 23, 0.72),
+        inset 0 1px 0 rgba(125, 211, 252, 0.16) !important;
+}
+
+.welcome-banner.holo-banner::before,
+.welcome-banner.holo-banner::after {
+    display: none;
+}
+
+.welcome-banner.holo-banner .banner-left-col {
+    flex: 1 1 420px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    position: relative;
+    z-index: 2;
+}
+
+.welcome-banner.holo-banner .banner-top-pills {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.welcome-banner.holo-banner .banner-right-col {
+    flex: 0 0 248px;
+    display: flex;
+    align-items: stretch;
+    justify-content: flex-end;
+    position: relative;
+    z-index: 2;
+}
+
+.welcome-banner.holo-banner .banner-date-card {
+    background: rgba(8, 17, 36, 0.68);
+    border: 1px solid rgba(56, 189, 248, 0.26);
+    padding: 18px 20px;
+}
+
+@media (max-width: 1024px) {
+    .welcome-banner.holo-banner {
+        flex-direction: column;
+        padding: 20px 22px;
+        gap: 18px;
+    }
+    .welcome-banner.holo-banner .banner-left-col,
+    .welcome-banner.holo-banner .banner-right-col {
+        flex: none;
+        width: 100%;
+        justify-content: stretch;
+    }
+}
+
+.welcome-banner.holo-banner .welcome-subtitle {
+    color: rgba(226, 232, 240, 0.88);
+}
+
+.banner-telemetry-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #67e8f9;
+    background: rgba(6, 182, 212, 0.12);
+    border: 1px solid rgba(34, 211, 238, 0.3);
+}
+
+.banner-telemetry-pill .pulse-orb {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #22d3ee;
+    box-shadow: 0 0 10px #22d3ee;
+    animation: holoOrbPulse 2s ease-in-out infinite;
+}
+
+@keyframes holoOrbPulse {
+    0%, 100% { transform: scale(0.95); opacity: 0.8; box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.65); }
+    50% { transform: scale(1.15); opacity: 1; box-shadow: 0 0 10px 3px rgba(34, 211, 238, 0.25); }
+}
+
+/* ==========================================================
+   3D SMART CAMPUS DIGITAL TWIN SHOWCASE
+   ========================================================== */
+.twin-showcase-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(300px, 0.85fr);
+    gap: 18px;
+    width: 100%;
+}
+
+.twin-stage-card {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    min-height: 410px;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(155deg, #060d1f 0%, #0b1630 55%, #071022 100%);
+    border: 1px solid rgba(56, 189, 248, 0.26);
+    box-shadow:
+        0 20px 50px -15px rgba(2, 6, 23, 0.8),
+        inset 0 1px 0 rgba(125, 211, 252, 0.14);
+}
+
+body:not(.dark-theme) .twin-stage-card {
+    background: linear-gradient(155deg, #071226 0%, #0d1d3d 60%, #09152b 100%);
+    color: #f8fafc;
+}
+
+.twin-stage-topbar {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 14px 18px;
+    background: linear-gradient(180deg, rgba(4, 9, 22, 0.86) 0%, rgba(4, 9, 22, 0.35) 100%);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.14);
+}
+
+.twin-title-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.twin-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #22d3ee;
+    background: rgba(6, 182, 212, 0.14);
+    border: 1px solid rgba(34, 211, 238, 0.34);
+    white-space: nowrap;
+}
+
+.twin-title-group h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: #f8fafc;
+    letter-spacing: -0.01em;
+}
+
+.twin-title-sub {
+    font-size: 11.5px;
+    color: #94a3b8;
+    margin-left: 2px;
+}
+
+.twin-controls-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.twin-ctrl-btn {
+    background: rgba(15, 23, 42, 0.72);
+    color: #cbd5e1;
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.18s ease;
+}
+
+.twin-ctrl-btn:hover {
+    color: #ffffff;
+    border-color: #22d3ee;
+    background: rgba(6, 182, 212, 0.2);
+}
+
+.twin-ctrl-btn.active {
+    background: linear-gradient(135deg, rgba(6, 182, 212, 0.32), rgba(37, 99, 235, 0.34));
+    border-color: #22d3ee;
+    color: #ecfeff;
+    box-shadow: 0 0 14px rgba(34, 211, 238, 0.24);
+}
+
+.twin-viewport-wrap {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 315px;
+    width: 100%;
+    overflow: hidden;
+    cursor: grab;
+    user-select: none;
+}
+
+.twin-viewport-wrap:active {
+    cursor: grabbing;
+}
+
+.twin-canvas-host {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.twin-canvas-host canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    outline: none;
+}
+
+/* Subtle holographic grid vignette over viewport edges */
+.twin-viewport-wrap::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 50% 50%, transparent 55%, rgba(4, 8, 20, 0.55) 100%);
+    z-index: 2;
+}
+
+/* Floating Tooltip on 3D Node Hover */
+.twin-hover-tooltip {
+    position: absolute;
+    z-index: 6;
+    pointer-events: none;
+    background: rgba(7, 14, 30, 0.92);
+    border: 1px solid rgba(34, 211, 238, 0.45);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55), 0 0 18px rgba(34, 211, 238, 0.16);
+    border-radius: 10px;
+    padding: 8px 12px;
+    color: #f8fafc;
+    font-size: 12px;
+    backdrop-filter: blur(10px);
+    min-width: 165px;
+    transform: translate(-50%, -115%);
+    transition: opacity 0.15s ease;
+}
+
+.twin-hover-tooltip strong {
+    display: block;
+    color: #22d3ee;
+    font-size: 12px;
+    margin-bottom: 2px;
+}
+
+.twin-hover-tooltip span {
+    display: block;
+    color: #cbd5e1;
+    font-size: 11px;
+}
+
+/* Bottom HUD Strip inside 3D Viewport */
+.twin-hud-footer {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 10px 18px 12px;
+    background: linear-gradient(0deg, rgba(4, 9, 22, 0.92) 0%, rgba(4, 9, 22, 0.42) 100%);
+    border-top: 1px solid rgba(56, 189, 248, 0.14);
+}
+
+.twin-hud-pills {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.twin-hud-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 11px;
+    border-radius: 9px;
+    background: rgba(15, 27, 52, 0.72);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    font-size: 11.5px;
+    color: #cbd5e1;
+}
+
+.twin-hud-pill strong {
+    color: #f8fafc;
+    font-weight: 700;
+    font-size: 12.5px;
+}
+
+.twin-hud-pill i {
+    color: #22d3ee;
+    font-size: 12px;
+}
+
+.twin-hint-text {
+    font-size: 11px;
+    color: #94a3b8;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Side AI Command Column beside 3D Twin */
+.twin-telemetry-panel {
+    border-radius: 18px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    background: linear-gradient(160deg, rgba(11, 20, 42, 0.9) 0%, rgba(7, 13, 28, 0.94) 100%);
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    box-shadow: 0 18px 42px -14px rgba(2, 6, 23, 0.72);
+    color: #e2e8f0;
+}
+
+body:not(.dark-theme) .twin-telemetry-panel {
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    border-color: var(--border-default);
+    box-shadow: var(--shadow-md);
+}
+
+.twin-telemetry-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(56, 189, 248, 0.16);
+}
+
+.twin-telemetry-head h4 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.twin-telemetry-head h4 i {
+    color: #22d3ee;
+}
+
+.twin-node-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    flex: 1 1 auto;
+    max-height: 252px;
+    overflow-y: auto;
+    padding-right: 2px;
+}
+
+.twin-node-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 11px;
+    border-radius: 10px;
+    background: rgba(15, 28, 56, 0.6);
+    border: 1px solid rgba(56, 189, 248, 0.14);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+body:not(.dark-theme) .twin-node-row {
+    background: var(--bg-muted);
+    border-color: var(--border-default);
+}
+
+.twin-node-row:hover {
+    border-color: rgba(34, 211, 238, 0.36);
+    transform: translateX(2px);
+}
+
+.twin-node-left {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+}
+
+.twin-node-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.twin-node-dot.active {
+    background: #10b981;
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.75);
+}
+
+.twin-node-dot.warn {
+    background: #f59e0b;
+    box-shadow: 0 0 10px rgba(245, 158, 11, 0.7);
+}
+
+.twin-node-meta {
+    min-width: 0;
+}
+
+.twin-node-meta strong {
+    display: block;
+    font-size: 12.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.twin-node-meta span {
+    display: block;
+    font-size: 11px;
+    color: #94a3b8;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.twin-node-stat {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #22d3ee;
+    white-space: nowrap;
+}
+
+body:not(.dark-theme) .twin-node-stat {
+    color: #0284c7;
+}
+
+.twin-mini-metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.twin-mini-box {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(15, 28, 56, 0.55);
+    border: 1px solid rgba(56, 189, 248, 0.15);
+}
+
+body:not(.dark-theme) .twin-mini-box {
+    background: var(--bg-muted);
+    border-color: var(--border-default);
+}
+
+.twin-mini-box span {
+    display: block;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #94a3b8;
+    margin-bottom: 3px;
+}
+
+.twin-mini-box strong {
+    font-size: 16px;
+    font-weight: 800;
+}
+
+/* WebGL Fallback SVG Digital Twin */
+.twin-fallback-wrap {
+    width: 100%;
+    height: 100%;
+    min-height: 310px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: radial-gradient(circle at 50% 45%, rgba(6, 182, 212, 0.16), transparent 68%);
+    position: relative;
+}
+
+.twin-fallback-svg {
+    width: 100%;
+    max-width: 540px;
+    height: 260px;
+    filter: drop-shadow(0 12px 24px rgba(6, 182, 212, 0.2));
+}
+
+.twin-fallback-pulse {
+    animation: holoSvgPulse 2.6s ease-in-out infinite;
+    transform-origin: center;
+}
+
+@keyframes holoSvgPulse {
+    0%, 100% { opacity: 0.55; stroke-dashoffset: 0; }
+    50% { opacity: 1; stroke-dashoffset: -18; }
+}
+
+/* ==========================================================
+   LIVE MONITORING & BIOMETRIC SCAN HUD ACCENTS
+   ========================================================== */
+.camera-box.holo-camera-box {
+    border: 2px solid rgba(34, 211, 238, 0.72) !important;
+    box-shadow:
+        0 0 36px rgba(6, 182, 212, 0.28),
+        0 18px 42px rgba(2, 6, 23, 0.7) !important;
+}
+
+.holo-hud-brackets {
+    position: absolute;
+    inset: 12px;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.holo-hud-brackets::before,
+.holo-hud-brackets::after {
+    content: "";
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border-color: #22d3ee;
+    border-style: solid;
+    opacity: 0.85;
+}
+
+.holo-hud-brackets::before {
+    top: 0;
+    left: 0;
+    border-width: 2.5px 0 0 2.5px;
+    border-top-left-radius: 6px;
+}
+
+.holo-hud-brackets::after {
+    bottom: 0;
+    right: 0;
+    border-width: 0 2.5px 2.5px 0;
+    border-bottom-right-radius: 6px;
+}
+
+.holo-hud-brackets-tr-bl {
+    position: absolute;
+    inset: 12px;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.holo-hud-brackets-tr-bl::before,
+.holo-hud-brackets-tr-bl::after {
+    content: "";
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border-color: #22d3ee;
+    border-style: solid;
+    opacity: 0.85;
+}
+
+.holo-hud-brackets-tr-bl::before {
+    top: 0;
+    right: 0;
+    border-width: 2.5px 2.5px 0 0;
+    border-top-right-radius: 6px;
+}
+
+.holo-hud-brackets-tr-bl::after {
+    bottom: 0;
+    left: 0;
+    border-width: 0 0 2.5px 2.5px;
+    border-bottom-left-radius: 6px;
+}
+
+.holo-scan-laser {
+    position: absolute;
+    left: 6%;
+    right: 6%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #22d3ee 30%, #60a5fa 70%, transparent);
+    box-shadow: 0 0 14px 2px rgba(34, 211, 238, 0.65);
+    opacity: 0.72;
+    pointer-events: none;
+    z-index: 3;
+    animation: holoLaserSweep 3.4s ease-in-out infinite;
+}
+
+@keyframes holoLaserSweep {
+    0% { top: 12%; opacity: 0.25; }
+    50% { top: 82%; opacity: 0.88; }
+    100% { top: 12%; opacity: 0.25; }
+}
+
+/* Live Monitoring Centre Telemetry Card Accents */
+.live-radar-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 14px 18px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(8, 17, 36, 0.92), rgba(13, 30, 62, 0.86));
+    border: 1px solid rgba(34, 211, 238, 0.28);
+    box-shadow: 0 10px 28px rgba(2, 6, 23, 0.45);
+    margin-bottom: 18px;
+    color: #e2e8f0;
+}
+
+.live-radar-visual {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.radar-ring-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(6, 182, 212, 0.14);
+    border: 1px solid rgba(34, 211, 238, 0.42);
+    color: #22d3ee;
+    overflow: hidden;
+}
+
+.radar-ring-icon::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, rgba(34, 211, 238, 0.45) 0deg, transparent 80deg);
+    animation: radarSpin 2.6s linear infinite;
+}
+
+@keyframes radarSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.live-radar-chips {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.live-radar-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    background: rgba(15, 27, 52, 0.75);
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    color: #cbd5e1;
+}
+
+.live-radar-chip strong {
+    color: #22d3ee;
+}
+
+/* Scroll Reveal */
+.erp-reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.erp-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1120px) {
+    .twin-showcase-section {
+        grid-template-columns: 1fr;
+    }
+    .twin-stage-card {
+        min-height: 360px;
+    }
+}
+
+@media (max-width: 680px) {
+    .twin-stage-topbar {
+        padding: 12px 14px;
+    }
+    .twin-viewport-wrap {
+        min-height: 265px;
+    }
+    .twin-hud-footer {
+        padding: 10px 14px;
+    }
+    .twin-ctrl-btn {
+        font-size: 11px;
+        padding: 4px 8px;
+    }
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    #erpAmbientCanvas,
+    .holo-scan-laser,
+    .radar-ring-icon::after {
+        animation: none !important;
+        display: none !important;
+    }
+    .erp-3d-tilt,
+    .erp-reveal {
+        transition: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+    }
+}

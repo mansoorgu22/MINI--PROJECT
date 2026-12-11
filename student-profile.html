@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidate &amp; Trainee Profile Dossier | AI Training Centre Monitor</title>
+    <link rel="stylesheet" href="style.css?v=2.2">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="erp-theme.css?v=2.2">
+    <link rel="stylesheet" href="erp-futuristic.css?v=3.8">
+    <link rel="stylesheet" href="student-profile.css?v=2.2">
+    <script src="erp-core.js?v=20261129n"></script>
+    <script src="erp-3d-effects.js?v=3.8"></script>
+</head>
+
+<body>
+
+<div class="dashboard" id="dashboardShell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- ============================================
+         PREMIUM DARK NAVY SIDEBAR
+         ============================================ -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+
+        <!-- Brand -->
+        <div class="sidebar-top">
+            <div class="logo">
+                <div class="logo-mark">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div class="logo-text-group">
+                    <span class="logo-title" id="sidebarSchoolName">AI-Based Real-Time Monitoring</span>
+                    <span class="logo-subtitle">of Training Centres</span>
+                </div>
+            </div>
+            <button type="button" id="sidebarToggle" class="sidebar-toggle" title="Collapse Sidebar" aria-label="Toggle Sidebar">
+                <i class="fa-solid fa-angles-left"></i>
+            </button>
+        </div>
+
+        <!-- Navigation -->
+        <nav>
+            <div class="nav-section-label">Core Management</div>
+            <ul>
+                <li>
+                    <a href="index.html" title="Executive Dashboard">
+                        <i class="fa-solid fa-gauge-high"></i>
+                        <span class="nav-label">Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="student.html" class="active" title="Student Directory &amp; Admissions">
+                        <i class="fa-solid fa-user-graduate"></i>
+                        <span class="nav-label">Students</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="fees.html" title="Fee Management &amp; Receipts">
+                        <i class="fa-solid fa-file-invoice-dollar"></i>
+                        <span class="nav-label">Fee Management</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="academics.html" title="Teachers, Classes &amp; Academics">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                        <span class="nav-label">Academics</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="nav-section-label">AI Attendance &amp; Monitoring</div>
+            <ul>
+                <li>
+                    <a href="attendance.html" title="AI Face Recognition Terminal">
+                        <i class="fa-solid fa-camera"></i>
+                        <span class="nav-label">Face Recognition</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="attendance-manage.html" title="Attendance Logs &amp; Overrides">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                        <span class="nav-label">Manage Attendance</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="infrastructure.html" title="Infrastructure &amp; Assets">
+                        <i class="fa-solid fa-building-shield"></i>
+                        <span class="nav-label">Infrastructure</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="live-monitoring.html" title="Live Centre Monitoring">
+                        <i class="fa-solid fa-tower-broadcast"></i>
+                        <span class="nav-label">Live Monitoring</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="nav-section-label">Analytics &amp; System</div>
+            <ul>
+                <li>
+                    <a href="reports.html" title="Reports &amp; Exports">
+                        <i class="fa-solid fa-chart-bar"></i>
+                        <span class="nav-label">Reports &amp; Analytics</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="notifications.html" title="Important Notifications">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="nav-label">Notifications</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="settings.html" title="Centre Settings &amp; Access Control">
+                        <i class="fa-solid fa-sliders"></i>
+                        <span class="nav-label">Settings &amp; RBAC</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Footer -->
+        <div class="sidebar-footer">
+            <div class="sidebar-ai-badge">
+                <span class="pulse-dot"></span>
+                <span class="nav-label">Centralized Data Active</span>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- ============================================
+         MAIN WORKSPACE
+         ============================================ -->
+    <main class="main-content">
+
+        <!-- ——— Topbar ——— -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Open Navigation">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="page-heading-group">
+                    <span class="breadcrumb-trail">
+                        <i class="fa-solid fa-house" style="font-size:10px;"></i>
+                        <span>/</span>
+                        AI Centre Monitor
+                        <span>/</span>
+                        Candidate Records
+                    </span>
+                    <h1>Trainee Complete Profile Dossier</h1>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <!-- AI System Status -->
+                <div class="ai-status-pill" title="Student Profile Dossier Active">
+                    <span class="pulse-dot"></span>
+                    <span id="aiTelemetryStatus">Record Live</span>
+                </div>
+
+                <!-- Live Clock -->
+                <div class="live-clock" title="Local Date &amp; Time">
+                    <i class="fa-regular fa-clock" style="font-size:12px;"></i>
+                    <span id="liveClock">--:--:--</span>
+                </div>
+
+                <!-- Dark Mode Toggle -->
+                <button type="button" id="themeToggle" class="icon-btn" title="Toggle Theme" aria-label="Toggle Dark Mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                
+                <!-- Notifications Bell -->
+                <a href="notifications.html" class="icon-btn notif-btn" title="Notifications" aria-label="Notifications" style="text-decoration:none;">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notif-badge" id="topbarNotifBadge">0</span>
+                </a>
+
+                <!-- User Profile Dropdown -->
+                <div class="user-menu-wrapper">
+                    <button type="button" id="userMenuBtn" class="user-profile-btn" aria-expanded="false" aria-haspopup="true">
+                        <span class="user-avatar" id="topbarUserAvatar">AD</span>
+                        <span class="user-name-label" id="topbarUserRoleLabel">Admin</span>
+                        <i class="fa-solid fa-chevron-down chevron-icon"></i>
+                    </button>
+                    <div id="userMenuDropdown" class="user-dropdown" hidden role="menu">
+                        <div class="user-dropdown-header">
+                            <strong id="dropdownUserName">System Administrator</strong>
+                            <span id="dropdownUserRole">Access Role: Admin</span>
+                        </div>
+                        <a href="student.html"><i class="fa-solid fa-user-graduate"></i> Student Management</a>
+                        <a href="fees.html"><i class="fa-solid fa-file-invoice-dollar"></i> Fee Management</a>
+                        <a href="attendance.html"><i class="fa-solid fa-camera"></i> Face Recognition</a>
+                        <a href="academics.html"><i class="fa-solid fa-chalkboard-user"></i> Academics</a>
+                        <a href="settings.html"><i class="fa-solid fa-sliders"></i> Settings &amp; RBAC</a>
+                        <div class="dropdown-divider"></div>
+                        <a href="login.html" class="dropdown-logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Sign Out</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Print Header -->
+        <div class="print-header">
+            <h1>AI TRAINING CENTRE MONITOR - OFFICIAL TRAINEE PROFILE DOSSIER</h1>
+            <p id="printGeneratedMeta"></p>
+        </div>
+
+        <!-- Breadcrumb & Quick Student Switcher -->
+        <div class="profile-breadcrumb">
+            <a href="student.html" class="btn btn-outline">
+                <i class="fa-solid fa-arrow-left"></i> Back to Students Directory
+            </a>
+
+            <div class="student-switcher">
+                <label for="quickStudentSelect"><i class="fa-solid fa-repeat"></i> Switch Student:</label>
+                <select id="quickStudentSelect" class="filter-control" onchange="switchStudentFromDropdown()">
+                    <option value="">-- Select Student --</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Missing / Not Found State -->
+        <div id="studentNotFoundBox" class="profile-card" style="display: none;">
+            <div class="empty-state-box">
+                <i class="fa-solid fa-user-slash"></i>
+                <h3>Student Record Not Found</h3>
+                <p style="margin-top: 8px; margin-bottom: 18px;">Please select a registered student from the dropdown above or return to the Student Management page.</p>
+                <a href="student.html" class="btn btn-primary">
+                    <i class="fa-solid fa-users"></i> Go to Student Directory
+                </a>
+            </div>
+        </div>
+
+        <!-- Main Profile Workspace -->
+        <div id="profileWorkspace" style="display: none;">
+
+            <!-- 1. Student Profile Header -->
+            <section class="profile-header-card">
+                <div class="profile-identity">
+                    <div class="profile-avatar-wrap">
+                        <img id="hdrPhoto" src="" alt="Student Photo" class="profile-avatar">
+                        <span id="hdrStatusDot" class="profile-status-dot" title="Student Status"></span>
+                    </div>
+
+                    <div class="profile-title-block">
+                        <h1>
+                            <span id="hdrFullName">No Records Available</span>
+                            <span id="hdrStatusBadge" class="badge badge-active">Active</span>
+                        </h1>
+
+                        <div class="profile-meta-grid">
+                            <span class="profile-meta-item">
+                                <i class="fa-solid fa-id-badge"></i> ID: <strong id="hdrStudentId">-</strong>
+                            </span>
+                            <span class="profile-meta-item">
+                                <i class="fa-solid fa-file-signature"></i> Admission No: <strong id="hdrAdmissionNo">No Records Available</strong>
+                            </span>
+                            <span class="profile-meta-item">
+                                <i class="fa-solid fa-chalkboard"></i> Class / Section: <strong id="hdrClassSection">No Records Available</strong>
+                            </span>
+                            <span class="profile-meta-item">
+                                <i class="fa-solid fa-hashtag"></i> Roll No: <strong id="hdrRollNo">No Records Available</strong>
+                            </span>
+                            <span class="profile-meta-item">
+                                <i class="fa-solid fa-calendar-days"></i> Academic Year: <strong id="hdrAcademicYear">No Records Available</strong>
+                            </span>
+                            <span class="profile-meta-item">
+                                <i class="fa-solid fa-building-columns"></i> Centre: <strong id="hdrCentreName">No Records Available</strong>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-header-actions">
+                    <button class="btn btn-primary" onclick="openEditProfileModal()">
+                        <i class="fa-solid fa-user-pen"></i> Edit Profile
+                    </button>
+                    <button class="btn btn-outline" onclick="printStudentProfile()">
+                        <i class="fa-solid fa-print"></i> Print Profile
+                    </button>
+                    <button class="btn btn-danger" onclick="deleteStudentFromProfile()" style="background:#dc2626; color:#fff; border-color:#dc2626;">
+                        <i class="fa-solid fa-trash"></i> Delete Student
+                    </button>
+                </div>
+            </section>
+
+            <!-- 2. Student Profile Dashboard (4 Summary Cards) -->
+            <section class="profile-kpis">
+                <div class="stat-card">
+                    <div class="stat-icon green"><i class="fa-solid fa-calendar-check"></i></div>
+                    <p>Attendance</p>
+                    <h2 id="kpiAttendancePct">No Records Available</h2>
+                    <span id="kpiAttendanceSub">0 / 0 Days Present</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon blue"><i class="fa-solid fa-wallet"></i></div>
+                    <p>Total Fees</p>
+                    <h2 id="kpiTotalFees">No Records Available</h2>
+                    <span id="kpiTotalFeesSub">Academic fee structure</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange"><i class="fa-solid fa-hourglass-half"></i></div>
+                    <p>Pending Fees</p>
+                    <h2 id="kpiPendingFees">No Records Available</h2>
+                    <span id="kpiPendingFeesSub">Remaining unpaid balance</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon purple"><i class="fa-solid fa-award"></i></div>
+                    <p>Average Marks</p>
+                    <h2 id="kpiAverageMarks">No Records Available</h2>
+                    <span id="kpiAverageMarksSub">Overall exam percentage</span>
+                </div>
+            </section>
+
+            <!-- 9. Separate Page Navigation Tabs -->
+            <nav class="profile-tabs" role="tablist">
+                <button class="profile-tab-btn active" onclick="switchProfileTab('overview', this)">
+                    <i class="fa-solid fa-gauge-high"></i> Overview
+                </button>
+                <button class="profile-tab-btn" onclick="switchProfileTab('personal', this)">
+                    <i class="fa-solid fa-user"></i> Personal Details
+                </button>
+                <button class="profile-tab-btn" onclick="switchProfileTab('attendance', this)">
+                    <i class="fa-solid fa-clipboard-check"></i> Attendance
+                </button>
+                <button class="profile-tab-btn" onclick="switchProfileTab('fees', this)">
+                    <i class="fa-solid fa-indian-rupee-sign"></i> Fees
+                </button>
+                <button class="profile-tab-btn" onclick="switchProfileTab('marks', this)">
+                    <i class="fa-solid fa-graduation-cap"></i> Examination &amp; Marks
+                </button>
+                <button class="profile-tab-btn" onclick="switchProfileTab('parent', this)">
+                    <i class="fa-solid fa-people-roof"></i> Parent Details
+                </button>
+            </nav>
+
+            <!-- TAB 1: OVERVIEW -->
+            <section id="tab-overview" class="tab-panel active">
+                <div class="profile-card">
+                    <div class="profile-card-header">
+                        <h3><i class="fa-solid fa-bolt"></i> Quick Admin Actions</h3>
+                    </div>
+                    <div class="overview-actions">
+                        <button class="btn btn-primary" onclick="openEditProfileModal()">
+                            <i class="fa-solid fa-user-pen"></i> Update Student Profile
+                        </button>
+                        <button class="btn btn-success" onclick="openRecordPaymentModal()">
+                            <i class="fa-solid fa-money-bill-wave"></i> Record Fee Payment
+                        </button>
+                        <button class="btn btn-outline" onclick="openAddMarksModal()">
+                            <i class="fa-solid fa-plus"></i> Add Exam Marks
+                        </button>
+                        <a href="attendance.html" class="btn btn-outline">
+                            <i class="fa-solid fa-camera"></i> Face Recognition Station
+                        </a>
+                        <a href="attendance-manage.html" class="btn btn-outline">
+                            <i class="fa-solid fa-clipboard-user"></i> Manage Attendance
+                        </a>
+                        <button class="btn btn-danger" onclick="deleteStudentFromProfile()" style="background:#dc2626; color:#fff; border-color:#dc2626;">
+                            <i class="fa-solid fa-trash"></i> Delete Student
+                        </button>
+                    </div>
+                </div>
+
+                <div class="profile-grid-2">
+                    <!-- Overview: Profile Snapshot -->
+                    <div class="profile-card">
+                        <div class="profile-card-header">
+                            <h3><i class="fa-solid fa-id-card"></i> Student Snapshot</h3>
+                            <button class="btn btn-sm btn-outline" onclick="jumpToTab('personal')">View Full Details</button>
+                        </div>
+                        <div id="overviewPersonalGrid" class="detail-list">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Overview: Fee & Exam Snapshot -->
+                    <div class="profile-card">
+                        <div class="profile-card-header">
+                            <h3><i class="fa-solid fa-chart-simple"></i> Fee &amp; Academic Snapshot</h3>
+                            <button class="btn btn-sm btn-outline" onclick="jumpToTab('fees')">Manage Fees</button>
+                        </div>
+                        <div id="overviewFeeSummary" class="detail-list" style="margin-bottom: 16px;">
+                            <!-- Populated by JS -->
+                        </div>
+                        <div id="overviewFeeProgressWrap" class="fee-progress-wrap" style="display:none;">
+                            <div class="fee-progress-labels">
+                                <span>Fee Payment Progress</span>
+                                <span id="overviewFeeProgressText">0% Paid</span>
+                            </div>
+                            <div class="fee-progress-track">
+                                <div id="overviewFeeProgressFill" class="fee-progress-fill" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-grid-2">
+                    <!-- Overview: Recent Attendance -->
+                    <div class="profile-card">
+                        <div class="profile-card-header">
+                            <h3><i class="fa-solid fa-clock-rotate-left"></i> Recent Attendance Activity</h3>
+                            <button class="btn btn-sm btn-outline" onclick="jumpToTab('attendance')">Full Attendance</button>
+                        </div>
+                        <div id="overviewRecentAttendance">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Overview: Latest Exam Scores -->
+                    <div class="profile-card">
+                        <div class="profile-card-header">
+                            <h3><i class="fa-solid fa-ranking-star"></i> Recent Examination Results</h3>
+                            <button class="btn btn-sm btn-outline" onclick="jumpToTab('marks')">All Marks</button>
+                        </div>
+                        <div id="overviewRecentMarks">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: PERSONAL DETAILS (Includes Section 3 & Section 8) -->
+            <section id="tab-personal" class="tab-panel">
+                <div class="profile-card">
+                    <div class="profile-card-header">
+                        <h3><i class="fa-solid fa-address-card"></i> Personal Information</h3>
+                        <button class="btn btn-sm btn-primary" onclick="openEditProfileModal()">
+                            <i class="fa-solid fa-pen"></i> Edit Personal Info
+                        </button>
+                    </div>
+                    <div id="personalDetailsGrid" class="detail-list">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- 8. Additional Information -->
+                <div class="profile-grid-2">
+                    <div class="profile-card">
+                        <div class="profile-card-header">
+                            <h3><i class="fa-solid fa-bus"></i> Transport Details</h3>
+                        </div>
+                        <div id="transportDetailsGrid" class="detail-list">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <div class="profile-card">
+                        <div class="profile-card-header">
+                            <h3><i class="fa-solid fa-kit-medical"></i> Emergency Contact</h3>
+                        </div>
+                        <div id="emergencyDetailsGrid" class="detail-list">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-grid-2">
+                    <div class="profile-card">
+                        <div class="profile-card-header">
+                            <h3><i class="fa-solid fa-notes-medical"></i> Medical Notes (Restricted)</h3>
+                        </div>
+                        <div class="restricted-banner">
+                            <span class="restricted-banner-info">
+                                <i class="fa-solid fa-shield-halved"></i> Restricted to Authorized Faculty Only
+                            </span>
+                            <button type="button" class="btn btn-sm btn-outline" id="toggleMedicalBtn" onclick="toggleMedicalVisibility()">
+                                <i class="fa-solid fa-eye"></i> Reveal Medical Notes
+                            </button>
+                        </div>
+                        <div id="medicalNotesBox" class="medical-content-box locked">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <div class="profile-card">
+                        <div class="profile-card-header">
+                            <h3><i class="fa-solid fa-graduation-cap"></i> Previous Academic &amp; Qualification Records</h3>
+                        </div>
+                        <div id="previousAcademicGrid" class="detail-list">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: ATTENDANCE DETAILS -->
+            <section id="tab-attendance" class="tab-panel">
+                <div class="sub-kpis">
+                    <div class="sub-kpi-box">
+                        <span>Total Working Days</span>
+                        <h3 id="attWorkingDays">0</h3>
+                    </div>
+                    <div class="sub-kpi-box">
+                        <span>Present Days</span>
+                        <h3 id="attPresentDays" style="color: var(--success);">0</h3>
+                    </div>
+                    <div class="sub-kpi-box">
+                        <span>Absent Days</span>
+                        <h3 id="attAbsentDays" style="color: var(--danger);">0</h3>
+                    </div>
+                    <div class="sub-kpi-box">
+                        <span>Attendance Percentage</span>
+                        <h3 id="attPercentage" style="color: var(--primary);">No Records Available</h3>
+                    </div>
+                </div>
+
+                <div class="profile-grid-2">
+                    <!-- Monthly Attendance Calendar -->
+                    <div class="profile-card">
+                        <div class="profile-card-header">
+                            <h3><i class="fa-solid fa-calendar-days"></i> Attendance Calendar</h3>
+                            <div class="calendar-controls">
+                                <input type="month" id="attCalendarMonth" class="filter-control" onchange="renderAttendanceCalendar()">
+                            </div>
+                        </div>
+                        <div class="calendar-legend">
+                            <span><span class="legend-dot" style="background: var(--success);"></span> Present</span>
+                            <span><span class="legend-dot" style="background: var(--danger);"></span> Absent</span>
+                            <span><span class="legend-dot" style="background: var(--border-color);"></span> No Record</span>
+                        </div>
+                        <div id="attendanceCalendarGrid" class="calendar-grid">
+                            <!-- Calendar populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Monthly Attendance Summary -->
+                    <div class="profile-card">
+                        <div class="profile-card-header">
+                            <h3><i class="fa-solid fa-chart-column"></i> Monthly Attendance Summary</h3>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="erp-table">
+                                <thead>
+                                    <tr>
+                                        <th>Month</th>
+                                        <th>Working Days</th>
+                                        <th>Present</th>
+                                        <th>Absent</th>
+                                        <th>Percentage</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="monthlyAttendanceBody">
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Daily Attendance History Table -->
+                <div class="profile-card">
+                    <div class="profile-card-header">
+                        <h3><i class="fa-solid fa-list-check"></i> Daily Attendance History</h3>
+                        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                            <a href="attendance.html" class="btn btn-sm btn-primary">
+                                <i class="fa-solid fa-camera"></i> Face Attendance
+                            </a>
+                            <a href="attendance-manage.html" class="btn btn-sm btn-outline">
+                                <i class="fa-solid fa-pen-to-square"></i> Update Attendance
+                            </a>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="erp-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                    <th>Status</th>
+                                    <th>Recording Source</th>
+                                    <th>Centre</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dailyAttendanceBody">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: STUDENT FEE MANAGEMENT -->
+            <section id="tab-fees" class="tab-panel">
+                <div class="sub-kpis">
+                    <div class="sub-kpi-box">
+                        <span>Total Academic Fees</span>
+                        <h3 id="feeTotalVal">No Records Available</h3>
+                    </div>
+                    <div class="sub-kpi-box">
+                        <span>Paid Fees</span>
+                        <h3 id="feePaidVal" style="color: var(--success);">No Records Available</h3>
+                    </div>
+                    <div class="sub-kpi-box">
+                        <span>Pending Fees</span>
+                        <h3 id="feePendingVal" style="color: var(--danger);">No Records Available</h3>
+                    </div>
+                    <div class="sub-kpi-box">
+                        <span>Payment Status</span>
+                        <div id="feeStatusContainer" style="margin-top: 8px;">
+                            <span class="badge badge-info">No Records Available</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-card">
+                    <div class="profile-card-header">
+                        <h3><i class="fa-solid fa-file-invoice-dollar"></i> Fee Structure &amp; Balance Overview</h3>
+                        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                            <button class="btn btn-outline" onclick="openFeeStructureModal()">
+                                <i class="fa-solid fa-sliders"></i> Set / Update Fee Structure
+                            </button>
+                            <button class="btn btn-success" onclick="openRecordPaymentModal()">
+                                <i class="fa-solid fa-plus"></i> Record Fee Payment
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="feeOverviewGrid" class="detail-list" style="margin-bottom: 16px;">
+                        <!-- Populated by JS -->
+                    </div>
+
+                    <div id="feeProgressWrap" class="fee-progress-wrap" style="display:none;">
+                        <div class="fee-progress-labels">
+                            <span>Collection Progress</span>
+                            <span id="feeProgressText">0%</span>
+                        </div>
+                        <div class="fee-progress-track">
+                            <div id="feeProgressFill" class="fee-progress-fill" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-card">
+                    <div class="profile-card-header">
+                        <h3><i class="fa-solid fa-receipt"></i> Fee Payment History</h3>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="erp-table">
+                            <thead>
+                                <tr>
+                                    <th>Receipt Number</th>
+                                    <th>Payment Date</th>
+                                    <th>Payment Amount</th>
+                                    <th>Payment Method</th>
+                                    <th>Remarks</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="feeHistoryBody">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 5: EXAMINATION AND MARKS DETAILS -->
+            <section id="tab-marks" class="tab-panel">
+                <div class="sub-kpis">
+                    <div class="sub-kpi-box">
+                        <span>Total Marks</span>
+                        <h3 id="marksTotalScore">No Records Available</h3>
+                    </div>
+                    <div class="sub-kpi-box">
+                        <span>Average Marks</span>
+                        <h3 id="marksAverageScore">No Records Available</h3>
+                    </div>
+                    <div class="sub-kpi-box">
+                        <span>Overall Percentage</span>
+                        <h3 id="marksOverallPct" style="color: var(--primary);">No Records Available</h3>
+                    </div>
+                    <div class="sub-kpi-box">
+                        <span>Overall Grade &amp; Result</span>
+                        <h3 id="marksGradeResult">No Records Available</h3>
+                    </div>
+                </div>
+
+                <div class="profile-card">
+                    <div class="profile-card-header">
+                        <h3><i class="fa-solid fa-chart-line"></i> Subject-Wise Performance &amp; Chart</h3>
+                        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+                            <select id="examTypeFilter" class="filter-control" onchange="renderMarksSection()">
+                                <option value="ALL">All Examinations</option>
+                                <option value="Unit Test">Unit Test Results</option>
+                                <option value="Midterm Examination">Midterm Examination Results</option>
+                                <option value="Final Examination">Final Examination Results</option>
+                            </select>
+                            <button class="btn btn-primary" onclick="openAddMarksModal()">
+                                <i class="fa-solid fa-plus"></i> Add Exam Marks
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="profile-grid-2">
+                        <div>
+                            <h4 style="font-size: 13px; color: var(--text-secondary); margin-bottom: 12px;">Performance Chart (Percentage by Subject)</h4>
+                            <div class="chart-container" id="marksChartWrap">
+                                <canvas id="marksChart"></canvas>
+                                <div id="marksChartEmpty" class="empty-state-box" style="display:none;">
+                                    <i class="fa-solid fa-chart-column"></i>
+                                    <p>No Records Available</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 style="font-size: 13px; color: var(--text-secondary); margin-bottom: 12px;">Subject-Wise Breakdown</h4>
+                            <div id="subjectPerformanceBars" class="subject-bars">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-card">
+                    <div class="profile-card-header">
+                        <h3><i class="fa-solid fa-table-list"></i> Examination Marks Ledger</h3>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="erp-table">
+                            <thead>
+                                <tr>
+                                    <th>Subject Name</th>
+                                    <th>Exam Category</th>
+                                    <th>Examination Name</th>
+                                    <th>Examination Date</th>
+                                    <th>Max Marks</th>
+                                    <th>Obtained Marks</th>
+                                    <th>Percentage</th>
+                                    <th>Grade</th>
+                                    <th>Result Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="marksTableBody">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 6: PARENT / GUARDIAN DETAILS -->
+            <section id="tab-parent" class="tab-panel">
+                <div class="profile-card">
+                    <div class="profile-card-header">
+                        <h3><i class="fa-solid fa-people-roof"></i> Parent / Guardian Information</h3>
+                        <button class="btn btn-sm btn-primary" onclick="openEditProfileModal()">
+                            <i class="fa-solid fa-pen"></i> Edit Parent Details
+                        </button>
+                    </div>
+                    <div id="parentDetailsGrid" class="detail-list">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </section>
+
+        </div> <!-- /#profileWorkspace -->
+
+        <footer>
+            &copy; 2026 AI Training Centre Monitoring System - Student Profile Module.
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- MODAL 1: EDIT COMPLETE STUDENT PROFILE -->
+<div class="modal" id="editProfileModal">
+    <form class="modal-content modal-lg" id="editProfileForm" onsubmit="saveStudentProfile(event)" style="display: flex; flex-direction: column; max-height: 90vh; height: 90vh; padding: 0 !important; overflow: hidden !important; position: relative;">
+        <div class="modal-header" style="flex: 0 0 auto; padding: 18px 24px; margin: 0; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border-color, #e2e8f0); background: var(--bg-card, #ffffff); z-index: 10;">
+            <h3 style="margin: 0; font-size: 17px; font-weight: 700; color: var(--text-primary); display: flex; align-items: center; gap: 9px;"><i class="fa-solid fa-user-pen" style="color: var(--primary);"></i> Edit Student Profile</h3>
+            <button type="button" class="modal-close" onclick="closeModal('editProfileModal')" title="Close">&times;</button>
+        </div>
+        <div class="modal-body" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 24px; display: flex; flex-direction: column; gap: 18px; background: var(--bg-card, #ffffff);">
+                <div class="modal-section-title">1. Academic &amp; Identity Information</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Student ID (Unique Identifier)</label>
+                        <input type="text" id="epStudentId" readonly style="background: var(--border-light); opacity: 0.85;">
+                    </div>
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <input type="text" id="epFullName" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Admission Number</label>
+                        <input type="text" id="epAdmissionNo" placeholder="e.g. ADM-2026-001">
+                    </div>
+                    <div class="form-group">
+                        <label>Roll Number</label>
+                        <input type="text" id="epRollNo" placeholder="e.g. 14">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Class and Section</label>
+                        <input type="text" id="epClassSection" placeholder="e.g. Grade 10 - Section A">
+                    </div>
+                    <div class="form-group">
+                        <label>Course / Program</label>
+                        <select id="epCourse">
+                            <option value="">Select Course</option>
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="Web Development">Web Development</option>
+                            <option value="Artificial Intelligence">Artificial Intelligence</option>
+                            <option value="Data Science">Data Science</option>
+                            <option value="Digital Marketing">Digital Marketing</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Academic Year</label>
+                        <input type="text" id="epAcademicYear" placeholder="e.g. 2026-2027">
+                    </div>
+                    <div class="form-group">
+                        <label>Training Centre</label>
+                        <select id="epCentreId"></select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Student Status</label>
+                        <select id="epStatus">
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                            <option value="On Leave">On Leave</option>
+                            <option value="Graduated">Graduated</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Update Student Photo</label>
+                        <input type="file" id="epPhoto" accept="image/*">
+                    </div>
+                </div>
+
+                <div class="modal-section-title">2. Personal Information</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Date of Birth</label>
+                        <input type="date" id="epDob">
+                    </div>
+                    <div class="form-group">
+                        <label>Gender</label>
+                        <select id="epGender">
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Blood Group</label>
+                        <select id="epBloodGroup">
+                            <option value="">Select Blood Group</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Admission / Joining Date</label>
+                        <input type="date" id="epAdmissionDate">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Student Mobile Number</label>
+                        <input type="tel" id="epMobile" placeholder="10-digit mobile number">
+                    </div>
+                    <div class="form-group">
+                        <label>Student Email Address</label>
+                        <input type="email" id="epEmail" placeholder="student@example.com">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Residential Address</label>
+                    <textarea id="epAddress" rows="2" placeholder="Full residential address"></textarea>
+                </div>
+
+                <div class="modal-section-title">3. Parent / Guardian Information</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Father's Name</label>
+                        <input type="text" id="epFatherName">
+                    </div>
+                    <div class="form-group">
+                        <label>Mother's Name</label>
+                        <input type="text" id="epMotherName">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Guardian Name</label>
+                        <input type="text" id="epGuardianName">
+                    </div>
+                    <div class="form-group">
+                        <label>Parent Email Address</label>
+                        <input type="email" id="epParentEmail">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Parent Contact Number</label>
+                        <input type="tel" id="epParentContact">
+                    </div>
+                    <div class="form-group">
+                        <label>Alternate Contact Number</label>
+                        <input type="tel" id="epParentAltContact">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Parent / Guardian Home Address</label>
+                    <textarea id="epParentAddress" rows="2"></textarea>
+                </div>
+
+                <div class="modal-section-title">4. Additional Information (Transport, Emergency, Medical &amp; Previous Academics)</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Transport Route / Bus Number</label>
+                        <input type="text" id="epTransportRoute" placeholder="e.g. Route 04 - Bus KA01-4421">
+                    </div>
+                    <div class="form-group">
+                        <label>Pickup / Drop Point</label>
+                        <input type="text" id="epTransportStop" placeholder="e.g. Central Park Stop">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Emergency Contact Name &amp; Relation</label>
+                        <input type="text" id="epEmergencyName" placeholder="e.g. Ramesh Kumar (Uncle)">
+                    </div>
+                    <div class="form-group">
+                        <label>Emergency Contact Phone</label>
+                        <input type="tel" id="epEmergencyPhone">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Medical Notes / Allergies (Restricted to Authorized Faculty)</label>
+                    <textarea id="epMedicalNotes" rows="2" placeholder="Medical conditions, allergies, medications..."></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Previous College / Institution</label>
+                        <input type="text" id="epPrevSchool">
+                    </div>
+                    <div class="form-group">
+                        <label>Last Class / Course &amp; Percentage</label>
+                        <input type="text" id="epPrevGrade" placeholder="e.g. Diploma / 12th Standard (2025) - 88%">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer" id="editProfileFooter" style="flex: 0 0 auto; padding: 16px 24px; margin: 0; background: var(--bg-card, #ffffff); border-top: 1px solid var(--border-color, #e2e8f0); display: flex; align-items: center; justify-content: space-between; gap: 12px; z-index: 20; box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.06);">
+                <button type="button" class="btn btn-outline-danger" id="epDeleteBtn" onclick="deleteStudentFromProfile()" style="color: #dc2626; border: 1px solid #fca5a5; background: #fef2f2; font-weight: 600; padding: 10px 18px; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
+                    <i class="fa-solid fa-trash"></i> Delete Student
+                </button>
+                <div class="modal-footer-actions" style="display: flex; gap: 10px; align-items: center;">
+                    <button type="button" class="btn btn-secondary" id="cancelProfileBtn" onclick="closeModal('editProfileModal')" style="padding: 10px 18px; font-weight: 600; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
+                        <i class="fa-solid fa-xmark"></i> Cancel
+                    </button>
+                    <button type="submit" class="btn btn-primary" id="saveProfileBtn" style="padding: 10px 22px; font-weight: 600; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; min-width: 140px;">
+                        <i class="fa-solid fa-floppy-disk"></i> <span id="saveProfileBtnText">Save Changes</span>
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+<!-- MODAL 2: SET / UPDATE FEE STRUCTURE -->
+<div class="modal" id="feeStructureModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3><i class="fa-solid fa-file-invoice-dollar"></i> Fee Structure Configuration</h3>
+            <button class="modal-close" onclick="closeModal('feeStructureModal')">&times;</button>
+        </div>
+        <form id="feeStructureForm" onsubmit="saveFeeStructure(event)">
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Total Academic Fees (Amount) *</label>
+                    <input type="number" id="fsTotalFees" min="0" step="0.01" required placeholder="e.g. 45000">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Due Date *</label>
+                        <input type="date" id="fsDueDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Academic Year</label>
+                        <input type="text" id="fsAcademicYear" placeholder="e.g. 2026-2027">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Fee Description / Remarks</label>
+                    <input type="text" id="fsRemarks" placeholder="e.g. Annual Tuition & Lab Fee">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="closeModal('feeStructureModal')">Cancel</button>
+                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check"></i> Save Fee Structure</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- MODAL 3: RECORD FEE PAYMENT -->
+<div class="modal" id="recordPaymentModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3><i class="fa-solid fa-money-bill-wave"></i> Record Fee Payment</h3>
+            <button class="modal-close" onclick="closeModal('recordPaymentModal')">&times;</button>
+        </div>
+        <form id="recordPaymentForm" onsubmit="saveFeePayment(event)">
+            <div class="modal-body">
+                <div id="rpSetupNotice" class="form-group" style="display:none;">
+                    <label>Total Academic Fees (Required since structure not yet set) *</label>
+                    <input type="number" id="rpInitialTotalFees" min="1" step="0.01" placeholder="Enter Total Academic Fees">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Payment Amount *</label>
+                        <input type="number" id="rpAmount" min="1" step="0.01" required placeholder="e.g. 15000">
+                    </div>
+                    <div class="form-group">
+                        <label>Payment Date *</label>
+                        <input type="date" id="rpDate" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Payment Method *</label>
+                        <select id="rpMethod" required>
+                            <option value="UPI">UPI / QR</option>
+                            <option value="Bank Transfer">Bank Transfer (NEFT/IMPS)</option>
+                            <option value="Credit / Debit Card">Credit / Debit Card</option>
+                            <option value="Cash">Cash</option>
+                            <option value="Cheque">Cheque</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Receipt Number *</label>
+                        <input type="text" id="rpReceiptNo" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Payment Remarks</label>
+                    <input type="text" id="rpNotes" placeholder="e.g. First Installment">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="closeModal('recordPaymentModal')">Cancel</button>
+                <button type="submit" class="btn btn-success"><i class="fa-solid fa-check"></i> Record Payment</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- MODAL 4: ADD / EDIT EXAMINATION MARKS -->
+<div class="modal" id="marksModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="marksModalTitle"><i class="fa-solid fa-graduation-cap"></i> Add Examination Marks</h3>
+            <button class="modal-close" onclick="closeModal('marksModal')">&times;</button>
+        </div>
+        <form id="marksForm" onsubmit="saveExamMark(event)">
+            <input type="hidden" id="mkEditId">
+            <div class="modal-body">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Examination Category *</label>
+                        <select id="mkExamType" required>
+                            <option value="Unit Test">Unit Test</option>
+                            <option value="Midterm Examination">Midterm Examination</option>
+                            <option value="Final Examination">Final Examination</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Examination Name *</label>
+                        <input type="text" id="mkExamName" required placeholder="e.g. Unit Test 1 / Final 2026">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Subject Name *</label>
+                        <input type="text" id="mkSubject" required placeholder="e.g. Machine Learning / Mathematics">
+                    </div>
+                    <div class="form-group">
+                        <label>Examination Date *</label>
+                        <input type="date" id="mkDate" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Maximum Marks *</label>
+                        <input type="number" id="mkMaxMarks" min="1" step="0.5" value="100" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Obtained Marks *</label>
+                        <input type="number" id="mkObtainedMarks" min="0" step="0.5" required placeholder="e.g. 84">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="closeModal('marksModal')">Cancel</button>
+                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save Marks</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="student-profile.js"></script>
+
+</body>
+</html>

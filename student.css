@@ -1,0 +1,337 @@
+/* ==========================================================
+   SMART SCHOOL ERP — COLLEGE LAB STUDENT MANAGEMENT STYLES
+   File: student.css
+   Scoped specifically to student forms, tables, filters and actions.
+   Does not override global layout, sidebar, or theme properties.
+   ========================================================== */
+
+/* Statistics 3-column Grid */
+.stats-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+/* Card Sections */
+.form-section,
+.list-section {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-default);
+    padding: 24px 28px;
+    border-radius: var(--r-lg);
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-sm);
+    transition: background var(--t-base), border-color var(--t-base);
+}
+
+.section-heading {
+    display: flex;
+    flex-direction: column; /* Heading ऊपर, filters नीचे */
+    align-items: stretch;
+    gap: 20px;
+    width: 100%;
+    margin-bottom: 24px;
+}
+.section-heading h2 {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    letter-spacing: -0.01em;
+}
+
+.section-heading h2 i {
+    color: var(--blue-600);
+}
+
+/* Form Grid */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.full-width-group {
+    grid-column: 1 / -1;
+}
+
+.input-group label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--text-secondary);
+}
+
+.input-group input,
+.input-group select {
+    width: 100%;
+    height: 42px;
+    border: 1px solid var(--border-default);
+    border-radius: var(--r-sm);
+    padding: 8px 12px;
+    outline: none;
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    font-size: 13px;
+    font-family: inherit;
+    transition: border-color var(--t-fast), box-shadow var(--t-fast);
+}
+
+.input-group input:focus,
+.input-group select:focus {
+    border-color: var(--blue-500);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.id-gen-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.id-gen-row input {
+    flex: 1;
+}
+
+.btn-gen-id {
+    background: var(--navy-800);
+    color: #ffffff;
+    border: none;
+    padding: 10px 14px;
+    border-radius: var(--r-sm);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background var(--t-fast);
+}
+
+.btn-gen-id:hover {
+    background: var(--blue-600);
+}
+
+/* Form Buttons */
+.form-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.form-buttons button {
+    padding: 10px 22px;
+    border: 1px solid transparent;
+    border-radius: var(--r-sm);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: inherit;
+    transition: all var(--t-fast);
+}
+
+.reset-btn {
+    background: var(--bg-muted);
+    color: var(--text-secondary);
+    border-color: var(--border-default) !important;
+}
+
+.reset-btn:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+.save-btn {
+    background: var(--blue-600);
+    color: #ffffff;
+}
+
+.save-btn:hover {
+    background: var(--blue-700);
+}
+
+#message {
+    margin-top: 14px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Filter Controls */
+.student-filter-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.student-filter-controls select,
+.student-filter-controls input[type="search"] {
+    height: 38px;
+    padding: 6px 12px;
+    border: 1px solid var(--border-default);
+    border-radius: var(--r-sm);
+    font-size: 13px;
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    font-family: inherit;
+    outline: none;
+}
+
+.student-filter-controls select:focus,
+.student-filter-controls input[type="search"]:focus {
+    border-color: var(--blue-500);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+#searchStudent {
+    width: 260px;
+}
+
+/* Table Enhancements */
+.table-container {
+    overflow-x: auto;
+    border-radius: var(--r-sm);
+    border: 1px solid var(--border-default);
+    margin-top: 12px;
+}
+
+.table-container table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 950px;
+}
+
+.student-photo {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--slate-200);
+    display: inline-block;
+    border: 1px solid var(--border-default);
+}
+
+.student-name-link {
+    color: var(--blue-600);
+    font-weight: 600;
+    text-decoration: none;
+    transition: color var(--t-fast);
+}
+
+.student-name-link:hover {
+    text-decoration: underline;
+    color: var(--blue-700);
+}
+
+body.dark-theme .student-name-link {
+    color: var(--blue-400);
+}
+
+/* Action Buttons */
+.action-btn {
+    border: none;
+    padding: 6px 10px;
+    margin: 2px;
+    border-radius: var(--r-xs);
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    transition: background var(--t-fast);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: inherit;
+}
+
+.view-btn {
+    background: #ecfdf5;
+    color: #059669;
+}
+.view-btn:hover {
+    background: #d1fae5;
+}
+
+.edit-btn {
+    background: #eff6ff;
+    color: #2563eb;
+}
+.edit-btn:hover {
+    background: #dbeafe;
+}
+
+.delete-btn {
+    background: #fef2f2;
+    color: #dc2626;
+}
+.delete-btn:hover {
+    background: #fee2e2;
+}
+
+.fee-btn {
+    background: #fffbeb;
+    color: #d97706;
+}
+.fee-btn:hover {
+    background: #fef3c7;
+}
+
+body.dark-theme .view-btn { background: rgba(16, 185, 129, 0.16); color: #34d399; }
+body.dark-theme .edit-btn { background: rgba(59, 130, 246, 0.16); color: #60a5fa; }
+body.dark-theme .delete-btn { background: rgba(239, 68, 68, 0.16); color: #f87171; }
+body.dark-theme .fee-btn { background: rgba(245, 158, 11, 0.16); color: #fbbf24; }
+
+/* Status Badges */
+.badge-present {
+    background: #ecfdf5;
+    color: #059669;
+    border: 1px solid #a7f3d0;
+}
+
+.badge-absent {
+    background: #fef2f2;
+    color: #dc2626;
+    border: 1px solid #fca5a5;
+}
+
+.badge-warning {
+    background: #fffbeb;
+    color: #d97706;
+    border: 1px solid #fde68a;
+}
+
+body.dark-theme .badge-present { background: rgba(16, 185, 129, 0.16); color: #34d399; border-color: rgba(16, 185, 129, 0.3); }
+body.dark-theme .badge-absent { background: rgba(239, 68, 68, 0.16); color: #f87171; border-color: rgba(239, 68, 68, 0.3); }
+body.dark-theme .badge-warning { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border-color: rgba(245, 158, 11, 0.3); }
+
+#emptyMessage {
+    text-align: center;
+    color: var(--text-muted);
+    padding: 30px;
+    font-size: 13.5px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .stats-grid-3 {
+        grid-template-columns: 1fr;
+    }
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    .section-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    #searchStudent {
+        width: 100%;
+    }
+}

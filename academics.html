@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academics, Faculty, Timetable &amp; Marks | AI Training Centre Monitor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="erp-theme.css">
+    <link rel="stylesheet" href="erp-futuristic.css?v=3.8">
+    <script src="erp-core.js?v=20261129n"></script>
+    <script src="erp-3d-effects.js?v=3.8"></script>
+    <style>
+        .acad-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+        .acad-tab-btn {
+            border: 1px solid var(--erp-border);
+            background: var(--erp-surface-muted);
+            color: var(--erp-slate-600);
+            padding: 9px 14px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+        .acad-tab-btn.active { background: var(--erp-blue); color: #ffffff; border-color: var(--erp-blue); }
+        .acad-section { display: none; flex-direction: column; gap: 18px; }
+        .acad-section.active { display: flex; }
+        .acad-form-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+        }
+        .acad-form-grid .field label {
+            display: block; font-size: 12px; font-weight: 600; color: var(--erp-slate-600); margin-bottom: 5px;
+        }
+        .acad-form-grid .field input,
+        .acad-form-grid .field select {
+            width: 100%; padding: 9px 11px; border: 1px solid var(--erp-border);
+            border-radius: 8px; font-size: 13px; background: var(--erp-surface-muted); color: var(--erp-navy-800);
+        }
+        @media (max-width: 1000px) { .acad-form-grid { grid-template-columns: 1fr 1fr; } }
+        @media (max-width: 600px) { .acad-form-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<div class="dashboard" id="dashboardShell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- ============================================
+         PREMIUM DARK NAVY SIDEBAR
+         ============================================ -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+
+        <!-- Brand -->
+        <div class="sidebar-top">
+            <div class="logo">
+                <div class="logo-mark">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div class="logo-text-group">
+                    <span class="logo-title" id="sidebarSchoolName">AI-Based Real-Time Monitoring</span>
+                    <span class="logo-subtitle">of Training Centres</span>
+                </div>
+            </div>
+            <button type="button" id="sidebarToggle" class="sidebar-toggle" title="Collapse Sidebar" aria-label="Toggle Sidebar">
+                <i class="fa-solid fa-angles-left"></i>
+            </button>
+        </div>
+
+        <!-- Navigation -->
+        <nav>
+            <div class="nav-section-label">Core Management</div>
+            <ul>
+                <li>
+                    <a href="index.html" title="Executive Dashboard">
+                        <i class="fa-solid fa-gauge-high"></i>
+                        <span class="nav-label">Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="student.html" title="Student Directory &amp; Admissions">
+                        <i class="fa-solid fa-user-graduate"></i>
+                        <span class="nav-label">Students</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="fees.html" title="Fee Management &amp; Receipts">
+                        <i class="fa-solid fa-file-invoice-dollar"></i>
+                        <span class="nav-label">Fee Management</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="academics.html" class="active" title="Teachers, Classes &amp; Academics">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                        <span class="nav-label">Academics</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="nav-section-label">AI Attendance &amp; Monitoring</div>
+            <ul>
+                <li>
+                    <a href="attendance.html" title="AI Face Recognition Terminal">
+                        <i class="fa-solid fa-camera"></i>
+                        <span class="nav-label">Face Recognition</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="attendance-manage.html" title="Attendance Logs &amp; Overrides">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                        <span class="nav-label">Manage Attendance</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="infrastructure.html" title="Infrastructure &amp; Assets">
+                        <i class="fa-solid fa-building-shield"></i>
+                        <span class="nav-label">Infrastructure</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="live-monitoring.html" title="Live Centre Monitoring">
+                        <i class="fa-solid fa-tower-broadcast"></i>
+                        <span class="nav-label">Live Monitoring</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="nav-section-label">Analytics &amp; System</div>
+            <ul>
+                <li>
+                    <a href="reports.html" title="Reports &amp; Exports">
+                        <i class="fa-solid fa-chart-bar"></i>
+                        <span class="nav-label">Reports &amp; Analytics</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="notifications.html" title="Important Notifications">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="nav-label">Notifications</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="settings.html" title="Centre Settings &amp; Access Control">
+                        <i class="fa-solid fa-sliders"></i>
+                        <span class="nav-label">Settings &amp; RBAC</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Footer -->
+        <div class="sidebar-footer">
+            <div class="sidebar-ai-badge">
+                <span class="pulse-dot"></span>
+                <span class="nav-label">Centralized Data Active</span>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- ============================================
+         MAIN WORKSPACE
+         ============================================ -->
+    <main class="main-content">
+
+        <!-- ——— Topbar ——— -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Open Navigation">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="page-heading-group">
+                    <span class="breadcrumb-trail">
+                        <i class="fa-solid fa-house" style="font-size:10px;"></i>
+                        <span>/</span>
+                        AI Centre Monitor
+                        <span>/</span>
+                        Academics
+                    </span>
+                    <h1>Academics, Faculty, Timetable &amp; Marks</h1>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <!-- AI System Status -->
+                <div class="ai-status-pill" title="Academic Database Active">
+                    <span class="pulse-dot"></span>
+                    <span id="aiTelemetryStatus">Academics Online</span>
+                </div>
+
+                <!-- Live Clock -->
+                <div class="live-clock" title="Local Date &amp; Time">
+                    <i class="fa-regular fa-clock" style="font-size:12px;"></i>
+                    <span id="liveClock">--:--:--</span>
+                </div>
+
+                <!-- Dark Mode Toggle -->
+                <button type="button" id="themeToggle" class="icon-btn" title="Toggle Theme" aria-label="Toggle Dark Mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                
+                <!-- Notifications Bell -->
+                <a href="notifications.html" class="icon-btn notif-btn" title="Notifications" aria-label="Notifications" style="text-decoration:none;">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notif-badge" id="topbarNotifBadge">0</span>
+                </a>
+
+                <!-- User Profile Dropdown -->
+                <div class="user-menu-wrapper">
+                    <button type="button" id="userMenuBtn" class="user-profile-btn" aria-expanded="false" aria-haspopup="true">
+                        <span class="user-avatar" id="topbarUserAvatar">AD</span>
+                        <span class="user-name-label" id="topbarUserRoleLabel">Admin</span>
+                        <i class="fa-solid fa-chevron-down chevron-icon"></i>
+                    </button>
+                    <div id="userMenuDropdown" class="user-dropdown" hidden role="menu">
+                        <div class="user-dropdown-header">
+                            <strong id="dropdownUserName">System Administrator</strong>
+                            <span id="dropdownUserRole">Access Role: Admin</span>
+                        </div>
+                        <a href="student.html"><i class="fa-solid fa-user-graduate"></i> Student Management</a>
+                        <a href="fees.html"><i class="fa-solid fa-file-invoice-dollar"></i> Fee Management</a>
+                        <a href="attendance.html"><i class="fa-solid fa-camera"></i> Face Recognition</a>
+                        <a href="academics.html"><i class="fa-solid fa-chalkboard-user"></i> Academics</a>
+                        <a href="settings.html"><i class="fa-solid fa-sliders"></i> Settings &amp; RBAC</a>
+                        <div class="dropdown-divider"></div>
+                        <a href="login.html" class="dropdown-logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Sign Out</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Summary KPIs -->
+        <section class="stats" style="grid-template-columns: repeat(3, 1fr);">
+            <div class="stat-card">
+                <div class="stat-card-top">
+                    <div class="stat-info"><p>Total Faculty</p><h2 id="acadKpiTeachers">0</h2></div>
+                    <div class="stat-icon blue"><i class="fa-solid fa-chalkboard-user"></i></div>
+                </div>
+                <div class="stat-meta">Faculty &amp; lab instructors</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-top">
+                    <div class="stat-info"><p>Departments &amp; Classes</p><h2 id="acadKpiClasses">0</h2></div>
+                    <div class="stat-icon purple"><i class="fa-solid fa-layer-group"></i></div>
+                </div>
+                <div class="stat-meta">Configured academic groups</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-top">
+                    <div class="stat-info"><p>Exam Marks Logged</p><h2 id="acadKpiMarks">0</h2></div>
+                    <div class="stat-icon green"><i class="fa-solid fa-award"></i></div>
+                </div>
+                <div class="stat-meta">Synced with Student Profiles</div>
+            </div>
+        </section>
+
+        <!-- Module Tabs -->
+        <div class="acad-tabs" id="acadTabs">
+            <button type="button" class="acad-tab-btn active" data-tab="teachers"><i class="fa-solid fa-chalkboard-user"></i> Faculty Directory</button>
+            <button type="button" class="acad-tab-btn" data-tab="classes"><i class="fa-solid fa-layer-group"></i> Classes &amp; Sections</button>
+            <button type="button" class="acad-tab-btn" data-tab="timetable"><i class="fa-solid fa-calendar-week"></i> Timetable</button>
+            <button type="button" class="acad-tab-btn" data-tab="exams"><i class="fa-solid fa-file-pen"></i> Examinations &amp; Marks</button>
+            <button type="button" class="acad-tab-btn" data-tab="parents"><i class="fa-solid fa-users-rectangle"></i> Parent Directory</button>
+        </div>
+
+        <!-- 1. Faculty Directory Tab -->
+        <section id="sec-teachers" class="acad-section active">
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3><i class="fa-solid fa-user-plus"></i> Add Faculty Member</h3>
+                        <span class="panel-subtitle">Manage college professors, lecturers, and lab instructors.</span>
+                    </div>
+                </div>
+                <form id="teacherForm">
+                    <div class="acad-form-grid">
+                        <div class="field"><label>Faculty ID *</label><input type="text" id="tId" placeholder="e.g. FAC-101" required></div>
+                        <div class="field"><label>Full Name *</label><input type="text" id="tName" placeholder="Full Name" required></div>
+                        <div class="field"><label>Designation *</label>
+                            <select id="tCategory">
+                                <option value="Professor">Professor</option>
+                                <option value="Associate Professor">Associate Professor</option>
+                                <option value="Assistant Professor">Assistant Professor</option>
+                                <option value="Lab Instructor">Lab Instructor</option>
+                                <option value="Lecturer">Lecturer</option>
+                            </select>
+                        </div>
+                        <div class="field"><label>Subject / Lab Specialization *</label><input type="text" id="tSubject" placeholder="e.g. AI Lab / Data Structures" required></div>
+                        <div class="field"><label>Assigned Department / Lab</label><input type="text" id="tClass" placeholder="e.g. CSE / AI Tech Lab"></div>
+                        <div class="field"><label>Contact Number *</label><input type="tel" id="tPhone" placeholder="Mobile Number" required></div>
+                        <div class="field"><label>Email</label><input type="email" id="tEmail" placeholder="Email Address"></div>
+                        <div class="field"><label>Status</label>
+                            <select id="tStatus"><option value="Active">Active</option><option value="On Leave">On Leave</option><option value="Inactive">Inactive</option></select>
+                        </div>
+                    </div>
+                    <div style="margin-top:12px; text-align:right;">
+                        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save Faculty Member</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading"><h3><i class="fa-solid fa-users"></i> Faculty Directory</h3></div>
+                <div style="overflow-x:auto;">
+                    <table>
+                        <thead><tr><th>ID</th><th>Name</th><th>Designation</th><th>Subject / Specialization</th><th>Assigned Dept / Lab</th><th>Phone &amp; Email</th><th>Status</th><th>Action</th></tr></thead>
+                        <tbody id="teachersTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Classes & Sections Tab -->
+        <section id="sec-classes" class="acad-section">
+            <div class="panel">
+                <div class="panel-heading"><h3><i class="fa-solid fa-plus-circle"></i> Configure Class &amp; Section</h3></div>
+                <form id="classForm">
+                    <div class="acad-form-grid">
+                        <div class="field"><label>Class Name *</label><input type="text" id="cName" placeholder="Class Name"  required></div>
+                        <div class="field"><label>Section *</label><input type="text" id="cSection" placeholder="Section" required></div>
+                        <div class="field"><label>Class Teacher</label><input type="text" id="cTeacher" placeholder="Teacher Name"></div>
+                        <div class="field"><label>Room &amp; Capacity</label><input type="text" id="cRoom" placeholder="e.g. Room 201 (40 Seats)"></div>
+                    </div>
+                    <div style="margin-top:12px; text-align:right;">
+                        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save Class / Section</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading"><h3><i class="fa-solid fa-table"></i> Registered Classes &amp; Student Count</h3></div>
+                <div style="overflow-x:auto;">
+                    <table>
+                        <thead><tr><th>Class</th><th>Section</th><th>Class Teacher</th><th>Room / Capacity</th><th>Enrolled Students</th><th>Action</th></tr></thead>
+                        <tbody id="classesTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Timetable Tab -->
+        <section id="sec-timetable" class="acad-section">
+            <div class="panel">
+                <div class="panel-heading"><h3><i class="fa-solid fa-calendar-plus"></i> Add Timetable Period</h3></div>
+                <form id="timetableForm">
+                    <div class="acad-form-grid">
+                        <div class="field"><label>Class &amp; Section *</label><input type="text" id="ttClass" placeholder="Class Name " required></div>
+                        <div class="field"><label>Day of Week *</label>
+                            <select id="ttDay"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option></select>
+                        </div>
+                        <div class="field"><label>Time Slot *</label><input type="text" id="ttTime" placeholder="e.g. 09:00 AM - 09:45 AM" required></div>
+                        <div class="field"><label>Subject &amp; Teacher *</label><input type="text" id="ttSubject" placeholder="e.g. Physics - Prof. Verma" required></div>
+                    </div>
+                    <div style="margin-top:12px; text-align:right;">
+                        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Add Period</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading"><h3><i class="fa-solid fa-clock"></i> Class Schedule &amp; Timetable</h3></div>
+                <div style="overflow-x:auto;">
+                    <table>
+                        <thead><tr><th>Class / Section</th><th>Day</th><th>Time Slot</th><th>Subject &amp; Faculty</th><th>Action</th></tr></thead>
+                        <tbody id="timetableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Examinations & Marks Tab -->
+        <section id="sec-exams" class="acad-section">
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3><i class="fa-solid fa-award"></i> Record Student Examination Marks</h3>
+                        <span class="panel-subtitle">Select a verified student from central Student Management. Results sync directly to Student Profile.</span>
+                    </div>
+                </div>
+                <form id="marksForm">
+                    <div class="acad-form-grid">
+                        <div class="field"><label>Student *</label><select id="mStudentSelect" required></select></div>
+                        <div class="field"><label>Subject Name *</label><input type="text" id="mSubject" placeholder="e.g. Computer Science" required></div>
+                        <div class="field"><label>Exam Type *</label>
+                            <select id="mType"><option value="Unit Test">Unit Test</option><option value="Mid-Term">Mid-Term</option><option value="Final Exam">Final Exam</option><option value="Practical">Practical</option></select>
+                        </div>
+                        <div class="field"><label>Exam Name *</label><input type="text" id="mName" placeholder="e.g. Term 1 Assessment" required></div>
+                        <div class="field"><label>Exam Date *</label><input type="date" id="mDate" required></div>
+                        <div class="field"><label>Max Marks *</label><input type="number" id="mMax" value="100" min="1" required></div>
+                        <div class="field"><label>Obtained Marks *</label><input type="number" id="mObtained" min="0" step="0.5" required></div>
+                    </div>
+                    <div style="margin-top:12px; text-align:right;">
+                        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save Exam Marks</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading"><h3><i class="fa-solid fa-chart-simple"></i> Recent Examination Results</h3></div>
+                <div style="overflow-x:auto;">
+                    <table>
+                        <thead><tr><th>Student</th><th>Subject</th><th>Exam Type</th><th>Exam Name</th><th>Date</th><th>Score</th><th>% &amp; Grade</th><th>Action</th></tr></thead>
+                        <tbody id="marksBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Parent Directory Tab (Centralized from Student Management) -->
+        <section id="sec-parents" class="acad-section">
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3><i class="fa-solid fa-users-rectangle"></i> Parent / Guardian Directory</h3>
+                        <span class="panel-subtitle">Retrieved live from central Student Management records (single source of truth).</span>
+                    </div>
+                    <input type="search" id="parentSearchInput" placeholder="Search parent or student..." style="padding:8px 12px; border:1px solid var(--erp-border); border-radius:8px; width:240px;">
+                </div>
+                <div style="overflow-x:auto;">
+                    <table>
+                        <thead><tr><th>Student ID</th><th>Student Name</th><th>Class / Sec</th><th>Parent / Guardian Name</th><th>Parent Contact</th><th>Home Address</th><th>Profile</th></tr></thead>
+                        <tbody id="parentsBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <footer>AI Training Centre Monitor · Academics, Faculty, Timetable &amp; Marks Management</footer>
+    </main>
+</div>
+
+<script src="academics.js"></script>
+</body>
+</html>

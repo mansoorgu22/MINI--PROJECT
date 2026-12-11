@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidate &amp; Trainee Management | AI Training Centre Monitor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;0,14..32,800;0,14..32,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css?v=3.8">
+    <link rel="stylesheet" href="erp-theme.css?v=3.8">
+    <link rel="stylesheet" href="erp-futuristic.css?v=3.8">
+    <link rel="stylesheet" href="student.css">
+    <script src="erp-core.js?v=20261129n"></script>
+    <script src="erp-3d-effects.js?v=3.8"></script>
+</head>
+
+<body>
+
+<div class="dashboard" id="dashboardShell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- ============================================
+         PREMIUM DARK NAVY SIDEBAR
+         ============================================ -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+
+        <!-- Brand -->
+        <div class="sidebar-top">
+            <div class="logo">
+                <div class="logo-mark">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div class="logo-text-group">
+                    <span class="logo-title" id="sidebarSchoolName">AI-Based Real-Time Monitoring</span>
+                    <span class="logo-subtitle">of Training Centres</span>
+                </div>
+            </div>
+            <button type="button" id="sidebarToggle" class="sidebar-toggle" title="Collapse Sidebar" aria-label="Toggle Sidebar">
+                <i class="fa-solid fa-angles-left"></i>
+            </button>
+        </div>
+
+        <!-- Navigation -->
+        <nav>
+            <div class="nav-section-label">Core Management</div>
+            <ul>
+                <li>
+                    <a href="index.html" title="Executive Dashboard">
+                        <i class="fa-solid fa-gauge-high"></i>
+                        <span class="nav-label">Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="student.html" class="active" title="Student Directory &amp; Admissions">
+                        <i class="fa-solid fa-user-graduate"></i>
+                        <span class="nav-label">Students</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="fees.html" title="Fee Management &amp; Receipts">
+                        <i class="fa-solid fa-file-invoice-dollar"></i>
+                        <span class="nav-label">Fee Management</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="academics.html" title="Teachers, Classes &amp; Academics">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                        <span class="nav-label">Academics</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="nav-section-label">AI Attendance &amp; Monitoring</div>
+            <ul>
+                <li>
+                    <a href="attendance.html" title="AI Face Recognition Terminal">
+                        <i class="fa-solid fa-camera"></i>
+                        <span class="nav-label">Face Recognition</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="attendance-manage.html" title="Attendance Logs &amp; Overrides">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                        <span class="nav-label">Manage Attendance</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="infrastructure.html" title="Infrastructure &amp; Assets">
+                        <i class="fa-solid fa-building-shield"></i>
+                        <span class="nav-label">Infrastructure</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="live-monitoring.html" title="Live Centre Monitoring">
+                        <i class="fa-solid fa-tower-broadcast"></i>
+                        <span class="nav-label">Live Monitoring</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="nav-section-label">Analytics &amp; System</div>
+            <ul>
+                <li>
+                    <a href="reports.html" title="Reports &amp; Exports">
+                        <i class="fa-solid fa-chart-bar"></i>
+                        <span class="nav-label">Reports &amp; Analytics</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="notifications.html" title="Important Notifications">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="nav-label">Notifications</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="settings.html" title="Centre Settings &amp; Access Control">
+                        <i class="fa-solid fa-sliders"></i>
+                        <span class="nav-label">Settings &amp; RBAC</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Footer -->
+        <div class="sidebar-footer">
+            <div class="sidebar-ai-badge">
+                <span class="pulse-dot"></span>
+                <span class="nav-label">Centralized Data Active</span>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- ============================================
+         MAIN WORKSPACE
+         ============================================ -->
+    <main class="main-content">
+
+        <!-- ——— Topbar ——— -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Open Navigation">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="page-heading-group">
+                    <span class="breadcrumb-trail" id="headerSchoolBreadcrumb">
+                        <i class="fa-solid fa-house" style="font-size:10px;"></i>
+                        <span>/</span>
+                        AI Centre Monitor
+                        <span>/</span> 
+                        Trainee Management   
+                    </span>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <!-- AI System Status -->
+                <div class="ai-status-pill" title="Central Student Record &amp; Biometric Integrity">
+                    <span class="pulse-dot"></span>
+                    <span id="aiTelemetryStatus">System Active</span>
+                </div>
+
+                <!-- Live Clock -->
+                <div class="live-clock" title="Local Date &amp; Time">
+                    <i class="fa-regular fa-clock" style="font-size:12px;"></i>
+                    <span id="liveClock">--:--:--</span>
+                </div>
+
+                <!-- Dark Mode Toggle -->
+                <button type="button" id="themeToggle" class="icon-btn" title="Toggle Dark Mode" aria-label="Toggle Dark Mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+
+                <!-- Notifications Bell -->
+                <a href="notifications.html" class="icon-btn notif-btn" title="Notifications" aria-label="Notifications" style="text-decoration:none;">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notif-badge" id="topbarNotifBadge">0</span>
+                </a>
+
+                <!-- User Profile Dropdown -->
+                <div class="user-menu-wrapper">
+                    <button type="button" id="userMenuBtn" class="user-profile-btn" aria-expanded="false" aria-haspopup="true">
+                        <span class="user-avatar" id="topbarUserAvatar">AD</span>
+                        <span class="user-name-label" id="topbarUserRoleLabel">Admin</span>
+                        <i class="fa-solid fa-chevron-down chevron-icon"></i>
+                    </button>
+                    <div id="userMenuDropdown" class="user-dropdown" hidden role="menu">
+                        <div class="user-dropdown-header">
+                            <strong id="dropdownUserName">System Administrator</strong>
+                            <span id="dropdownUserRole">Access Role: Admin</span>
+                        </div>
+                        <a href="student.html"><i class="fa-solid fa-user-graduate"></i> Student Management</a>
+                        <a href="fees.html"><i class="fa-solid fa-file-invoice-dollar"></i> Fee Management</a>
+                        <a href="attendance.html"><i class="fa-solid fa-camera"></i> Face Recognition</a>
+                        <a href="academics.html"><i class="fa-solid fa-chalkboard-user"></i> Academics</a>
+                        <a href="settings.html"><i class="fa-solid fa-sliders"></i> Settings &amp; RBAC</a>
+                        <div class="dropdown-divider"></div>
+                        <a href="login.html" class="dropdown-logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Sign Out</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Statistics -->
+        <section class="stats-grid-3" aria-label="Enrollment Metrics">
+            <div class="stat-card">
+                <div class="stat-card-top">
+                    <div class="stat-info">
+                        <p>Total Enrollments</p>
+                        <h2 id="totalStudents">0</h2>
+                    </div>
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                </div>
+                <div class="stat-meta">
+                    <i class="fa-solid fa-circle-info" style="font-size:10px;"></i>
+                    Registered college &amp; lab students
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-card-top">
+                    <div class="stat-info">
+                        <p>Present in Lab Today</p>
+                        <h2 id="presentStudents" style="color:var(--emerald-600);">0</h2>
+                    </div>
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-user-check"></i>
+                    </div>
+                </div>
+                <div class="stat-meta">
+                    <i class="fa-solid fa-circle-info" style="font-size:10px;"></i>
+                    Biometric &amp; verified attendance
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-card-top">
+                    <div class="stat-info">
+                        <p>Absent Today</p>
+                        <h2 id="absentStudents" style="color:var(--rose-600);">0</h2>
+                    </div>
+                    <div class="stat-icon orange">
+                        <i class="fa-solid fa-user-xmark"></i>
+                    </div>
+                </div>
+                <div class="stat-meta">
+                    <i class="fa-solid fa-circle-info" style="font-size:10px;"></i>
+                    Missing or unverified today
+                </div>
+            </div>
+        </section>
+
+        <!-- Add / Edit Student Form -->
+        <section class="form-section">
+            <div class="section-heading">
+                <h2>
+                    <i class="fa-solid fa-user-plus"></i>
+                    <span id="formTitle">Enrol New Student (College / Lab)</span>
+                </h2>
+            </div>
+
+            <form id="studentForm">
+                <input type="hidden" id="editStudentId">
+
+                <div class="form-grid">
+
+                    <!-- ── Identity & Enrollment ID ── -->
+                    <div class="input-group">
+                        <label>Enrollment ID *</label>
+                        <div class="id-gen-row">
+                            <input type="text" id="studentId" placeholder="e.g. STU101" required>
+                            <button type="button" id="generateIdBtn" class="btn-gen-id" title="Generate next unique ID">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> Auto ID
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Student Full Name *</label>
+                        <input type="text" id="studentName" placeholder="Enter full name" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Date of Birth *</label>
+                        <input type="date" id="dob" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Gender *</label>
+                        <select id="gender" required>
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <!-- ── Academic / College Lab Details ── -->
+                    <div class="input-group">
+                        <label>Programme / Degree *</label>
+                        <select id="course" required>
+                            <option value="">Select Programme</option>
+                            <option value="B.Tech - Computer Science">B.Tech – Computer Science</option>
+                            <option value="B.Tech - Artificial Intelligence">B.Tech – Artificial Intelligence</option>
+                            <option value="B.Tech - Data Science">B.Tech – Data Science</option>
+                            <option value="B.Tech - Electronics">B.Tech – Electronics &amp; Comm.</option>
+                            <option value="B.Tech - Mechanical">B.Tech – Mechanical Engg.</option>
+                            <option value="BCA">BCA – Bachelor of Computer Applications</option>
+                            <option value="MCA">MCA – Master of Computer Applications</option>
+                            <option value="M.Tech - AI">M.Tech – Artificial Intelligence</option>
+                            <option value="M.Tech - CS">M.Tech – Computer Science</option>
+                            <option value="B.Sc - IT">B.Sc – Information Technology</option>
+                            <option value="Diploma - CS">Diploma – Computer Science</option>
+                            <option value="Ph.D - CS">Ph.D – Computer Science</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Department / Branch *</label>
+                        <select id="studentClass" required>
+                            <option value="">Select Department</option>
+                            <option value="CSE">Computer Science &amp; Engg. (CSE)</option>
+                            <option value="IT">Information Technology (IT)</option>
+                            <option value="AI-ML">Artificial Intelligence &amp; ML</option>
+                            <option value="DS">Data Science (DS)</option>
+                            <option value="ECE">Electronics &amp; Comm. (ECE)</option>
+                            <option value="ME">Mechanical Engg. (ME)</option>
+                            <option value="CIVIL">Civil Engg.</option>
+                            <option value="MCA">MCA Department</option>
+                            <option value="MBA">Management Studies</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Year / Semester *</label>
+                        <select id="studentSection" required>
+                            <option value="">Select Year &amp; Semester</option>
+                            <option value="1st Year - Sem 1">1st Year – Sem 1</option>
+                            <option value="1st Year - Sem 2">1st Year – Sem 2</option>
+                            <option value="2nd Year - Sem 3">2nd Year – Sem 3</option>
+                            <option value="2nd Year - Sem 4">2nd Year – Sem 4</option>
+                            <option value="3rd Year - Sem 5">3rd Year – Sem 5</option>
+                            <option value="3rd Year - Sem 6">3rd Year – Sem 6</option>
+                            <option value="4th Year - Sem 7">4th Year – Sem 7</option>
+                            <option value="4th Year - Sem 8">4th Year – Sem 8</option>
+                           
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Register / Roll Number *</label>
+                        <input type="text" id="rollNumber" placeholder="e.g. 23CSE045" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Academic Batch *</label>
+                        <input type="text" id="academicYear" placeholder="e.g. 2024-2028" value="2024-2028">
+                    </div>
+
+                    <!-- ── Contact & Emergency ── -->
+                    <div class="input-group">
+                        <label>Student Mobile *</label>
+                        <input type="tel" id="mobile" placeholder="10-digit Mobile Number" pattern="[0-9+\-\s]{7,15}" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Student Email *</label>
+                        <input type="email" id="email" placeholder="e.g. student@example.com" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Emergency Contact / Guardian *</label>
+                        <input type="text" id="parentName" placeholder="Guardian / Contact Person Name" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Emergency Contact Number *</label>
+                        <input type="tel" id="parentContact" placeholder="Emergency Mobile Number" pattern="[0-9+\-\s]{7,15}" required>
+                    </div>
+
+                    <!-- ── Lab Centre & Status ── -->
+                    <div class="input-group">
+                        <label>Lab / Campus Centre *</label>
+                        <select id="centre" required>
+                            <option value="C001" selected>Centre 01 – Downtown AI Tech Lab</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Enrollment Date *</label>
+                        <input type="date" id="joiningDate" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Enrollment Status *</label>
+                        <select id="studentStatus" required>
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                            <option value="On Leave">On Leave</option>
+                            <option value="Dropped">Dropped</option>
+                            <option value="Graduated">Graduated / Passed Out</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Student Photo</label>
+                        <input type="file" id="photo" accept="image/*">
+                    </div>
+
+                    <div class="input-group full-width-group">
+                        <label>Residential / Hostel Address *</label>
+                        <input type="text" id="address" placeholder="Current residential or hostel address" required>
+                    </div>
+                </div>
+
+                <div class="form-buttons">
+                    <button type="reset" class="reset-btn" id="resetBtn">
+                        <i class="fa-solid fa-rotate-left"></i> Reset
+                    </button>
+
+                    <button type="submit" class="save-btn" id="saveStudentBtn">
+                        <i class="fa-solid fa-floppy-disk"></i> Save Enrollment
+                    </button>
+                </div>
+
+                <p id="message"></p>
+            </form>
+        </section>
+
+        <!-- Student List -->
+        <section class="list-section">
+            <div class="section-heading">
+                <h2>
+                    <i class="fa-solid fa-list"></i> Enrolled Students Directory
+                </h2> 
+
+                <div class="student-filter-controls">
+                    <select id="filterClass">
+                        <option value="">All Departments</option>
+                    </select>
+                    <select id="filterSection">
+                        <option value="">All Years / Semesters</option>
+                    </select>
+                    <select id="filterStatus">
+                        <option value="">All Statuses</option>
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                        <option value="On Leave">On Leave</option>
+                        <option value="Dropped">Dropped</option>
+                        <option value="Graduated">Graduated</option>
+                    </select>
+                    <button type="button" id="exportStudentsBtn" class="reset-btn" style="padding:8px 14px; font-size:12.5px;">
+                        <i class="fa-solid fa-file-csv"></i> Export CSV
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Photo</th>
+                            <th>Enrollment ID</th>
+                            <th>Student Name &amp; Contact</th>
+                            <th>Programme &amp; Dept</th>
+                            <th>Year / Sem &amp; Roll</th>
+                            <th>Lab Centre</th>
+                            <th>Status</th>
+                            <th>Face Biometric</th>
+                            <th>Lab Attendance</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentTable">
+                        <!-- Rendered by student.js -->
+                    </tbody>
+                </table>
+            </div>
+
+            <p id="emptyMessage" style="display:none;">No students enrolled yet.</p>
+        </section>
+
+        <footer style="text-align:center;color:var(--text-muted);padding:24px;font-size:12px;">
+            AI Training Centre Monitor &nbsp;·&nbsp; Real-Time Candidate &amp; Trainee Management Platform &nbsp;·&nbsp; Centralized Data Engine
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="student.js?v=3.5"></script>
+
+</body>
+</html>

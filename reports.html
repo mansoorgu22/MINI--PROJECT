@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports &amp; Compliance Analytics | AI Training Centre Monitor</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="erp-theme.css">
+    <link rel="stylesheet" href="erp-futuristic.css?v=3.8">
+    <script src="erp-core.js?v=20261129n"></script>
+    <script src="erp-3d-effects.js?v=3.8"></script>
+    <style>
+        .report-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            padding: 10px 18px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-btn:hover {
+            color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .tab-btn.active {
+            color: white;
+            background: var(--primary);
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard" id="dashboardShell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- ============================================
+         PREMIUM DARK NAVY SIDEBAR
+         ============================================ -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+
+        <!-- Brand -->
+        <div class="sidebar-top">
+            <div class="logo">
+                <div class="logo-mark">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div class="logo-text-group">
+                    <span class="logo-title" id="sidebarSchoolName">AI-Based Real-Time Monitoring</span>
+                    <span class="logo-subtitle">of Training Centres</span>
+                </div>
+            </div>
+            <button type="button" id="sidebarToggle" class="sidebar-toggle" title="Collapse Sidebar" aria-label="Toggle Sidebar">
+                <i class="fa-solid fa-angles-left"></i>
+            </button>
+        </div>
+
+        <!-- Navigation -->
+        <nav>
+            <div class="nav-section-label">Core Management</div>
+            <ul>
+                <li>
+                    <a href="index.html" title="Executive Dashboard">
+                        <i class="fa-solid fa-gauge-high"></i>
+                        <span class="nav-label">Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="student.html" title="Student Directory &amp; Admissions">
+                        <i class="fa-solid fa-user-graduate"></i>
+                        <span class="nav-label">Students</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="fees.html" title="Fee Management &amp; Receipts">
+                        <i class="fa-solid fa-file-invoice-dollar"></i>
+                        <span class="nav-label">Fee Management</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="academics.html" title="Teachers, Classes &amp; Academics">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                        <span class="nav-label">Academics</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="nav-section-label">AI Attendance &amp; Monitoring</div>
+            <ul>
+                <li>
+                    <a href="attendance.html" title="AI Face Recognition Terminal">
+                        <i class="fa-solid fa-camera"></i>
+                        <span class="nav-label">Face Recognition</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="attendance-manage.html" title="Attendance Logs &amp; Overrides">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                        <span class="nav-label">Manage Attendance</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="infrastructure.html" title="Infrastructure &amp; Assets">
+                        <i class="fa-solid fa-building-shield"></i>
+                        <span class="nav-label">Infrastructure</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="live-monitoring.html" title="Live Centre Monitoring">
+                        <i class="fa-solid fa-tower-broadcast"></i>
+                        <span class="nav-label">Live Monitoring</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="nav-section-label">Analytics &amp; System</div>
+            <ul>
+                <li>
+                    <a href="reports.html" class="active" title="Reports &amp; Exports">
+                        <i class="fa-solid fa-chart-bar"></i>
+                        <span class="nav-label">Reports &amp; Analytics</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="notifications.html" title="Important Notifications">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="nav-label">Notifications</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="settings.html" title="Centre Settings &amp; Access Control">
+                        <i class="fa-solid fa-sliders"></i>
+                        <span class="nav-label">Settings &amp; RBAC</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Footer -->
+        <div class="sidebar-footer">
+            <div class="sidebar-ai-badge">
+                <span class="pulse-dot"></span>
+                <span class="nav-label">Centralized Data Active</span>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- ============================================
+         MAIN WORKSPACE
+         ============================================ -->
+    <main class="main-content">
+
+        <!-- ——— Topbar ——— -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Open Navigation">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="page-heading-group">
+                    <span class="breadcrumb-trail">
+                        <i class="fa-solid fa-house" style="font-size:10px;"></i>
+                        <span>/</span>
+                        AI Centre Monitor
+                        <span>/</span>
+                        Analytics &amp; System
+                    </span>
+                    <h1>Reports &amp; Analytical Insights</h1>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <!-- AI System Status -->
+                <div class="ai-status-pill" title="Reporting &amp; Export Engine Ready">
+                    <span class="pulse-dot"></span>
+                    <span id="aiTelemetryStatus">Analytics Engine</span>
+                </div>
+
+                <!-- Live Clock -->
+                <div class="live-clock" title="Local Date &amp; Time">
+                    <i class="fa-regular fa-clock" style="font-size:12px;"></i>
+                    <span id="liveClock">--:--:--</span>
+                </div>
+
+                <!-- Dark Mode Toggle -->
+                <button type="button" id="themeToggle" class="icon-btn" title="Toggle Theme" aria-label="Toggle Dark Mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                
+                <!-- Notifications Bell -->
+                <a href="notifications.html" class="icon-btn notif-btn" title="Notifications" aria-label="Notifications" style="text-decoration:none;">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notif-badge" id="topbarNotifBadge">0</span>
+                </a>
+
+                <!-- User Profile Dropdown -->
+                <div class="user-menu-wrapper">
+                    <button type="button" id="userMenuBtn" class="user-profile-btn" aria-expanded="false" aria-haspopup="true">
+                        <span class="user-avatar" id="topbarUserAvatar">AD</span>
+                        <span class="user-name-label" id="topbarUserRoleLabel">Admin</span>
+                        <i class="fa-solid fa-chevron-down chevron-icon"></i>
+                    </button>
+                    <div id="userMenuDropdown" class="user-dropdown" hidden role="menu">
+                        <div class="user-dropdown-header">
+                            <strong id="dropdownUserName">System Administrator</strong>
+                            <span id="dropdownUserRole">Access Role: Admin</span>
+                        </div>
+                        <a href="student.html"><i class="fa-solid fa-user-graduate"></i> Student Management</a>
+                        <a href="fees.html"><i class="fa-solid fa-file-invoice-dollar"></i> Fee Management</a>
+                        <a href="attendance.html"><i class="fa-solid fa-camera"></i> Face Recognition</a>
+                        <a href="academics.html"><i class="fa-solid fa-chalkboard-user"></i> Academics</a>
+                        <a href="settings.html"><i class="fa-solid fa-sliders"></i> Settings &amp; RBAC</a>
+                        <div class="dropdown-divider"></div>
+                        <a href="login.html" class="dropdown-logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Sign Out</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Print Header for PDF / Paper Printout -->
+        <div class="print-header">
+            <h1 style="font-size: 24px; color: #172554;">AI TRAINING CENTRE MONITORING SYSTEM</h1>
+            <h3 id="printReportTitle" style="font-size: 16px; margin: 6px 0; color: #334155;">Official Training Centre Attendance &amp; Infrastructure Compliance Audit Report</h3>
+            <p id="printReportMeta" style="font-size: 12px; color: #64748b; margin-bottom: 20px;"></p>
+        </div>
+
+        <!-- 1. Report Dashboard (5 KPI Analytics Cards) -->
+        <section class="stats" style="grid-template-columns: repeat(5, 1fr); margin-bottom: 24px;">
+            <div class="stat-card">
+                <div class="stat-icon blue"><i class="fa-solid fa-users"></i></div>
+                <p>Total Trainees / Students</p>
+                <h2 id="repTotalStudents">0</h2>
+                <span>Enrolled in Training Centre</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green"><i class="fa-solid fa-circle-check"></i></div>
+                <p>Present Students</p>
+                <h2 id="repPresentCount">0</h2>
+                <span class="good">Marked present</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange"><i class="fa-solid fa-circle-xmark"></i></div>
+                <p>Absent Students</p>
+                <h2 id="repAbsentCount">0</h2>
+                <span class="warning">Pending or absent</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon purple"><i class="fa-solid fa-chart-pie"></i></div>
+                <p>Attendance Rate</p>
+                <h2 id="repRatePercent">0%</h2>
+                <span>Overall percentage</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon blue" style="background:#ede9fe; color:#7c3aed;"><i class="fa-solid fa-database"></i></div>
+                <p>Total Records</p>
+                <h2 id="repTotalRecords">0</h2>
+                <span>Lifetime logs</span>
+            </div>
+        </section>
+
+        <!-- 2. Attendance Reports Category Tabs -->
+        <div class="report-tabs">
+            <button class="tab-btn active" onclick="switchReportCategory('attendance-daily', this)">
+                <i class="fa-solid fa-calendar-day"></i> Daily Report
+            </button>
+            <button class="tab-btn" onclick="switchReportCategory('attendance-weekly', this)">
+                <i class="fa-solid fa-calendar-week"></i> Weekly Report
+            </button>
+            <button class="tab-btn" onclick="switchReportCategory('attendance-monthly', this)">
+                <i class="fa-solid fa-calendar"></i> Monthly Report
+            </button>
+            <button class="tab-btn" onclick="switchReportCategory('attendance-student', this)">
+                <i class="fa-solid fa-user-graduate"></i> Student-Wise
+            </button>
+            <button class="tab-btn" onclick="switchReportCategory('attendance-class', this)">
+                <i class="fa-solid fa-chalkboard-user"></i> Class-Wise
+            </button>
+            <button class="tab-btn" onclick="switchReportCategory('attendance-centre', this)">
+                <i class="fa-solid fa-building-columns"></i> Centre-Wise
+            </button>
+            <button class="tab-btn" onclick="switchReportCategory('infrastructure', this)">
+                <i class="fa-solid fa-building"></i> Infrastructure Report
+            </button>
+            <button class="tab-btn" onclick="switchReportCategory('fees-student', this)">
+                <i class="fa-solid fa-indian-rupee-sign"></i> Student-Wise Fees
+            </button>
+            <button class="tab-btn" onclick="switchReportCategory('fees-outstanding', this)">
+                <i class="fa-solid fa-hourglass-half"></i> Outstanding Fees
+            </button>
+        </div>
+
+        <!-- 4. Search and Filter Bar -->
+        <div class="filter-bar">
+            <div class="filter-group">
+                <label>Start Date</label>
+                <input type="date" id="repStartDate" class="filter-control" onchange="generateReport()">
+            </div>
+
+            <div class="filter-group">
+                <label>End Date</label>
+                <input type="date" id="repEndDate" class="filter-control" onchange="generateReport()">
+            </div>
+
+            <div class="filter-group" id="groupFilterClass">
+                <label>Class / Course</label>
+                <select id="repFilterClass" class="filter-control" onchange="generateReport()">
+                    <option value="">All Classes / Courses</option>
+                    <option value="Computer Science">Computer Science</option>
+                    <option value="Web Development">Web Development</option>
+                    <option value="Artificial Intelligence">Artificial Intelligence</option>
+                    <option value="Data Science">Data Science</option>
+                    <option value="Digital Marketing">Digital Marketing</option>
+                </select>
+            </div>
+
+            <div class="filter-group" id="groupFilterCentre">
+                <label>Centre</label>
+                <select id="repFilterCentre" class="filter-control" onchange="generateReport()">
+                    <option value="">All Centres</option>
+                </select>
+            </div>
+
+            <div class="filter-group" id="groupFilterStatus">
+                <label>Attendance Status</label>
+                <select id="repFilterStatus" class="filter-control" onchange="generateReport()">
+                    <option value="">All Statuses</option>
+                    <option value="Present">Present Only</option>
+                    <option value="Absent">Absent Only</option>
+                </select>
+            </div>
+
+            <div class="filter-group" style="flex: 2;">
+                <label>Search Student</label>
+                <input type="text" id="repSearchInput" class="filter-control" placeholder="Search by Student ID or Name..." oninput="generateReport()">
+            </div>
+        </div>
+
+        <!-- 5. Export Action Bar -->
+        <div class="page-header" style="margin-bottom: 15px;">
+            <div class="page-header-title">
+                <h3 id="currentReportHeading" style="font-size: 16px; color: var(--text-primary);">Daily Attendance Report</h3>
+                <p id="reportSummaryLine" style="font-size: 12px; color: var(--text-secondary);">Showing attendance entries</p>
+            </div>
+            <div class="topbar-actions">
+                <button class="btn btn-primary" onclick="downloadCSVReport()">
+                    <i class="fa-solid fa-file-csv"></i> Download CSV
+                </button>
+                <button class="btn btn-secondary" onclick="printReport()">
+                    <i class="fa-solid fa-print"></i> Print / PDF Export
+                </button>
+            </div>
+        </div>
+
+        <!-- 3. Report Information Table -->
+        <div class="table-responsive">
+            <table class="erp-table" id="reportTable">
+                <thead id="reportTableHead">
+                    <!-- Populated dynamically by reports.js -->
+                </thead>
+                <tbody id="reportTableBody">
+                    <!-- Populated dynamically by reports.js -->
+                </tbody>
+            </table>
+        </div>
+
+        <footer>
+            &copy; 2026 AI Training Centre Monitoring System - Report Management Module.
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="reports.js"></script>
+
+</body>
+</html>

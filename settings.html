@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centre Settings, Profile &amp; RBAC | AI Training Centre Monitor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="erp-theme.css">
+    <link rel="stylesheet" href="erp-futuristic.css?v=3.8">
+    <script src="erp-core.js?v=20261129n"></script>
+    <script src="erp-3d-effects.js?v=3.8"></script>
+    <style>
+        .settings-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px; }
+        .form-stack { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .form-stack .full { grid-column: 1 / -1; }
+        .form-stack label { display: block; font-size: 12px; font-weight: 600; color: var(--erp-slate-600); margin-bottom: 5px; }
+        .form-stack input, .form-stack select {
+            width: 100%; padding: 9px 12px; border: 1px solid var(--erp-border);
+            border-radius: 9px; font-size: 13px; background: var(--erp-surface-muted); color: var(--erp-navy-800);
+        }
+        .security-notice {
+            padding: 12px 14px; border-radius: 10px; background: #fffbeb;
+            border: 1px solid #fde68a; color: #92400e; font-size: 12.5px; line-height: 1.5;
+        }
+        .perm-pill {
+            display: inline-block; padding: 3px 9px; margin: 3px; border-radius: 999px;
+            font-size: 11.5px; font-weight: 600; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;
+        }
+        .verified-identity-card {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+            gap: 10px; padding: 12px 14px; border-radius: 10px; margin-bottom: 14px;
+            background: var(--erp-surface-muted); border: 1px solid var(--erp-border);
+        }
+        .role-pill {
+            display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
+            border-radius: 999px; font-size: 12px; font-weight: 700;
+            background: #dbeafe; color: #1e40af;
+        }
+        .status-badge {
+            display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+        }
+        .status-badge.active { background: #dcfce7; color: #166534; }
+        .status-badge.inactive { background: #fee2e2; color: #991b1b; }
+        .status-badge.suspended { background: #fef3c7; color: #92400e; }
+        .reset-flag-pill {
+            display: inline-block; margin-left: 6px; padding: 2px 7px; border-radius: 6px;
+            font-size: 10.5px; font-weight: 700; background: #fef3c7; color: #b45309;
+        }
+        .users-table-wrap { overflow-x: auto; }
+        .users-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        .users-table th, .users-table td {
+            padding: 10px 12px; border-bottom: 1px solid var(--erp-border); text-align: left; vertical-align: middle;
+        }
+        .users-table th {
+            font-size: 11.5px; text-transform: uppercase; letter-spacing: .04em;
+            color: var(--erp-slate-500); background: var(--erp-surface-muted);
+        }
+        .action-btn-group { display: flex; flex-wrap: wrap; gap: 6px; }
+        .btn-xs { padding: 5px 9px; font-size: 11.5px; border-radius: 7px; }
+        .erp-modal-overlay {
+            position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+            display: flex; align-items: center; justify-content: center; padding: 18px; z-index: 2000;
+        }
+        .erp-modal-overlay[hidden] { display: none; }
+        .erp-modal-card {
+            width: 100%; max-width: 540px; max-height: 92vh; overflow-y: auto;
+            background: #ffffff; border-radius: 14px; padding: 22px 24px;
+            box-shadow: 0 22px 50px rgba(15, 23, 42, 0.25);
+        }
+        .erp-modal-head {
+            display: flex; align-items: center; justify-content: space-between;
+            margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--erp-border);
+        }
+        .erp-modal-close {
+            border: none; background: var(--erp-surface-muted); width: 30px; height: 30px;
+            border-radius: 8px; font-size: 18px; cursor: pointer; color: var(--erp-slate-600);
+        }
+        .token-reveal-box {
+            margin-top: 12px; padding: 12px 14px; border-radius: 10px;
+            background: #f0fdf4; border: 1px solid #86efac; color: #166534; font-size: 12.5px;
+        }
+        .token-code {
+            display: flex; align-items: center; justify-content: space-between; gap: 8px;
+            margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: #ffffff;
+            border: 1px dashed #16a34a; font-family: monospace; font-size: 14px; font-weight: 700;
+        }
+        @media (max-width: 1000px) { .settings-grid, .form-stack { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<div class="dashboard" id="dashboardShell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- ============================================
+         PREMIUM DARK NAVY SIDEBAR
+         ============================================ -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+
+        <!-- Brand -->
+        <div class="sidebar-top">
+            <div class="logo">
+                <div class="logo-mark">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div class="logo-text-group">
+                    <span class="logo-title" id="sidebarSchoolName">AI-Based Real-Time Monitoring</span>
+                    <span class="logo-subtitle">of Training Centres</span>
+                </div>
+            </div>
+            <button type="button" id="sidebarToggle" class="sidebar-toggle" title="Collapse Sidebar" aria-label="Toggle Sidebar">
+                <i class="fa-solid fa-angles-left"></i>
+            </button>
+        </div>
+
+        <!-- Navigation -->
+        <nav>
+            <div class="nav-section-label">Core Management</div>
+            <ul>
+                <li>
+                    <a href="index.html" title="Executive Dashboard">
+                        <i class="fa-solid fa-gauge-high"></i>
+                        <span class="nav-label">Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="student.html" title="Student Directory &amp; Admissions">
+                        <i class="fa-solid fa-user-graduate"></i>
+                        <span class="nav-label">Students</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="fees.html" title="Fee Management &amp; Receipts">
+                        <i class="fa-solid fa-file-invoice-dollar"></i>
+                        <span class="nav-label">Fee Management</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="academics.html" title="Teachers, Classes &amp; Academics">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                        <span class="nav-label">Academics</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="nav-section-label">AI Attendance &amp; Monitoring</div>
+            <ul>
+                <li>
+                    <a href="attendance.html" title="AI Face Recognition Terminal">
+                        <i class="fa-solid fa-camera"></i>
+                        <span class="nav-label">Face Recognition</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="attendance-manage.html" title="Attendance Logs &amp; Overrides">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                        <span class="nav-label">Manage Attendance</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="infrastructure.html" title="Infrastructure &amp; Assets">
+                        <i class="fa-solid fa-building-shield"></i>
+                        <span class="nav-label">Infrastructure</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="live-monitoring.html" title="Live Centre Monitoring">
+                        <i class="fa-solid fa-tower-broadcast"></i>
+                        <span class="nav-label">Live Monitoring</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="nav-section-label">Analytics &amp; System</div>
+            <ul>
+                <li>
+                    <a href="reports.html" title="Reports &amp; Exports">
+                        <i class="fa-solid fa-chart-bar"></i>
+                        <span class="nav-label">Reports &amp; Analytics</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="notifications.html" title="Important Notifications">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="nav-label">Notifications</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="settings.html" class="active" title="Centre Settings &amp; Access Control">
+                        <i class="fa-solid fa-sliders"></i>
+                        <span class="nav-label">Settings &amp; RBAC</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Footer -->
+        <div class="sidebar-footer">
+            <div class="sidebar-ai-badge">
+                <span class="pulse-dot"></span>
+                <span class="nav-label">Centralized Data Active</span>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- ============================================
+         MAIN WORKSPACE
+         ============================================ -->
+    <main class="main-content">
+
+        <!-- ——— Topbar ——— -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Open Navigation">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="page-heading-group">
+                    <span class="breadcrumb-trail">
+                        <i class="fa-solid fa-house" style="font-size:10px;"></i>
+                        <span>/</span>
+                        AI Centre Monitor
+                        <span>/</span>
+                        Analytics &amp; System
+                    </span>
+                    <h1>Training Centre Settings, Profile &amp; Access Control</h1>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <!-- AI System Status -->
+                <div class="ai-status-pill" title="System Settings Active">
+                    <span class="pulse-dot"></span>
+                    <span id="aiTelemetryStatus">RBAC Engine Active</span>
+                </div>
+
+                <!-- Live Clock -->
+                <div class="live-clock" title="Local Date &amp; Time">
+                    <i class="fa-regular fa-clock" style="font-size:12px;"></i>
+                    <span id="liveClock">--:--:--</span>
+                </div>
+
+                <!-- Dark Mode Toggle -->
+                <button type="button" id="themeToggle" class="icon-btn" title="Toggle Theme" aria-label="Toggle Dark Mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                
+                <!-- Notifications Bell -->
+                <a href="notifications.html" class="icon-btn notif-btn" title="Notifications" aria-label="Notifications" style="text-decoration:none;">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notif-badge" id="topbarNotifBadge">0</span>
+                </a>
+
+                <!-- User Profile Dropdown -->
+                <div class="user-menu-wrapper">
+                    <button type="button" id="userMenuBtn" class="user-profile-btn" aria-expanded="false" aria-haspopup="true">
+                        <span class="user-avatar" id="topbarUserAvatar">AD</span>
+                        <span class="user-name-label" id="topbarUserRoleLabel">Admin</span>
+                        <i class="fa-solid fa-chevron-down chevron-icon"></i>
+                    </button>
+                    <div id="userMenuDropdown" class="user-dropdown" hidden role="menu">
+                        <div class="user-dropdown-header">
+                            <strong id="dropdownUserName">System Administrator</strong>
+                            <span id="dropdownUserRole">Access Role: Admin</span>
+                        </div>
+                        <a href="student.html"><i class="fa-solid fa-user-graduate"></i> Student Management</a>
+                        <a href="fees.html"><i class="fa-solid fa-file-invoice-dollar"></i> Fee Management</a>
+                        <a href="attendance.html"><i class="fa-solid fa-camera"></i> Face Recognition</a>
+                        <a href="academics.html"><i class="fa-solid fa-chalkboard-user"></i> Academics</a>
+                        <a href="settings.html"><i class="fa-solid fa-sliders"></i> Settings &amp; RBAC</a>
+                        <div class="dropdown-divider"></div>
+                        <a href="login.html" class="dropdown-logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Sign Out</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section class="settings-grid">
+            <!-- Centre Settings -->
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3><i class="fa-solid fa-building-columns"></i> Training Centre Profile &amp; Branding</h3>
+                        <span class="panel-subtitle">Displayed on Dashboard headers, Training Fee Receipts, and Exported Reports.</span>
+                    </div>
+                </div>
+                <form id="schoolSettingsForm">
+                    <div class="form-stack">
+                        <div class="full"><label>Training Centre / Institution Name *</label><input type="text" id="setSchoolName" required></div>
+                        <div class="full"><label>Tagline / Subtitle</label><input type="text" id="setTagline"></div>
+                        <div class="full"><label>Campus Address</label><input type="text" id="setAddress"></div>
+                        <div><label>Contact Phone</label><input type="text" id="setPhone"></div>
+                        <div><label>Official Email</label><input type="email" id="setEmail"></div>
+                        <div><label>Active Academic Year</label><input type="text" id="setAcademicYear" required></div>
+                        <div><label>Receipt Prefix</label><input type="text" id="setReceiptPrefix" required></div>
+                    </div>
+                    <div style="margin-top:16px; text-align:right;">
+                        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save Centre Settings</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Verified Account Profile & Password Security -->
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3><i class="fa-solid fa-user-shield"></i> My Account &amp; Password Security</h3>
+                        <span class="panel-subtitle">Server-verified session identity, RBAC permissions, and credential management.</span>
+                    </div>
+                </div>
+
+                <div class="verified-identity-card">
+                    <div>
+                        <div style="font-size:13px; font-weight:700; color:var(--erp-navy-800);" id="verifiedIdentityName">Verifying account...</div>
+                        <div style="font-size:12px; color:var(--erp-slate-500);" id="verifiedIdentityMeta">Username: —</div>
+                    </div>
+                    <span class="role-pill" id="verifiedRoleBadge"><i class="fa-solid fa-shield-halved"></i> —</span>
+                </div>
+
+                <form id="userProfileForm">
+                    <div class="form-stack">
+                        <div><label>Display Name *</label><input type="text" id="setUserName" required></div>
+                        <div><label>Account Role (Server-Enforced)</label><input type="text" id="setUserRole" readonly style="cursor:not-allowed; opacity:0.85;"></div>
+                        <div><label>Email Address</label><input type="email" id="setUserEmail" placeholder="name@trainingcentre.org"></div>
+                        <div><label>Phone Number</label><input type="text" id="setUserPhone" placeholder="Contact phone"></div>
+                    </div>
+                    <div style="margin-top:12px;">
+                        <label style="font-size:12px; font-weight:600; color:var(--erp-slate-600); display:block; margin-bottom:6px;">Active Permissions:</label>
+                        <div id="rolePermissionsPreview"></div>
+                    </div>
+                    <div style="margin-top:14px; text-align:right;">
+                        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check"></i> Update Account Profile</button>
+                    </div>
+                </form>
+
+                <hr style="margin:18px 0; border:none; border-top:1px solid var(--erp-border);">
+
+                <form id="changePasswordForm">
+                    <h4 style="font-size:13.5px; margin-bottom:10px; color:var(--erp-navy-800);"><i class="fa-solid fa-key"></i> Change Account Password</h4>
+                    <div class="form-stack">
+                        <div class="full"><label>Current Password *</label><input type="password" id="currentPasswordInput" autocomplete="current-password" required></div>
+                        <div><label>New Password *</label><input type="password" id="newPasswordInput" placeholder="8+ chars, letter &amp; number" autocomplete="new-password" required></div>
+                        <div><label>Confirm New Password *</label><input type="password" id="confirmNewPasswordInput" autocomplete="new-password" required></div>
+                    </div>
+                    <div style="margin-top:12px; text-align:right;">
+                        <button type="submit" class="btn btn-outline btn-sm"><i class="fa-solid fa-lock"></i> Update Password</button>
+                    </div>
+                </form>
+
+                <div class="security-notice" style="margin-top:14px;">
+                    <strong><i class="fa-solid fa-shield-halved"></i> Active Session Security:</strong>
+                    Authentication uses bcrypt password hashes in MongoDB, HttpOnly signed cookies, server-verified token versions, and backend RBAC enforcement across all HTML pages and API endpoints.
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin-Controlled User & RBAC Account Management -->
+        <section class="panel" id="adminUserManagementPanel" style="margin-top:20px;">
+            <div class="panel-heading" style="flex-wrap:wrap; gap:12px;">
+                <div>
+                    <h3><i class="fa-solid fa-users-gear"></i> User Accounts &amp; Role Management (Admin Only)</h3>
+                    <span class="panel-subtitle">Create ERP user accounts in MongoDB, assign strict roles, activate/deactivate access, and manage password resets.</span>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+                    <select id="filterUserRole" style="padding:7px 10px; border-radius:8px; border:1px solid var(--erp-border); font-size:12.5px;">
+                        <option value="All">All Roles</option>
+                        <option value="Super Admin">Super Admin</option>
+                        <option value="Admin">Admin</option>
+                        <option value="Principal">Principal</option>
+                        <option value="Accountant">Accountant</option>
+                        <option value="Faculty">Faculty</option>
+                        <option value="Trainer">Trainer</option>
+                        <option value="Teacher">Teacher</option>
+                        <option value="Auditor">Auditor</option>
+                    </select>
+                    <button type="button" id="refreshUsersBtn" class="btn btn-outline btn-sm"><i class="fa-solid fa-rotate"></i> Refresh</button>
+                    <button type="button" id="openCreateUserModalBtn" class="btn btn-primary btn-sm"><i class="fa-solid fa-user-plus"></i> Create User Account</button>
+                </div>
+            </div>
+
+            <div class="users-table-wrap">
+                <table class="users-table">
+                    <thead>
+                        <tr>
+                            <th>User ID</th>
+                            <th>Name &amp; Username</th>
+                            <th>Contact</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Last Login</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTableBody">
+                        <tr><td colspan="7" style="text-align:center; color:var(--erp-slate-500); padding:18px;">Loading user accounts...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SMTP Email Delivery for Forgot Password -->
+        <section class="panel" id="smtpSettingsPanel" style="margin-top:20px;">
+            <div class="panel-heading" style="flex-wrap:wrap; gap:12px;">
+                <div>
+                    <h3><i class="fa-solid fa-envelope-circle-check"></i> Password Recovery Email Delivery (SMTP / Gmail)</h3>
+                    <span class="panel-subtitle">Enable automatic email delivery of one-time password reset tokens directly to registered users.</span>
+                </div>
+                <div style="display:flex; gap:8px; align-items:center;">
+                    <span id="smtpStatusBadge" class="status-badge inactive">Not Configured</span>
+                    <button type="button" id="presetGmailSmtpBtn" class="btn btn-outline btn-sm"><i class="fa-brands fa-google"></i> Use Gmail SMTP Preset</button>
+                </div>
+            </div>
+
+            <form id="smtpConfigForm">
+                <div class="form-stack">
+                    <div>
+                        <label>SMTP Host *</label>
+                        <input type="text" id="smtpHostInput" placeholder="e.g. smtp.gmail.com" required>
+                    </div>
+                    <div>
+                        <label>SMTP Port &amp; Encryption *</label>
+                        <div style="display:flex; gap:8px;">
+                            <input type="number" id="smtpPortInput" value="587" min="1" max="65535" required style="width:110px;">
+                            <select id="smtpSecureSelect" style="flex:1;">
+                                <option value="false">STARTTLS (Port 587)</option>
+                                <option value="true">SSL / TLS (Port 465)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label>SMTP Username / Sender Email *</label>
+                        <input type="email" id="smtpUserInput" placeholder="e.g. your-email@gmail.com" required>
+                    </div>
+                    <div>
+                        <label>SMTP Password / Google App Password *</label>
+                        <input type="password" id="smtpPassInput" autocomplete="new-password" placeholder="16-char Google App Password (encrypted at rest)">
+                    </div>
+                    <div class="full">
+                        <label>From Email Address (Optional)</label>
+                        <input type="email" id="smtpFromInput" placeholder="Defaults to Sender Email above">
+                    </div>
+                </div>
+                <div style="margin-top:14px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+                    <div style="display:flex; gap:8px; align-items:center; flex:1; min-width:260px;">
+                        <input type="email" id="smtpTestRecipient" placeholder="Recipient email for test (e.g. mansoorguddu0@gmail.com)" style="flex:1; padding:8px 12px; border:1px solid var(--erp-border); border-radius:9px; font-size:13px; background:var(--erp-surface-muted); color:var(--erp-navy-800);">
+                        <button type="button" id="sendTestEmailBtn" class="btn btn-outline btn-sm"><i class="fa-solid fa-paper-plane"></i> Send Test Email</button>
+                    </div>
+                    <button type="submit" id="saveSmtpConfigBtn" class="btn btn-primary btn-sm"><i class="fa-solid fa-floppy-disk"></i> Save Email Settings</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Centralized Data Integrity & JSON Backup -->
+        <section class="panel">
+            <div class="panel-heading">
+                <div>
+                    <h3><i class="fa-solid fa-database"></i> Centralized Data Integrity &amp; Export</h3>
+                    <span class="panel-subtitle">Inspect synchronized module counts, validate student ID references, and download a full JSON snapshot.</span>
+                </div>
+                <div style="display:flex; gap:10px;">
+                    <button type="button" id="runIntegrityCheckBtn" class="btn btn-outline btn-sm"><i class="fa-solid fa-stethoscope"></i> Validate Data Integrity</button>
+                    <button type="button" id="exportBackupBtn" class="btn btn-primary btn-sm"><i class="fa-solid fa-download"></i> Download JSON Backup</button>
+                </div>
+            </div>
+            <div id="integrityReportBox" class="verified-meta-grid" style="display:grid; grid-template-columns:repeat(5, 1fr); gap:12px;"></div>
+        </section>
+
+        <footer>AI Training Centre Monitor · Governance, Settings &amp; Data Integrity Console</footer>
+    </main>
+</div>
+
+<!-- Create / Edit User Account Modal -->
+<div class="erp-modal-overlay" id="userAccountModal" hidden role="dialog" aria-modal="true">
+    <div class="erp-modal-card">
+        <div class="erp-modal-head">
+            <h3 id="userModalTitle" style="font-size:16px; color:var(--erp-navy-800); margin:0;"><i class="fa-solid fa-user-plus"></i> Create User Account</h3>
+            <button type="button" class="erp-modal-close" id="closeUserModalBtn" aria-label="Close">&times;</button>
+        </div>
+        <form id="userAccountForm">
+            <input type="hidden" id="uaUserId">
+            <div class="form-stack">
+                <div><label>Full Name *</label><input type="text" id="uaName" required></div>
+                <div><label>Username *</label><input type="text" id="uaUsername" placeholder="e.g. faculty.sharma" required></div>
+                <div><label>Email Address *</label><input type="email" id="uaEmail" required></div>
+                <div><label>Phone</label><input type="text" id="uaPhone"></div>
+                <div>
+                    <label>Role *</label>
+                    <select id="uaRole" required>
+                        <option value="Admin">Admin</option>
+                        <option value="Principal">Principal</option>
+                        <option value="Accountant">Accountant</option>
+                        <option value="Faculty">Faculty</option>
+                        <option value="Trainer">Trainer</option>
+                        <option value="Teacher" selected>Teacher</option>
+                        <option value="Auditor">Auditor</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Status *</label>
+                    <select id="uaStatus" required>
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                        <option value="Suspended">Suspended</option>
+                    </select>
+                </div>
+                <div class="full" id="uaPasswordRow">
+                    <label>Initial Password * (Min 8 chars with letter &amp; number)</label>
+                    <input type="password" id="uaPassword" autocomplete="new-password">
+                </div>
+            </div>
+            <div style="margin-top:16px; display:flex; justify-content:flex-end; gap:10px;">
+                <button type="button" id="cancelUserModalBtn" class="btn btn-outline btn-sm">Cancel</button>
+                <button type="submit" id="saveUserModalBtn" class="btn btn-primary btn-sm"><i class="fa-solid fa-check"></i> Save User</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Admin Direct Password Reset Modal -->
+<div class="erp-modal-overlay" id="adminResetModal" hidden role="dialog" aria-modal="true">
+    <div class="erp-modal-card">
+        <div class="erp-modal-head">
+            <h3 style="font-size:16px; color:var(--erp-navy-800); margin:0;"><i class="fa-solid fa-key"></i> Admin Password Reset</h3>
+            <button type="button" class="erp-modal-close" id="closeResetModalBtn" aria-label="Close">&times;</button>
+        </div>
+        <p id="resetModalUserLabel" style="font-size:13px; color:var(--erp-slate-600); margin-bottom:12px;"></p>
+
+        <form id="adminDirectResetForm" style="padding:14px; border-radius:10px; border:1px solid var(--erp-border);">
+            <p style="font-size:12.5px; color:var(--erp-slate-600); margin-bottom:12px;">Set a new temporary or replacement password directly for this user account. Self-service password recovery uses 6-digit Email OTP verification on the login screen.</p>
+            <div class="form-stack">
+                <div class="full">
+                    <label>New Password * (Min 8 chars, letter &amp; number)</label>
+                    <input type="password" id="adminDirectNewPassword" autocomplete="new-password" required>
+                </div>
+            </div>
+            <div style="margin-top:14px; display:flex; justify-content:flex-end; gap:10px;">
+                <button type="button" id="cancelResetModalBtn" class="btn btn-outline btn-sm">Cancel</button>
+                <button type="submit" class="btn btn-primary btn-sm"><i class="fa-solid fa-lock"></i> Reset Password Now</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="settings.js"></script>
+</body>
+</html>

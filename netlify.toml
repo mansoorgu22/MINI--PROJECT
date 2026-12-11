@@ -1,0 +1,15 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# Netlify Functions and serverless function redirects have been removed.
+# Backend API endpoints are served directly by Express + MongoDB via: npm start
+
+# Prevent stale browser caching on HTML pages & scripts
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "no-store, no-cache, must-revalidate, private"
+
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Cache-Control = "no-cache, must-revalidate"

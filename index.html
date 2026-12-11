@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Training Centre Monitoring System | Attendance &amp; Infrastructure Compliance (PS-95)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;0,14..32,800;0,14..32,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css?v=3.8">
+    <link rel="stylesheet" href="erp-theme.css?v=3.8">
+    <link rel="stylesheet" href="erp-futuristic.css?v=3.8">
+    <script src="erp-core.js?v=20261129n"></script>
+</head>
+<body>
+ 
+<div class="dashboard" id="dashboardShell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- ============================================
+         PREMIUM DARK NAVY SIDEBAR
+         ============================================ -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+
+        <!-- Brand -->
+        <div class="sidebar-top">
+            <div class="logo">
+                <div class="logo-mark">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div class="logo-text-group">
+                    <span class="logo-title" id="sidebarSchoolName">AI-Based Real-Time Monitoring</span>
+                    <span class="logo-subtitle">of Training Centres</span>
+                </div>
+            </div>
+            <button type="button" id="sidebarToggle" class="sidebar-toggle" title="Collapse Sidebar" aria-label="Toggle Sidebar">
+                <i class="fa-solid fa-angles-left"></i>
+            </button>
+        </div>
+
+        <!-- Navigation -->
+        <nav>
+            <div class="nav-section-label">Core Management</div>
+            <ul>
+                <li>
+                    <a href="index.html" class="active" title="Executive Dashboard">
+                        <i class="fa-solid fa-gauge-high"></i>
+                        <span class="nav-label">Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="student.html" title="Student Directory & Admissions">
+                        <i class="fa-solid fa-user-graduate"></i>
+                        <span class="nav-label">Students</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="fees.html" title="Fee Management & Receipts">
+                        <i class="fa-solid fa-file-invoice-dollar"></i>
+                        <span class="nav-label">Fee Management</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="academics.html" title="Teachers, Classes & Academics">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                        <span class="nav-label">Academics</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="nav-section-label">AI Attendance &amp; Monitoring</div>
+            <ul>
+                <li>
+                    <a href="attendance.html" title="AI Face Recognition Terminal">
+                        <i class="fa-solid fa-camera"></i>
+                        <span class="nav-label">Face Recognition</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="attendance-manage.html" title="Attendance Logs & Overrides">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                        <span class="nav-label">Manage Attendance</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="infrastructure.html" title="Infrastructure & Assets">
+                        <i class="fa-solid fa-building-shield"></i>
+                        <span class="nav-label">Infrastructure</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="live-monitoring.html" title="Live Centre Monitoring">
+                        <i class="fa-solid fa-tower-broadcast"></i>
+                        <span class="nav-label">Live Monitoring</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="nav-section-label">Analytics &amp; System</div>
+            <ul>
+                <li>
+                    <a href="reports.html" title="Reports & Exports">
+                        <i class="fa-solid fa-chart-bar"></i>
+                        <span class="nav-label">Reports &amp; Analytics</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="notifications.html" title="Important Notifications">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="nav-label">Notifications</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="settings.html" title="Centre Settings &amp; Access Control">
+                        <i class="fa-solid fa-sliders"></i>
+                        <span class="nav-label">Settings &amp; RBAC</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Footer -->
+        <div class="sidebar-footer">
+            <div class="sidebar-ai-badge">
+                <span class="pulse-dot"></span>
+                <span class="nav-label">Centralized Data Active</span>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- ============================================
+         MAIN WORKSPACE
+         ============================================ -->
+    <main class="main-content">
+
+        <!-- ——— Premium Top Navigation Bar ——— -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Open Navigation">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="page-heading-group">
+                    <span class="breadcrumb-trail" id="headerSchoolBreadcrumb">
+                        <i class="fa-solid fa-house" style="font-size:10px;"></i>
+                        <span>/</span>
+                        AI Centre Monitor
+                        <span>/</span>
+                        Executive Overview
+                    </span>
+                    <h1>Dashboard Overview</h1>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <!-- AI System Status -->
+                <div class="ai-status-pill" title="Central Student Record &amp; Biometric Integrity">
+                    <span class="pulse-dot"></span>
+                    <span id="aiTelemetryStatus">System Active</span>
+                </div>
+
+                <!-- Live Clock -->
+                <div class="live-clock" title="Local Date & Time">
+                    <i class="fa-regular fa-clock" style="font-size:12px;"></i>
+                    <span id="liveClock">--:--:--</span>
+                </div>
+
+                <!-- Dark Mode Toggle -->
+               <button type="button" id="themeToggle" class="icon-btn" title="Toggle Dark Mode" aria-label="Toggle Dark Mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                
+                <!-- Notifications Bell -->
+                <a href="notifications.html" class="icon-btn notif-btn" title="Notifications" aria-label="Notifications" style="text-decoration:none;">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notif-badge" id="topbarNotifBadge">0</span>
+                </a>
+
+                <!-- User Profile Dropdown -->
+                <div class="user-menu-wrapper">
+                    <button type="button" id="userMenuBtn" class="user-profile-btn" aria-expanded="false" aria-haspopup="true">
+                        <span class="user-avatar" id="topbarUserAvatar">AD</span>
+                        <span class="user-name-label" id="topbarUserRoleLabel">Admin</span>
+                        <i class="fa-solid fa-chevron-down chevron-icon"></i>
+                    </button>
+                    <div id="userMenuDropdown" class="user-dropdown" hidden role="menu">
+                        <div class="user-dropdown-header">
+                            <strong id="dropdownUserName">System Administrator</strong>
+                            <span id="dropdownUserRole">Access Role: Admin</span>
+                        </div>
+                        <a href="student.html"><i class="fa-solid fa-user-graduate"></i> Student Management</a>
+                        <a href="fees.html"><i class="fa-solid fa-file-invoice-dollar"></i> Fee Management</a>
+                        <a href="attendance.html"><i class="fa-solid fa-camera"></i> Face Recognition</a>
+                        <a href="academics.html"><i class="fa-solid fa-chalkboard-user"></i> Academics</a>
+                        <a href="settings.html"><i class="fa-solid fa-sliders"></i> Settings &amp; RBAC</a>
+                        <div class="dropdown-divider"></div>
+                        <a href="login.html" class="dropdown-logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Sign Out</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- ============================================
+             1. WELCOME BANNER
+             ============================================ -->
+        <section class="welcome-banner holo-banner" aria-label="Welcome Banner">
+            <div class="banner-left-col">
+                <div class="banner-top-pills">
+                    <div class="banner-eyebrow">
+                        <span class="eyebrow-dot"></span>
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <span id="bannerAcademicYear">Academic Year 2026–2027 · AI Monitoring Engine Active</span>
+                    </div>
+                    <span class="banner-telemetry-pill"><span class="pulse-orb"></span> Digital Twin Synced</span>
+                </div>
+                <div class="banner-title-group">
+                    <h2>Welcome Back, <span id="bannerAdminName">System Administrator</span></h2>
+                    <p id="bannerSubtitle" class="welcome-subtitle">AI-driven biometric attendance, multi-centre infrastructure compliance &amp; real-time 3D campus operational telemetry.</p>
+                </div>
+                <div class="welcome-actions">
+                    <a href="student.html" class="btn-banner-action btn-banner-primary">
+                        <i class="fa-solid fa-user-plus"></i> Add Student
+                    </a>
+                    <a href="fees.html" class="btn-banner-action btn-banner-secondary">
+                        <i class="fa-solid fa-indian-rupee-sign"></i> Collect Fee
+                    </a>
+                    <a href="attendance.html" class="btn-banner-action btn-banner-secondary">
+                        <i class="fa-solid fa-camera"></i> Face Terminal
+                    </a>
+                    <a href="live-monitoring.html" class="btn-banner-action btn-banner-secondary">
+                        <i class="fa-solid fa-tower-broadcast"></i> Live Monitoring
+                    </a>
+                </div>
+            </div>
+
+            <div class="banner-right-col">
+                <div class="banner-date-card">
+                    <div class="date-card-header">
+                        <span class="date-card-title">
+                            <i class="fa-regular fa-calendar-days"></i> TODAY'S DATE
+                        </span>
+                        <span class="date-card-live-dot">
+                            <span class="pulse-dot"></span> LIVE
+                        </span>
+                    </div>
+                    <div class="date-card-value" id="bannerDateDisplay">Wed, Nov 25, 2026</div>
+                    <div class="date-card-sub">
+                        <i class="fa-solid fa-satellite-dish"></i>
+                        <span>AI Monitoring Engine Active</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================
+             1.5 3D SMART CAMPUS DIGITAL TWIN & AI NETWORK
+             ============================================ -->
+        <section class="twin-showcase-section" id="campus3dSection" aria-label="3D Smart Campus Digital Twin">
+            <div class="twin-stage-card holo-border-glow">
+                <div class="twin-stage-topbar">
+                    <div class="twin-title-group">
+                        <span class="twin-chip"><span class="pulse-dot" style="width:7px;height:7px;border-radius:50%;background:#22d3ee;box-shadow:0 0 8px #22d3ee;"></span> 3D DIGITAL TWIN</span>
+                        <div>
+                            <h3>AI Training Campus Spatial Monitor</h3>
+                            <span class="twin-title-sub">Interactive 3D topology &amp; live sensor network driven by MongoDB</span>
+                        </div>
+                    </div>
+                    <div class="twin-controls-bar" role="toolbar" aria-label="3D Camera Controls">
+                        <button type="button" class="twin-ctrl-btn active" data-twin-preset="overview"><i class="fa-solid fa-cube"></i> Overview</button>
+                        <button type="button" class="twin-ctrl-btn" data-twin-preset="network"><i class="fa-solid fa-diagram-project"></i> AI Network</button>
+                        <button type="button" class="twin-ctrl-btn" data-twin-preset="aerial"><i class="fa-solid fa-satellite"></i> Top Scan</button>
+                        <button type="button" class="twin-ctrl-btn active" id="twinAutoOrbitBtn" aria-pressed="true"><i class="fa-solid fa-rotate"></i> Auto-Orbit</button>
+                    </div>
+                </div>
+                <div class="twin-viewport-wrap" id="campus3dViewport">
+                    <div class="twin-canvas-host" id="campus3dCanvasHost"></div>
+                    <div class="twin-hover-tooltip" id="campus3dTooltip" hidden></div>
+                </div>
+                <div class="twin-hud-footer">
+                    <div class="twin-hud-pills">
+                        <div class="twin-hud-pill"><i class="fa-solid fa-building-columns"></i> <span>Centres:</span> <strong id="twinHudCentres">0</strong></div>
+                        <div class="twin-hud-pill"><i class="fa-solid fa-users"></i> <span>Students:</span> <strong id="twinHudStudents">0</strong></div>
+                        <div class="twin-hud-pill"><i class="fa-solid fa-user-check"></i> <span>Present Today:</span> <strong id="twinHudPresent">0</strong></div>
+                        <div class="twin-hud-pill"><i class="fa-solid fa-chart-simple"></i> <span>Attendance:</span> <strong id="twinHudAttendancePct">0%</strong></div>
+                    </div>
+                    <span class="twin-hint-text"><i class="fa-solid fa-hand-pointer"></i> Drag to orbit · Ctrl+Scroll to zoom · Hover structures</span>
+                </div>
+            </div>
+
+            <aside class="twin-telemetry-panel" aria-label="Live Campus Monitoring Nodes">
+                <div class="twin-telemetry-head">
+                    <h4><i class="fa-solid fa-tower-broadcast"></i> Live Centre Telemetry</h4>
+                    <span class="badge good" id="twinLiveStatusBadge">SYNCED</span>
+                </div>
+                <div class="twin-mini-metrics">
+                    <div class="twin-mini-box">
+                        <span>Compliance Health</span>
+                        <strong id="twinSideCompliance">0%</strong>
+                    </div>
+                    <div class="twin-mini-box">
+                        <span>Biometric Profiles</span>
+                        <strong id="twinSideFaces">0</strong>
+                    </div>
+                </div>
+                <div class="twin-node-list" id="twinCentreNodesList">
+                    <div class="empty-feed-box">Loading registered training centre nodes...</div>
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:auto;">
+                    <a href="live-monitoring.html" class="btn btn-primary btn-sm" style="flex:1; justify-content:center;"><i class="fa-solid fa-tower-broadcast"></i> Live Monitor</a>
+                    <a href="attendance.html" class="btn btn-sm" style="flex:1; justify-content:center; border:1px solid rgba(56,189,248,0.28);"><i class="fa-solid fa-camera"></i> Face Terminal</a>
+                </div>
+            </aside>
+        </section>
+
+        <!-- ============================================
+             2. DASHBOARD OVERVIEW / STATISTICS CARDS
+             ============================================ -->
+        <section class="stats" aria-label="Dashboard Statistics Overview">
+
+            <div class="stat-card">
+                <div class="stat-card-top">
+                    <div class="stat-info">
+                        <p>Total Students</p>
+                        <h2 id="kpiTotalStudents">0</h2>
+                    </div>
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-user-graduate"></i>
+                    </div>
+                </div>
+                <div class="stat-meta" id="kpiStudentsMeta">
+                    <i class="fa-solid fa-circle-info" style="font-size:10px;"></i>
+                    0 Active · 0 Face IDs
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-card-top">
+                    <div class="stat-info">
+                        <p>Today's Attendance</p>
+                        <h2 id="kpiPresentToday">0</h2>
+                    </div>
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-user-check"></i>
+                    </div>
+                </div>
+                <div class="stat-meta" id="kpiPresentMeta">
+                    <i class="fa-solid fa-circle-info" style="font-size:10px;"></i>
+                    0% Today's Attendance · 0 Absent
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-card-top">
+                    <div class="stat-info">
+                        <p>Faculty &amp; Trainers</p>
+                        <h2 id="kpiTotalTeachers">0</h2>
+                    </div>
+                    <div class="stat-icon purple">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                    </div>
+                </div>
+                <div class="stat-meta" id="kpiTeachersMeta">
+                    <i class="fa-solid fa-circle-info" style="font-size:10px;"></i>
+                    0 Active faculty members
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-card-top">
+                    <div class="stat-info">
+                        <p>Classes &amp; Batches</p>
+                        <h2 id="kpiTotalClasses">0</h2>
+                    </div>
+                    <div class="stat-icon orange">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                </div>
+                <div class="stat-meta" id="kpiClassesMeta">
+                    <i class="fa-solid fa-circle-info" style="font-size:10px;"></i>
+                    0 active class/section groups
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-card-top">
+                    <div class="stat-info">
+                        <p>Total Fee Collection</p>
+                        <h2 id="kpiTotalFeeCollection">₹0</h2>
+                    </div>
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+                </div>
+                <div class="stat-meta" id="kpiFeeCollectedMeta">
+                    <i class="fa-solid fa-circle-info" style="font-size:10px;"></i>
+                    0 verified transactions
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-card-top">
+                    <div class="stat-info">
+                        <p>Pending Fees</p>
+                        <h2 id="kpiPendingFees">₹0</h2>
+                    </div>
+                    <div class="stat-icon orange">
+                        <i class="fa-solid fa-hourglass-half"></i>
+                    </div>
+                </div>
+                <div class="stat-meta" id="kpiPendingFeesMeta">
+                    <i class="fa-solid fa-circle-info" style="font-size:10px;"></i>
+                    Remaining student dues
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-card-top">
+                    <div class="stat-info">
+                        <p>Total Centres</p>
+                        <h2 id="kpiTotalCentres">0</h2>
+                    </div>
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-building-columns"></i>
+                    </div>
+                </div>
+                <div class="stat-meta" id="kpiCentresMeta">
+                    <i class="fa-solid fa-circle-info" style="font-size:10px;"></i>
+                    0 Active campus nodes
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-card-top">
+                    <div class="stat-info">
+                        <p>Compliance Score</p>
+                        <h2 id="kpiComplianceScore">0%</h2>
+                    </div>
+                    <div class="stat-icon purple">
+                        <i class="fa-solid fa-shield-check"></i>
+                    </div>
+                </div>
+                <div class="stat-meta" id="kpiComplianceMeta">
+                    <i class="fa-solid fa-circle-info" style="font-size:10px;"></i>
+                    Infrastructure &amp; asset health
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ============================================
+             3. ATTENDANCE OVERVIEW
+             ============================================ -->
+        <section class="panel attendance-panel" aria-label="Attendance Overview">
+            <div class="panel-heading">
+                <div>
+                    <h3><i class="fa-solid fa-clipboard-user" style="color:var(--erp-blue);"></i> Attendance Overview</h3>
+                    <span class="panel-subtitle" id="todayDateLabel">Daily biometric scans &amp; attendance activity trends</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;">
+                    <div class="chart-toggle-group">
+                        <button type="button" id="attChartDailyBtn" class="chart-toggle-btn active">7 Days</button>
+                        <button type="button" id="attChartMonthlyBtn" class="chart-toggle-btn">Monthly</button>
+                    </div>
+                    <a href="attendance-manage.html" class="panel-link">Manage Attendance <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="content-grid" style="margin-top:0;">
+                <!-- Left: Today's Metrics & Face Recognition Coverage -->
+                <div style="display:flex; flex-direction:column; gap:16px;">
+                    <div class="attendance-box">
+                        <div class="attendance-metric-row">
+                            <div class="attendance-number">
+                                <h1 id="attendancePercentValue">0%</h1>
+                                <span>Today's Attendance Rate</span>
+                            </div>
+                            <div class="attendance-details">
+                                <div class="att-pill att-present">
+                                    <span class="att-dot present"></span>
+                                    Present: <strong id="presentCountValue">0</strong>
+                                </div>
+                                <div class="att-pill att-absent">
+                                    <span class="att-dot absent"></span>
+                                    Absent: <strong id="absentCountValue">0</strong>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="progress" style="margin-top:12px;">
+                            <div class="progress-fill" style="width:0%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Face Recognition Template Coverage -->
+                    <div style="background:var(--bg-muted); border:1px solid var(--border-default); border-radius:var(--r-md); padding:16px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                            <strong style="font-size:13px; color:var(--text-primary);"><i class="fa-solid fa-camera" style="color:var(--erp-blue); margin-right:6px;"></i> Biometric Face Template Coverage</strong>
+                            <a href="attendance.html" style="font-size:12px; color:var(--erp-blue); text-decoration:none; font-weight:600;">Open Terminal →</a>
+                        </div>
+                        <div class="face-status-metrics" style="margin-bottom:10px;">
+                            <div class="face-metric-tile">
+                                <strong id="faceMetricTotal">0</strong>
+                                <span>Total Students</span>
+                            </div>
+                            <div class="face-metric-tile">
+                                <strong id="faceMetricRegistered" style="color:#059669;">0</strong>
+                                <span>Face Enrolled</span>
+                            </div>
+                            <div class="face-metric-tile">
+                                <strong id="faceMetricPending" style="color:#d97706;">0</strong>
+                                <span>Pending Capture</span>
+                            </div>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-fill" id="faceCoverageFill" style="width:0%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Attendance Trend Chart -->
+                <div class="trend-chart-card" style="margin-top:0;">
+                    <div class="trend-header">
+                        <h4 id="attendanceChartHeading">7-Day Attendance Activity</h4>
+                        <span class="trend-legend">
+                            <span class="legend-dot"></span> Students Present
+                        </span>
+                    </div>
+                    <div class="trend-canvas-wrap">
+                        <canvas id="attendanceTrendChart" aria-label="Attendance Performance Chart"></canvas>
+                        <div id="trendEmptyState" class="chart-empty-state" hidden>
+                            <i class="fa-solid fa-chart-line" style="font-size:28px;opacity:0.25;margin-bottom:6px;display:block;"></i>
+                            No attendance records found for this period.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================
+             4. STUDENT & FACULTY OVERVIEW
+             ============================================ -->
+        <section class="analytics-two-col" aria-label="Student &amp; Faculty Overview">
+            <!-- Left: Student Registry Overview -->
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3><i class="fa-solid fa-user-graduate" style="color:var(--erp-blue);"></i> Student Registry Overview</h3>
+                        <span class="panel-subtitle">Enrolled students, verification status &amp; batch allocation</span>
+                    </div>
+                    <a href="student.html" class="panel-link">Student Directory <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+
+                <div class="face-status-metrics" style="margin-bottom:16px;">
+                    <div class="face-metric-tile">
+                        <strong id="studentOverviewActive">0</strong>
+                        <span>Active Enrolled</span>
+                    </div>
+                    <div class="face-metric-tile">
+                        <strong id="studentOverviewFaceReady" style="color:#059669;">0</strong>
+                        <span>Face Verified</span>
+                    </div>
+                    <div class="face-metric-tile">
+                        <strong id="studentOverviewBatches" style="color:#2563eb;">0</strong>
+                        <span>Class Groups</span>
+                    </div>
+                </div>
+
+                <div id="studentBatchDistribution" style="display:flex; flex-direction:column; gap:8px;">
+                    <!-- Populated dynamically or empty state -->
+                </div>
+
+                <div style="margin-top:16px; display:flex; justify-content:flex-end;">
+                    <a href="student.html" class="btn btn-outline btn-sm">
+                        <i class="fa-solid fa-user-plus"></i> Register New Student
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right: Faculty & Academic Overview -->
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3><i class="fa-solid fa-chalkboard-user" style="color:var(--erp-blue);"></i> Faculty &amp; Academic Overview</h3>
+                        <span class="panel-subtitle">Instructors, trainers &amp; academic course allocations</span>
+                    </div>
+                    <a href="academics.html" class="panel-link">Academics <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+
+                <div class="face-status-metrics" style="margin-bottom:16px;">
+                    <div class="face-metric-tile">
+                        <strong id="facultyOverviewTotal">0</strong>
+                        <span>Total Faculty</span>
+                    </div>
+                    <div class="face-metric-tile">
+                        <strong id="facultyOverviewActive" style="color:#059669;">0</strong>
+                        <span>Active Trainers</span>
+                    </div>
+                    <div class="face-metric-tile">
+                        <strong id="facultyOverviewClasses" style="color:#7c3aed;">0</strong>
+                        <span>Assigned Classes</span>
+                    </div>
+                </div>
+
+                <div id="facultyRosterSummary" style="display:flex; flex-direction:column; gap:8px;">
+                    <!-- Populated dynamically or empty state -->
+                </div>
+
+                <div style="margin-top:16px; display:flex; justify-content:flex-end;">
+                    <a href="academics.html" class="btn btn-outline btn-sm">
+                        <i class="fa-solid fa-plus"></i> Manage Faculty &amp; Batches
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================
+             5. FEE / FINANCIAL OVERVIEW
+             ============================================ -->
+        <section class="panel fee-analytics-panel" aria-label="Fee &amp; Financial Overview">
+            <div class="panel-heading">
+                <div>
+                    <h3><i class="fa-solid fa-file-invoice-dollar" style="color:#059669;"></i> Fee &amp; Financial Overview</h3>
+                    <span class="panel-subtitle">Assigned training fees, collected revenue &amp; outstanding balances</span>
+                </div>
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <a href="fees.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-receipt"></i> Collect Fee</a>
+                    <a href="fees.html" class="panel-link">Fee Console <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="content-grid" style="margin-top:0;">
+                <!-- Left: Finance Breakdown Tiles -->
+                <div style="display:flex; flex-direction:column; gap:16px;">
+                    <div class="face-status-metrics">
+                        <div class="face-metric-tile">
+                            <strong id="feeMetricAssigned">₹0</strong>
+                            <span>Total Assigned Fee</span>
+                        </div>
+                        <div class="face-metric-tile">
+                            <strong id="feeMetricCollected" style="color:#059669;">₹0</strong>
+                            <span>Total Collected</span>
+                        </div>
+                        <div class="face-metric-tile">
+                            <strong id="feeMetricPending" style="color:#d97706;">₹0</strong>
+                            <span>Pending Balance</span>
+                        </div>
+                    </div>
+
+                    <div style="background:var(--bg-muted); border:1px solid var(--border-default); border-radius:var(--r-md); padding:16px;">
+                        <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+                            <span style="font-size:12.5px; color:var(--text-secondary); font-weight:600;">Fee Collection Efficiency</span>
+                            <strong id="feeCollectionEfficiencyLabel" style="font-size:12.5px; color:#059669;">0%</strong>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-fill" id="feeCollectionEfficiencyFill" style="width:0%; background:#059669;"></div>
+                        </div>
+                    </div>
+
+                    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                        <a href="fees.html" class="btn btn-outline btn-sm" style="flex:1;">
+                            <i class="fa-solid fa-file-invoice"></i> Manual Fee Entry
+                        </a>
+                        <a href="reports.html" class="btn btn-outline btn-sm" style="flex:1;">
+                            <i class="fa-solid fa-file-csv"></i> Financial Reports
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right: Monthly Fee Bar Chart -->
+                <div class="trend-chart-card" style="margin-top:0;">
+                    <div class="trend-header">
+                        <h4>Monthly Fee Collection (Last 6 Months)</h4>
+                        <span class="trend-legend">
+                            <span class="legend-dot" style="background:linear-gradient(135deg,#059669,#10b981);"></span> Paid Revenue
+                        </span>
+                    </div>
+                    <div class="trend-canvas-wrap">
+                        <canvas id="feeAnalyticsChart" aria-label="Monthly Fee Collection Chart"></canvas>
+                        <div id="feeChartEmptyState" class="chart-empty-state" hidden>
+                            <i class="fa-solid fa-chart-column" style="font-size:28px;opacity:0.25;margin-bottom:6px;display:block;"></i>
+                            No fee transactions recorded yet.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================
+             6. INFRASTRUCTURE & CENTRES OVERVIEW
+             ============================================ -->
+        <section class="panel infra-centres-panel" aria-label="Infrastructure and Centres Overview">
+            <div class="panel-heading">
+                <div>
+                    <h3><i class="fa-solid fa-building-columns" style="color:var(--erp-blue);"></i> Infrastructure &amp; Centres Overview</h3>
+                    <span class="panel-subtitle">Campus facilities, training centres and physical infrastructure status</span>
+                </div>
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <a href="infrastructure.html" class="panel-link">Manage Assets <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="live-monitoring.html" class="panel-link">Centres Grid <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="analytics-two-col" style="margin-top:0;">
+                <!-- Left: Training Centre Information -->
+                <div style="background:var(--bg-muted); border:1px solid var(--border-default); border-radius:var(--r-md); padding:18px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                        <strong style="font-size:13.5px; color:var(--text-primary);">
+                            <i class="fa-solid fa-building" style="color:var(--erp-blue); margin-right:6px;"></i> Training Centre Operational Status
+                        </strong>
+                        <span id="centreDisplayStatus" class="badge badge-inactive">No Centre Active</span>
+                    </div>
+
+                    <div id="primaryCentreCard">
+                        <div style="display:flex; flex-direction:column; gap:10px;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 12px; background:var(--bg-card); border-radius:var(--r-sm); border:1px solid var(--border-default);">
+                                <span style="font-size:12.5px; color:var(--text-secondary); font-weight:500;">Centre Name</span>
+                                <strong id="centreDisplayTitle" style="font-size:13px; color:var(--text-primary);">No Centre Configured</strong>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 12px; background:var(--bg-card); border-radius:var(--r-sm); border:1px solid var(--border-default);">
+                                <span style="font-size:12.5px; color:var(--text-secondary); font-weight:500;">Centre Code</span>
+                                <strong id="centreDisplayId" style="font-size:13px; color:var(--text-primary);">—</strong>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 12px; background:var(--bg-card); border-radius:var(--r-sm); border:1px solid var(--border-default);">
+                                <span style="font-size:12.5px; color:var(--text-secondary); font-weight:500;">Location / Campus</span>
+                                <strong id="centreDisplayLocation" style="font-size:13px; color:var(--text-primary);">Not specified</strong>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 12px; background:var(--bg-card); border-radius:var(--r-sm); border:1px solid var(--border-default);">
+                                <span style="font-size:12.5px; color:var(--text-secondary); font-weight:500;">Head / Coordinator</span>
+                                <strong id="centreDisplayHead" style="font-size:13px; color:var(--text-primary);">Not assigned</strong>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="centreEmptyState" class="empty-feed-box" style="margin-top:10px;" hidden>
+                        <i class="fa-solid fa-building-circle-exclamation" style="font-size:24px; opacity:0.35; margin-bottom:6px; display:block;"></i>
+                        No training centres registered. Configure campus centres in Settings.
+                    </div>
+                </div>
+
+                <!-- Right: Infrastructure Assets Breakdown -->
+                <div style="background:var(--bg-muted); border:1px solid var(--border-default); border-radius:var(--r-md); padding:18px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                        <strong style="font-size:13.5px; color:var(--text-primary);">
+                            <i class="fa-solid fa-server" style="color:var(--erp-blue); margin-right:6px;"></i> Equipment &amp; Facility Assets
+                        </strong>
+                        <span id="infraTotalBadge" class="badge">0 Assets</span>
+                    </div>
+
+                    <div id="infraStatusList" class="infra-status-list">
+                        <div class="status-item">
+                            <div>
+                                <strong>Hardware &amp; Classrooms</strong>
+                                <p id="infraActiveDesc">No equipment records added</p>
+                            </div>
+                            <span class="good" id="infraActiveBadge">0 Active</span>
+                        </div>
+                        <div class="status-item">
+                            <div>
+                                <strong>CCTV &amp; Security Grid</strong>
+                                <p id="infraCctvDesc">Security cameras &amp; surveillance nodes</p>
+                            </div>
+                            <span class="good" id="infraCctvBadge">0 Units</span>
+                        </div>
+                        <div class="status-item">
+                            <div>
+                                <strong>Smart Boards &amp; Labs</strong>
+                                <p id="infraDigitalDesc">Interactive panels &amp; workstation labs</p>
+                            </div>
+                            <span class="good" id="infraDigitalBadge">0 Units</span>
+                        </div>
+                        <div class="status-item">
+                            <div>
+                                <strong>Maintenance &amp; Attention</strong>
+                                <p id="infraMaintDesc">Equipment requiring service or offline</p>
+                            </div>
+                            <span class="good" id="infraMaintBadge">0 Alerts</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================
+             7. COMPLIANCE / MONITORING STATISTICS
+             ============================================ -->
+        <section class="panel compliance-panel" aria-label="Compliance and Monitoring Statistics">
+            <div class="panel-heading">
+                <div>
+                    <h3><i class="fa-solid fa-shield-halved" style="color:var(--purple-600);"></i> Compliance &amp; Monitoring Statistics</h3>
+                    <span class="panel-subtitle">AI-driven infrastructure compliance index, biometric security coverage &amp; statutory audit readiness</span>
+                </div>
+                <a href="reports.html" class="panel-link">Compliance Audit Reports <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+
+            <div class="compliance-kpi-grid">
+                <div class="compliance-kpi-card">
+                    <div class="compliance-kpi-header">
+                        <span class="compliance-kpi-title">Overall Compliance Score</span>
+                        <span class="badge" id="complianceScoreBadge">0%</span>
+                    </div>
+                    <div class="compliance-kpi-value-row">
+                        <h2 id="complianceScoreBig">0%</h2>
+                    </div>
+                    <p class="compliance-kpi-desc" id="complianceScoreDesc">Based on operational infrastructure assets and centre telemetry.</p>
+                    <div class="progress" style="margin-top:10px;">
+                        <div class="progress-fill" id="complianceScoreBar" style="width:0%; background:var(--purple-600);"></div>
+                    </div>
+                </div>
+
+                <div class="compliance-kpi-card">
+                    <div class="compliance-kpi-header">
+                        <span class="compliance-kpi-title">Biometric Face ID Coverage</span>
+                        <span class="badge good" id="complianceFaceBadge">0% Enrolled</span>
+                    </div>
+                    <div class="compliance-kpi-value-row">
+                        <h2 id="complianceFaceRate">0%</h2>
+                    </div>
+                    <p class="compliance-kpi-desc" id="complianceFaceDesc">Registered biometric 128-d face descriptors ready for terminal verification.</p>
+                    <div class="progress" style="margin-top:10px;">
+                        <div class="progress-fill" id="complianceFaceBar" style="width:0%; background:#059669;"></div>
+                    </div>
+                </div>
+
+                <div class="compliance-kpi-card">
+                    <div class="compliance-kpi-header">
+                        <span class="compliance-kpi-title">Fee Realization Efficiency</span>
+                        <span class="badge good" id="complianceFeeBadge">0% Collected</span>
+                    </div>
+                    <div class="compliance-kpi-value-row">
+                        <h2 id="complianceFeeRate">0%</h2>
+                    </div>
+                    <p class="compliance-kpi-desc" id="complianceFeeDesc">Realized revenue collection vs total assigned training fees.</p>
+                    <div class="progress" style="margin-top:10px;">
+                        <div class="progress-fill" id="complianceFeeBar" style="width:0%; background:#2563eb;"></div>
+                    </div>
+                </div>
+
+                <div class="compliance-kpi-card">
+                    <div class="compliance-kpi-header">
+                        <span class="compliance-kpi-title">Surveillance &amp; Audit Status</span>
+                        <span class="badge good" id="complianceAuditBadge">Secure</span>
+                    </div>
+                    <div class="compliance-kpi-value-row">
+                        <h2 id="complianceAuditStatus">Active</h2>
+                    </div>
+                    <p class="compliance-kpi-desc">Centralized audit trail logging every registration, attendance scan, and transaction.</p>
+                    <div class="progress" style="margin-top:10px;">
+                        <div class="progress-fill" style="width:100%; background:var(--cyan-500);"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================
+             8. RECENT ACTIVITIES (only if actual records exist)
+             ============================================ -->
+        <section class="panel" aria-label="Recent Activities" id="recentActivitiesSection">
+            <div class="panel-heading">
+                <div>
+                    <h3><i class="fa-solid fa-clock-rotate-left" style="color:var(--erp-blue);"></i> Recent Activities &amp; Audit Feeds</h3>
+                    <span class="panel-subtitle">Live audit logs of biometric attendance, student registrations, fee receipts, and alerts</span>
+                </div>
+            </div>
+
+            <div class="analytics-two-col" style="margin-top:0;">
+                <!-- Column 1: Attendance Scans & Fee Receipts -->
+                <div style="display:flex; flex-direction:column; gap:20px;">
+                    <div style="background:var(--bg-muted); border:1px solid var(--border-default); border-radius:var(--r-md); padding:16px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                            <strong style="font-size:13.5px; color:var(--text-primary);"><i class="fa-solid fa-camera" style="margin-right:6px; color:var(--erp-blue);"></i> Recent Attendance Scans</strong>
+                            <a href="attendance-manage.html" style="font-size:12px; color:var(--erp-blue); text-decoration:none;">View Logs →</a>
+                        </div>
+                        <div id="recentMonitoringList" class="recent-feed-list"></div>
+                    </div>
+
+                    <div style="background:var(--bg-muted); border:1px solid var(--border-default); border-radius:var(--r-md); padding:16px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                            <strong style="font-size:13.5px; color:var(--text-primary);"><i class="fa-solid fa-receipt" style="margin-right:6px; color:#059669;"></i> Recent Fee Transactions</strong>
+                            <a href="fees.html" style="font-size:12px; color:var(--erp-blue); text-decoration:none;">Fee Ledger →</a>
+                        </div>
+                        <div id="recentFeeTransactionsList" class="recent-feed-list"></div>
+                    </div>
+                </div>
+
+                <!-- Column 2: Student Admissions & Notifications -->
+                <div style="display:flex; flex-direction:column; gap:20px;">
+                    <div style="background:var(--bg-muted); border:1px solid var(--border-default); border-radius:var(--r-md); padding:16px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                            <strong style="font-size:13.5px; color:var(--text-primary);"><i class="fa-solid fa-user-plus" style="margin-right:6px; color:var(--erp-blue);"></i> Recent Student Registrations</strong>
+                            <a href="student.html" style="font-size:12px; color:var(--erp-blue); text-decoration:none;">Student Directory →</a>
+                        </div>
+                        <div id="recentRegistrationsList" class="recent-feed-list"></div>
+                    </div>
+
+                    <div style="background:var(--bg-muted); border:1px solid var(--border-default); border-radius:var(--r-md); padding:16px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                            <strong style="font-size:13.5px; color:var(--text-primary);"><i class="fa-regular fa-bell" style="margin-right:6px; color:var(--amber-500);"></i> System Alerts &amp; Notifications</strong>
+                            <a href="notifications.html" style="font-size:12px; color:var(--erp-blue); text-decoration:none;">All Alerts →</a>
+                        </div>
+                        <div id="recentNotificationsList" class="recent-feed-list"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Command Center / Integrated Quick Modules Footer -->
+        <section class="panel quick-modules-panel" style="margin-top:0;">
+            <div class="panel-heading">
+                <div>
+                    <h3><i class="fa-solid fa-cubes"></i> Quick Module Navigation</h3>
+                    <span class="panel-subtitle">Instant navigation across centralized modules</span>
+                </div>
+            </div>
+
+            <div class="module-shortcuts-grid">
+                <a href="student.html" class="module-shortcut-card">
+                    <div class="shortcut-icon blue"><i class="fa-solid fa-user-graduate"></i></div>
+                    <div class="shortcut-copy">
+                        <strong>Student Management</strong>
+                        <span id="modStudentMeta">Directory &amp; manual admissions</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right shortcut-arrow"></i>
+                </a>
+
+                <a href="fees.html" class="module-shortcut-card">
+                    <div class="shortcut-icon emerald"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+                    <div class="shortcut-copy">
+                        <strong>Fee Management &amp; Receipts</strong>
+                        <span id="modFeeMeta">Manual fee entry &amp; receipts</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right shortcut-arrow"></i>
+                </a>
+
+                <a href="academics.html" class="module-shortcut-card">
+                    <div class="shortcut-icon cyan"><i class="fa-solid fa-chalkboard-user"></i></div>
+                    <div class="shortcut-copy">
+                        <strong>Academics &amp; Faculty</strong>
+                        <span id="modAcademicsMeta">Trainers, batches &amp; classes</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right shortcut-arrow"></i>
+                </a>
+
+                <a href="infrastructure.html" class="module-shortcut-card">
+                    <div class="shortcut-icon amber"><i class="fa-solid fa-building-shield"></i></div>
+                    <div class="shortcut-copy">
+                        <strong>Infrastructure &amp; Compliance</strong>
+                        <span id="modInfraMeta">Assets, condition &amp; maintenance</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right shortcut-arrow"></i>
+                </a>
+            </div>
+        </section>
+
+        <footer id="dashboardFooter">
+            AI Training Centre Monitor &nbsp;·&nbsp; AI-Based Real-Time Monitoring of Training Centres (PS-95) &nbsp;·&nbsp; Attendance &amp; Infrastructure Compliance
+        </footer>
+
+    </main>
+</div>
+
+<script src="erp-3d-effects.js?v=3.8"></script>
+<script src="campus-3d.js?v=3.8"></script>
+<script src="dashboard.js?v=3.8"></script>
+
+<script>
+// Populate today's date in the welcome banner
+(function() {
+    var el = document.getElementById("bannerDateDisplay");
+    if (el) {
+        var now = new Date();
+        el.textContent = now.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+    }
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "ai-training-centre-monitor",
+  "version": "1.0.0",
+  "description": "AI-Based Real-Time Monitoring of Training Centres covering attendance and infrastructure compliance (PS-95) with MongoDB Integration",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node server/seed.js",
+    "create-admin": "node server/scripts/createAdmin.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongodb": "^6.8.0",
+    "mongoose": "^8.5.2"
+  }
+}

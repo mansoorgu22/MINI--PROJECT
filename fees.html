@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fee Management &amp; Receipts | AI Training Centre Monitor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="erp-theme.css">
+    <link rel="stylesheet" href="erp-futuristic.css?v=3.8">
+    <script src="erp-core.js?v=20261129n"></script>
+    <script src="erp-3d-effects.js?v=3.8"></script>
+    <style>
+        .fee-workspace-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 1.25fr;
+            gap: 20px;
+        }
+        .verify-gate-card {
+            background: var(--erp-surface);
+            border: 1px solid var(--erp-border);
+            border-radius: var(--erp-radius-lg);
+            padding: 22px;
+            box-shadow: var(--erp-shadow-sm);
+        }
+        .verify-row {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr 0.7fr auto;
+            gap: 10px;
+            align-items: end;
+            margin-top: 12px;
+        }
+        .field-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--erp-slate-600);
+            margin-bottom: 5px;
+        }
+        .field-group input,
+        .field-group select,
+        .field-group textarea {
+            width: 100%;
+            padding: 9px 12px;
+            border: 1px solid var(--erp-border);
+            border-radius: 9px;
+            font-family: inherit;
+            font-size: 13px;
+            background: var(--erp-surface-muted);
+            color: var(--erp-navy-800);
+        }
+        .field-group input:focus,
+        .field-group select:focus {
+            outline: none;
+            border-color: var(--erp-blue);
+            background: var(--erp-surface);
+        }
+        .verify-banner {
+            margin-top: 14px;
+            padding: 11px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            border: 1px solid var(--erp-border);
+            background: var(--erp-surface-muted);
+            color: var(--erp-slate-600);
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+        .verify-banner.success { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+        .verify-banner.error { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
+        .verified-student-card {
+            margin-top: 14px;
+            padding: 14px 16px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #eff6ff 0%, #ecfeff 100%);
+            border: 1px solid #bfdbfe;
+            display: none;
+        }
+        .verified-student-card.visible { display: block; }
+        .verified-meta-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .verified-meta-item span {
+            display: block;
+            font-size: 11px;
+            color: #475569;
+        }
+        .verified-meta-item strong {
+            font-size: 13.5px;
+            color: #0f172a;
+        }
+        .fee-tabs-bar {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+        .fee-tab-btn {
+            border: 1px solid var(--erp-border);
+            background: var(--erp-surface-muted);
+            color: var(--erp-slate-600);
+            padding: 8px 14px;
+            border-radius: 9px;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .fee-tab-btn.active {
+            background: var(--erp-blue);
+            color: #ffffff;
+            border-color: var(--erp-blue);
+        }
+        .fee-form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .locked-overlay-note {
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px dashed #cbd5e1;
+            background: var(--erp-surface-muted);
+            text-align: center;
+            color: var(--erp-slate-500);
+            font-size: 13px;
+        }
+        /* Receipt Modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(7, 12, 24, 0.6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1500;
+            padding: 20px;
+        }
+        .modal-backdrop.active { display: flex; }
+        .receipt-sheet {
+            background: #ffffff;
+            color: #0f172a;
+            width: 100%;
+            max-width: 640px;
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: 0 24px 48px rgba(15, 23, 42, 0.25);
+        }
+        .receipt-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 16px;
+            margin-bottom: 18px;
+        }
+        .receipt-logo-block {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .receipt-logo-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #0f172a, #2563eb);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        .receipt-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 18px;
+            background: #f8fafc;
+            padding: 14px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+        }
+        .receipt-kv span { display: block; font-size: 11px; color: #64748b; }
+        .receipt-kv strong { font-size: 13.5px; color: #0f172a; }
+        .receipt-totals {
+            border-top: 2px dashed #cbd5e1;
+            padding-top: 14px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .receipt-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        @media (max-width: 1050px) {
+            .fee-workspace-grid { grid-template-columns: 1fr; }
+            .verify-row { grid-template-columns: 1fr; }
+            .verified-meta-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media print {
+            body * { visibility: hidden !important; }
+            .receipt-sheet, .receipt-sheet * { visibility: visible !important; }
+            .receipt-sheet { position: fixed; left: 0; top: 0; width: 100%; box-shadow: none; }
+            .receipt-actions { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="dashboard" id="dashboardShell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- ============================================
+         PREMIUM DARK NAVY SIDEBAR
+         ============================================ -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+
+        <!-- Brand -->
+        <div class="sidebar-top">
+            <div class="logo">
+                <div class="logo-mark">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div class="logo-text-group">
+                    <span class="logo-title" id="sidebarSchoolName">AI-Based Real-Time Monitoring</span>
+                    <span class="logo-subtitle">of Training Centres</span>
+                </div>
+            </div>
+            <button type="button" id="sidebarToggle" class="sidebar-toggle" title="Collapse Sidebar" aria-label="Toggle Sidebar">
+                <i class="fa-solid fa-angles-left"></i>
+            </button>
+        </div>
+
+        <!-- Navigation -->
+        <nav>
+            <div class="nav-section-label">Core Management</div>
+            <ul>
+                <li>
+                    <a href="index.html" title="Executive Dashboard">
+                        <i class="fa-solid fa-gauge-high"></i>
+                        <span class="nav-label">Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="student.html" title="Student Directory &amp; Admissions">
+                        <i class="fa-solid fa-user-graduate"></i>
+                        <span class="nav-label">Students</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="fees.html" class="active" title="Fee Management &amp; Receipts">
+                        <i class="fa-solid fa-file-invoice-dollar"></i>
+                        <span class="nav-label">Fee Management</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="academics.html" title="Teachers, Classes &amp; Academics">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                        <span class="nav-label">Academics</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="nav-section-label">AI Attendance &amp; Monitoring</div>
+            <ul>
+                <li>
+                    <a href="attendance.html" title="AI Face Recognition Terminal">
+                        <i class="fa-solid fa-camera"></i>
+                        <span class="nav-label">Face Recognition</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="attendance-manage.html" title="Attendance Logs &amp; Overrides">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                        <span class="nav-label">Manage Attendance</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="infrastructure.html" title="Infrastructure &amp; Assets">
+                        <i class="fa-solid fa-building-shield"></i>
+                        <span class="nav-label">Infrastructure</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="live-monitoring.html" title="Live Centre Monitoring">
+                        <i class="fa-solid fa-tower-broadcast"></i>
+                        <span class="nav-label">Live Monitoring</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="nav-section-label">Analytics &amp; System</div>
+            <ul>
+                <li>
+                    <a href="reports.html" title="Reports &amp; Exports">
+                        <i class="fa-solid fa-chart-bar"></i>
+                        <span class="nav-label">Reports &amp; Analytics</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="notifications.html" title="Important Notifications">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="nav-label">Notifications</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="settings.html" title="Centre Settings &amp; Access Control">
+                        <i class="fa-solid fa-sliders"></i>
+                        <span class="nav-label">Settings &amp; RBAC</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Footer -->
+        <div class="sidebar-footer">
+            <div class="sidebar-ai-badge">
+                <span class="pulse-dot"></span>
+                <span class="nav-label">Centralized Data Active</span>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- ============================================
+         MAIN WORKSPACE
+         ============================================ -->
+    <main class="main-content">
+
+        <!-- ——— Topbar ——— -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Open Navigation">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="page-heading-group">
+                    <span class="breadcrumb-trail">
+                        <i class="fa-solid fa-house" style="font-size:10px;"></i>
+                        <span>/</span>
+                        AI Centre Monitor
+                        <span>/</span>
+                        Finance &amp; Billing
+                    </span>
+                    <h1>Fee Management &amp; Receipt Console</h1>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <!-- AI System Status -->
+                <div class="ai-status-pill" title="Finance &amp; Ledger Engine Active">
+                    <span class="pulse-dot"></span>
+                    <span id="aiTelemetryStatus">Billing Active</span>
+                </div>
+
+                <!-- Live Clock -->
+                <div class="live-clock" title="Local Date &amp; Time">
+                    <i class="fa-regular fa-clock" style="font-size:12px;"></i>
+                    <span id="liveClock">--:--:--</span>
+                </div>
+
+                <!-- Dark Mode Toggle -->
+                <button type="button" id="themeToggle" class="icon-btn" title="Toggle Theme" aria-label="Toggle Dark Mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                
+                <!-- Notifications Bell -->
+                <a href="notifications.html" class="icon-btn notif-btn" title="Notifications" aria-label="Notifications" style="text-decoration:none;">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notif-badge" id="topbarNotifBadge">0</span>
+                </a>
+
+                <!-- User Profile Dropdown -->
+                <div class="user-menu-wrapper">
+                    <button type="button" id="userMenuBtn" class="user-profile-btn" aria-expanded="false" aria-haspopup="true">
+                        <span class="user-avatar" id="topbarUserAvatar">AD</span>
+                        <span class="user-name-label" id="topbarUserRoleLabel">Admin</span>
+                        <i class="fa-solid fa-chevron-down chevron-icon"></i>
+                    </button>
+                    <div id="userMenuDropdown" class="user-dropdown" hidden role="menu">
+                        <div class="user-dropdown-header">
+                            <strong id="dropdownUserName">System Administrator</strong>
+                            <span id="dropdownUserRole">Access Role: Admin</span>
+                        </div>
+                        <a href="student.html"><i class="fa-solid fa-user-graduate"></i> Student Management</a>
+                        <a href="fees.html"><i class="fa-solid fa-file-invoice-dollar"></i> Fee Management</a>
+                        <a href="attendance.html"><i class="fa-solid fa-camera"></i> Face Recognition</a>
+                        <a href="academics.html"><i class="fa-solid fa-chalkboard-user"></i> Academics</a>
+                        <a href="settings.html"><i class="fa-solid fa-sliders"></i> Settings &amp; RBAC</a>
+                        <div class="dropdown-divider"></div>
+                        <a href="login.html" class="dropdown-logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Sign Out</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Fee KPI Cards -->
+        <section class="stats">
+            <div class="stat-card">
+                <div class="stat-card-top">
+                    <div class="stat-info">
+                        <p>Total Assigned Fees</p>
+                        <h2 id="feeKpiAssigned">₹0</h2>
+                    </div>
+                    <div class="stat-icon blue"><i class="fa-solid fa-file-invoice"></i></div>
+                </div>
+                <div class="stat-meta" id="feeKpiAccountsMeta">0 student accounts configured</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-top">
+                    <div class="stat-info">
+                        <p>Total Fee Collection</p>
+                        <h2 id="feeKpiCollected" style="color:#059669;">₹0</h2>
+                    </div>
+                    <div class="stat-icon green"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+                </div>
+                <div class="stat-meta" id="feeKpiRateMeta">0% collection efficiency</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-top">
+                    <div class="stat-info">
+                        <p>Pending Fees</p>
+                        <h2 id="feeKpiPending" style="color:#d97706;">₹0</h2>
+                    </div>
+                    <div class="stat-icon orange"><i class="fa-solid fa-clock"></i></div>
+                </div>
+                <div class="stat-meta" id="feeKpiDuesMeta">0 students with balance</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-top">
+                    <div class="stat-info">
+                        <p>Transactions</p>
+                        <h2 id="feeKpiTxnCount">0</h2>
+                    </div>
+                    <div class="stat-icon purple"><i class="fa-solid fa-receipt"></i></div>
+                </div>
+                <div class="stat-meta">Verified payment receipts</div>
+            </div>
+        </section>
+
+        <!-- Manual Student Fee Entry & Payment Form -->
+        <section class="panel" style="margin-bottom: 24px;">
+            <div class="panel-heading">
+                <div>
+                    <h3><i class="fa-solid fa-file-invoice-dollar" style="color:var(--erp-blue);"></i> Manual Student Fee Entry &amp; Collection</h3>
+                    <span class="panel-subtitle">Record and update fee structures, capture payments, and automatically calculate pending balances directly in MongoDB.</span>
+                </div>
+                <div style="display:flex; gap:8px;">
+                    <button type="button" id="resetManualFeeBtn" class="btn btn-outline btn-sm">
+                        <i class="fa-solid fa-rotate-left"></i> Reset Form
+                    </button>
+                </div>
+            </div>
+
+            <div class="fee-workspace-grid" style="grid-template-columns: 1.25fr 0.95fr; gap: 24px; align-items: start;">
+                <!-- Left: Fee Entry Form -->
+                <form id="manualFeeForm">
+                    <div class="fee-form-grid" style="grid-template-columns: 1fr 1fr; gap: 14px;">
+                        <div class="field-group" style="grid-column: 1 / -1;">
+                            <label for="manualFeeStudent">Select Student *</label>
+                            <select id="manualFeeStudent" required>
+                                <option value="">-- Choose Registered Student --</option>
+                            </select>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="manualFeeCategory">Fee Type / Category *</label>
+                            <select id="manualFeeCategory" required>
+                                <option value="Tuition Fee">Tuition Fee</option>
+                                <option value="Admission Fee">Admission Fee</option>
+                                <option value="Annual Training Fee">Annual Training Fee</option>
+                                <option value="Examination Fee">Examination Fee</option>
+                                <option value="Lab &amp; Practical Fee">Lab &amp; Practical Fee</option>
+                                <option value="Certification Fee">Certification Fee</option>
+                                <option value="Transport Fee">Transport Fee</option>
+                                <option value="Other Fee">Other Fee</option>
+                            </select>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="manualFeeYear">Academic Year *</label>
+                            <input type="text" id="manualFeeYear" value="2026-2027" required placeholder="e.g. 2026-2027">
+                        </div>
+
+                        <div class="field-group">
+                            <label for="manualFeeTotal">Total Fee Amount (₹) *</label>
+                            <input type="number" id="manualFeeTotal" min="0" step="1" placeholder="Enter total fee" required>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="manualFeePaid">Paid Amount (₹) *</label>
+                            <input type="number" id="manualFeePaid" min="0" step="1" placeholder="Enter amount paid" required>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="manualFeePending">Pending Amount (₹) <small style="color:var(--erp-slate-500); font-weight:normal;">(Auto-calculated)</small></label>
+                            <input type="text" id="manualFeePending" readonly placeholder="₹0" style="font-weight:700; color:#d97706; background:var(--erp-surface-muted, #f8fafc); cursor:default;">
+                        </div>
+
+                        <div class="field-group">
+                            <label for="manualFeeDate">Payment Date *</label>
+                            <input type="date" id="manualFeeDate" required>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="manualFeeMethod">Payment Method *</label>
+                            <select id="manualFeeMethod" required>
+                                <option value="UPI">UPI / QR Code</option>
+                                <option value="Cash">Cash</option>
+                                <option value="Card">Debit / Credit Card</option>
+                                <option value="Bank Transfer">Bank Transfer / NEFT</option>
+                                <option value="Cheque">Cheque</option>
+                            </select>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="manualFeeDueDate">Fee Due Date</label>
+                            <input type="date" id="manualFeeDueDate">
+                        </div>
+
+                        <div class="field-group" style="grid-column: 1 / -1;">
+                            <label for="manualFeeRemarks">Remarks / Notes</label>
+                            <input type="text" id="manualFeeRemarks" placeholder="e.g. First semester installment, lab fee, or receipt remarks">
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 18px; display: flex; justify-content: flex-end; gap: 10px;">
+                        <button type="submit" id="saveManualFeeBtn" class="btn btn-primary" style="padding: 10px 20px;">
+                            <i class="fa-solid fa-floppy-disk"></i> Save Fee Details to Database
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Right: Selected Student Fee Summary Preview Card -->
+                <div class="verify-gate-card" id="studentFeePreviewCard" style="margin-top: 0;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--erp-border); padding-bottom:12px; margin-bottom:12px;">
+                        <div>
+                            <strong id="previewStudentName" style="font-size:15px; color:var(--erp-navy-800);">No Student Selected</strong>
+                            <div id="previewStudentId" style="font-size:12px; color:var(--erp-slate-500);">-</div>
+                        </div>
+                        <span class="badge badge-absent" id="previewFeeStatusBadge">Pending</span>
+                    </div>
+
+                    <div class="verified-meta-grid" style="grid-template-columns: 1fr 1fr; gap: 12px;">
+                        <div class="verified-meta-item">
+                            <span>Class / Programme</span>
+                            <strong id="previewClassSec">-</strong>
+                        </div>
+                        <div class="verified-meta-item">
+                            <span>Roll Number</span>
+                            <strong id="previewRoll">-</strong>
+                        </div>
+                        <div class="verified-meta-item">
+                            <span>Total Assigned Fee</span>
+                            <strong id="previewTotalFee">₹0</strong>
+                        </div>
+                        <div class="verified-meta-item">
+                            <span>Previously Paid</span>
+                            <strong id="previewPreviouslyPaid" style="color:#059669;">₹0</strong>
+                        </div>
+                        <div class="verified-meta-item">
+                            <span>Current Pending Balance</span>
+                            <strong id="previewPendingFee" style="color:#b91c1c;">₹0</strong>
+                        </div>
+                        <div class="verified-meta-item">
+                            <span>Total Transactions</span>
+                            <strong id="previewTxnCount">0</strong>
+                        </div>
+                    </div>
+
+                    <div id="previewHelpNote" style="margin-top:14px; padding:10px 12px; background:var(--erp-surface-muted, #f8fafc); border-radius:8px; border:1px solid var(--erp-border); font-size:12px; color:var(--erp-slate-600); line-height:1.5;">
+                        <i class="fa-solid fa-circle-info" style="color:var(--erp-blue);"></i> Select a registered student to load their current fee balance or assign a new fee structure.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Payment History & Comprehensive Fee Reports -->
+        <section class="panel">
+            <div class="panel-heading">
+                <div>
+                    <h3><i class="fa-solid fa-table-list"></i> Fee Ledger &amp; Financial Reports</h3>
+                    <span class="panel-subtitle">Search transactions, audit student &amp; class balances, and export CSV reports.</span>
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button type="button" id="exportFeeCsvBtn" class="btn btn-outline btn-sm">
+                        <i class="fa-solid fa-file-csv"></i> Export CSV
+                    </button>
+                </div>
+            </div>
+
+            <div class="fee-tabs-bar" id="feeReportTabs">
+                <button type="button" class="fee-tab-btn active" data-report="history">Payment History</button>
+                <button type="button" class="fee-tab-btn" data-report="student">Student-wise Report</button>
+                <button type="button" class="fee-tab-btn" data-report="class">Class-wise Report</button>
+                <button type="button" class="fee-tab-btn" data-report="monthly">Monthly Collection</button>
+                <button type="button" class="fee-tab-btn" data-report="outstanding">Outstanding Dues</button>
+            </div>
+
+            <div class="student-filter-controls" style="margin-bottom:14px; display:flex; gap:10px; flex-wrap:wrap;">
+                <input type="search" id="feeSearchInput" placeholder="Search Student ID, Name, Transaction ID, Receipt..." style="flex:1; min-width:220px; padding:9px 12px; border:1px solid var(--erp-border); border-radius:9px;">
+                <select id="feeFilterCategory" style="padding:9px 12px; border:1px solid var(--erp-border); border-radius:9px;">
+                    <option value="">All Categories</option>
+                    <option value="Monthly Fee">Monthly Fee</option>
+                    <option value="Annual Fee">Annual Fee</option>
+                    <option value="Admission Fee">Admission Fee</option>
+                    <option value="Examination Fee">Examination Fee</option>
+                    <option value="Transport Fee">Transport Fee</option>
+                    <option value="Other Fee">Other Fee</option>
+                </select>
+                <select id="feeFilterMethod" style="padding:9px 12px; border:1px solid var(--erp-border); border-radius:9px;">
+                    <option value="">All Payment Methods</option>
+                    <option value="UPI">UPI</option>
+                    <option value="Cash">Cash</option>
+                    <option value="Card">Card</option>
+                    <option value="Bank Transfer">Bank Transfer</option>
+                    <option value="Cheque">Cheque</option>
+                </select>
+                <input type="month" id="feeFilterMonth" style="padding:8px 12px; border:1px solid var(--erp-border); border-radius:9px;">
+            </div>
+
+            <div style="overflow-x:auto;">
+                <table>
+                    <thead id="feeReportHead"></thead>
+                    <tbody id="feeReportBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer>
+            AI Training Centre Monitor · Centralized Training Fee Management &amp; Receipt Engine
+        </footer>
+    </main>
+</div>
+
+<!-- Printable Fee Receipt Modal -->
+<div class="modal-backdrop" id="receiptModal">
+    <div class="receipt-sheet">
+        <div class="receipt-header">
+            <div class="receipt-logo-block">
+                <div class="receipt-logo-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                <div>
+                    <h2 id="recSchoolName" style="margin:0; font-size:18px;">AI-Based Real-Time Monitoring of Training Centres</h2>
+                    <p id="recSchoolMeta" style="margin:2px 0 0; font-size:12px; color:#64748b;">Official Training &amp; Assessment Fee Receipt</p>
+                </div>
+            </div>
+            <div style="text-align:right;">
+                <span class="badge badge-present">PAID RECEIPT</span>
+                <div style="font-size:12px; color:#64748b; margin-top:4px;" id="recDateLabel">-</div>
+            </div>
+        </div>
+
+        <div class="receipt-grid">
+            <div class="receipt-kv"><span>Student Name</span><strong id="recStudentName">-</strong></div>
+            <div class="receipt-kv"><span>Student ID</span><strong id="recStudentId">-</strong></div>
+            <div class="receipt-kv"><span>Class &amp; Section</span><strong id="recClassSection">-</strong></div>
+            <div class="receipt-kv"><span>Transaction ID</span><strong id="recTxnId">-</strong></div>
+            <div class="receipt-kv"><span>Receipt Number</span><strong id="recReceiptNo">-</strong></div>
+            <div class="receipt-kv"><span>Payment Method</span><strong id="recMethod">-</strong></div>
+            <div class="receipt-kv"><span>Fee Category</span><strong id="recCategory">-</strong></div>
+            <div class="receipt-kv"><span>Payment Date</span><strong id="recPayDate">-</strong></div>
+        </div>
+
+        <div class="receipt-totals">
+            <div class="receipt-kv"><span>Total Assigned Fee</span><strong id="recTotalFee">₹0</strong></div>
+            <div class="receipt-kv"><span>Paid Amount (This Receipt)</span><strong id="recPaidAmount" style="color:#059669; font-size:16px;">₹0</strong></div>
+            <div class="receipt-kv"><span>Remaining Balance</span><strong id="recRemaining" style="color:#d97706;">₹0</strong></div>
+        </div>
+
+        <div class="receipt-actions">
+            <button type="button" class="btn btn-outline" id="closeReceiptBtn">Close</button>
+            <button type="button" class="btn btn-primary" onclick="window.print()">
+                <i class="fa-solid fa-print"></i> Print / Save PDF Receipt
+            </button>
+        </div>
+    </div>
+</div>
+
+<script src="fees.js"></script>
+</body>
+</html>

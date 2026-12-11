@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Real-Time Biometric Face Attendance | AI Training Centre Monitor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;0,14..32,800;0,14..32,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css?v=3.8">
+    <link rel="stylesheet" href="erp-theme.css?v=3.8">
+    <link rel="stylesheet" href="erp-futuristic.css?v=3.8">
+    <link rel="stylesheet" href="attendance.css?v=3.8">
+    <script src="erp-core.js?v=20261129n"></script>
+    <script src="erp-3d-effects.js?v=3.8"></script>
+</head>
+
+<body>
+
+<div class="dashboard" id="dashboardShell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- ============================================
+         PREMIUM DARK NAVY SIDEBAR
+         ============================================ -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+
+        <!-- Brand -->
+        <div class="sidebar-top">
+            <div class="logo">
+                <div class="logo-mark">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div class="logo-text-group">
+                    <span class="logo-title" id="sidebarSchoolName">AI-Based Real-Time Monitoring</span>
+                    <span class="logo-subtitle">of Training Centres</span>
+                </div>
+            </div>
+            <button type="button" id="sidebarToggle" class="sidebar-toggle" title="Collapse Sidebar" aria-label="Toggle Sidebar">
+                <i class="fa-solid fa-angles-left"></i>
+            </button>
+        </div>
+
+        <!-- Navigation -->
+        <nav>
+            <div class="nav-section-label">Core Management</div>
+            <ul>
+                <li>
+                    <a href="index.html" title="Executive Dashboard">
+                        <i class="fa-solid fa-gauge-high"></i>
+                        <span class="nav-label">Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="student.html" title="Student Directory &amp; Admissions">
+                        <i class="fa-solid fa-user-graduate"></i>
+                        <span class="nav-label">Students</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="fees.html" title="Fee Management &amp; Receipts">
+                        <i class="fa-solid fa-file-invoice-dollar"></i>
+                        <span class="nav-label">Fee Management</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="academics.html" title="Teachers, Classes &amp; Academics">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                        <span class="nav-label">Academics</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="nav-section-label">AI Attendance &amp; Monitoring</div>
+            <ul>
+                <li>
+                    <a href="attendance.html" class="active" title="AI Face Recognition Terminal">
+                        <i class="fa-solid fa-camera"></i>
+                        <span class="nav-label">Face Recognition</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="attendance-manage.html" title="Attendance Logs &amp; Overrides">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                        <span class="nav-label">Manage Attendance</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="infrastructure.html" title="Infrastructure &amp; Assets">
+                        <i class="fa-solid fa-building-shield"></i>
+                        <span class="nav-label">Infrastructure</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="live-monitoring.html" title="Live Centre Monitoring">
+                        <i class="fa-solid fa-tower-broadcast"></i>
+                        <span class="nav-label">Live Monitoring</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="nav-section-label">Analytics &amp; System</div>
+            <ul>
+                <li>
+                    <a href="reports.html" title="Reports &amp; Exports">
+                        <i class="fa-solid fa-chart-bar"></i>
+                        <span class="nav-label">Reports &amp; Analytics</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="notifications.html" title="Important Notifications">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="nav-label">Notifications</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="settings.html" title="Centre Settings &amp; Access Control">
+                        <i class="fa-solid fa-sliders"></i>
+                        <span class="nav-label">Settings &amp; RBAC</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Footer -->
+        <div class="sidebar-footer">
+            <div class="sidebar-ai-badge">
+                <span class="pulse-dot"></span>
+                <span class="nav-label">Centralized Data Active</span>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- ============================================
+         MAIN WORKSPACE
+         ============================================ -->
+    <main class="main-content">
+
+        <!-- ——— Topbar ——— -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Open Navigation">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="page-heading-group">
+                    <span class="breadcrumb-trail">
+                        <i class="fa-solid fa-house" style="font-size:10px;"></i>
+                        <span>/</span>
+                        AI Centre Monitor
+                        <span>/</span>
+                        AI Attendance &amp; Monitoring
+                    </span>
+                    <h1>AI Face Recognition Terminal</h1>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <!-- AI System Status -->
+                <div class="ai-status-pill" title="Biometric Engine Active">
+                    <span class="pulse-dot"></span>
+                    <span id="aiTelemetryStatus">Face Engine Ready</span>
+                </div>
+
+                <!-- Live Clock -->
+                <div class="live-clock" title="Local Date &amp; Time">
+                    <i class="fa-regular fa-clock" style="font-size:12px;"></i>
+                    <span id="liveClock">--:--:--</span>
+                </div>
+
+                <!-- Dark Mode Toggle -->
+                <button type="button" id="themeToggle" class="icon-btn" title="Toggle Theme" aria-label="Toggle Dark Mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                
+                <!-- Notifications Bell -->
+                <a href="notifications.html" class="icon-btn notif-btn" title="Notifications" aria-label="Notifications" style="text-decoration:none;">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notif-badge" id="topbarNotifBadge">0</span>
+                </a>
+
+                <!-- User Profile Dropdown -->
+                <div class="user-menu-wrapper">
+                    <button type="button" id="userMenuBtn" class="user-profile-btn" aria-expanded="false" aria-haspopup="true">
+                        <span class="user-avatar" id="topbarUserAvatar">AD</span>
+                        <span class="user-name-label" id="topbarUserRoleLabel">Admin</span>
+                        <i class="fa-solid fa-chevron-down chevron-icon"></i>
+                    </button>
+                    <div id="userMenuDropdown" class="user-dropdown" hidden role="menu">
+                        <div class="user-dropdown-header">
+                            <strong id="dropdownUserName">System Administrator</strong>
+                            <span id="dropdownUserRole">Access Role: Admin</span>
+                        </div>
+                        <a href="student.html"><i class="fa-solid fa-user-graduate"></i> Student Management</a>
+                        <a href="fees.html"><i class="fa-solid fa-file-invoice-dollar"></i> Fee Management</a>
+                        <a href="attendance.html"><i class="fa-solid fa-camera"></i> Face Recognition</a>
+                        <a href="academics.html"><i class="fa-solid fa-chalkboard-user"></i> Academics</a>
+                        <a href="settings.html"><i class="fa-solid fa-sliders"></i> Settings &amp; RBAC</a>
+                        <div class="dropdown-divider"></div>
+                        <a href="login.html" class="dropdown-logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Sign Out</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="attendance-page-content">
+            <div class="attendance-container">
+
+                <div class="header-section">
+                    <div class="badge-pill">
+                        <span class="pulse-dot"></span>
+                        <span>AI Biometric Terminal</span>
+                    </div>
+                    <h1>AI College Lab Face Attendance</h1>
+                    <h2>Automated Biometric Face Recognition &amp; Lab Access System</h2>
+                </div>
+
+                <!-- Camera Box -->
+                <div class="camera-box holo-camera-box" id="cameraBox">
+                    <video id="video" autoplay muted playsinline></video>
+                    <canvas id="faceOverlay"></canvas>
+                    <div class="holo-hud-brackets" aria-hidden="true"></div>
+                    <div class="holo-hud-brackets-tr-bl" aria-hidden="true"></div>
+                    <div class="holo-scan-laser" aria-hidden="true"></div>
+                    <div id="recognitionStateBadge" class="camera-state-badge state-idle" aria-live="polite">
+                        <span class="state-dot"></span>
+                        <span id="recognitionStateText">Camera Off</span>
+                    </div>
+                    <p id="cameraMessage">Camera is not started. Click 'Start Camera' below.</p>
+                </div>
+
+                <div class="buttons">
+                    <button type="button" id="startCamera"><i class="fa-solid fa-play"></i> Start Camera</button>
+                    <button type="button" id="stopCamera" disabled><i class="fa-solid fa-stop"></i> Stop Camera</button>
+                    <select id="attendanceSession" class="terminal-session-select" title="Active Attendance Session" aria-label="Attendance Session">
+                        <option value="Regular Session" selected>Regular Session</option>
+                        <option value="Morning Session">Morning Session</option>
+                        <option value="Afternoon Session">Afternoon Session</option>
+                        <option value="Lab Session">Lab Session</option>
+                    </select>
+                    <button type="button" id="toggleManualFallbackBtn" class="btn-manual-fallback" title="Mark Manual Attendance Fallback">
+                        <i class="fa-solid fa-clipboard-check"></i> Manual Fallback
+                    </button>
+                </div>
+
+                <!-- Real-Time Student Information -->
+                <div class="student-info">
+                    <div class="info-cell">
+                        <span class="info-label">Student ID</span>
+                        <span id="studentId" class="info-val">---</span>
+                    </div>
+                    <div class="info-cell">
+                        <span class="info-label">Student Name</span>
+                        <span id="studentName" class="info-val">---</span>
+                    </div>
+                    <div class="info-cell">
+                        <span class="info-label">Department / Branch</span>
+                        <span id="studentDept" class="info-val">---</span>
+                    </div>
+                    <div class="info-cell">
+                        <span class="info-label">Year / Semester &amp; Roll</span>
+                        <span id="studentSem" class="info-val">---</span>
+                    </div>
+                    <div class="info-cell">
+                        <span class="info-label">Lab Centre</span>
+                        <span id="studentCentre" class="info-val">---</span>
+                    </div>
+                    <div class="info-cell">
+                        <span class="info-label">Attendance Status</span>
+                        <span id="status" class="info-val status-val">Not Marked</span>
+                    </div>
+                </div>
+
+                <!-- Manual Attendance Fallback Panel -->
+                <div id="manualFallbackPanel" class="manual-fallback-panel" style="display:none;">
+                    <div class="manual-fallback-header">
+                        <div>
+                            <h4><i class="fa-solid fa-user-check"></i> Manual Attendance Fallback</h4>
+                            <p>Record verified attendance manually for an enrolled student when recognition fails or camera is unavailable.</p>
+                        </div>
+                        <a href="attendance-manage.html" class="reg-add-student-link">
+                            <i class="fa-solid fa-table-list"></i> Manage Logs
+                        </a>
+                    </div>
+                    <div class="manual-fallback-grid">
+                        <div class="reg-field">
+                            <label for="manualFallbackStudent">Enrolled Student *</label>
+                            <select id="manualFallbackStudent">
+                                <option value="">-- Select Registered Student --</option>
+                            </select>
+                        </div>
+                        <div class="reg-field">
+                            <label for="manualFallbackStatus">Attendance Status *</label>
+                            <select id="manualFallbackStatus">
+                                <option value="Present" selected>Present</option>
+                                <option value="Late">Late</option>
+                            </select>
+                        </div>
+                        <div class="reg-field">
+                            <label for="manualFallbackNotes">Reason / Notes</label>
+                            <input type="text" id="manualFallbackNotes" placeholder="e.g. Low light fallback">
+                        </div>
+                    </div>
+                    <div class="manual-fallback-actions">
+                        <span id="manualFallbackMsg" class="manual-fallback-msg"></span>
+                        <button type="button" id="submitManualFallbackBtn" class="btn-manual-submit">
+                            <i class="fa-solid fa-check-double"></i> Mark Manual Attendance
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Face Registration Section -->
+                <div class="face-registration">
+                    <div class="reg-header-row">
+                        <div>
+                            <h3><i class="fa-solid fa-id-card"></i> Register Student Face (College Lab)</h3>
+                            <p class="reg-subtitle">Enter or select an enrolled student's ID. Their college department, programme, and semester will automatically load.</p>
+                        </div>
+                        <a href="student.html" class="reg-add-student-link">
+                            <i class="fa-solid fa-user-plus"></i> Enrol / Manage Students
+                        </a>
+                    </div>
+                    
+                    <div class="reg-grid">
+                        <!-- Select Enrolled Student with quick datalist autocomplete -->
+                        <div class="reg-field">
+                            <label>Select Enrolled Student *</label>
+                            <input
+                                list="enrolledStudentsList"
+                                type="text"
+                                id="registerStudentId"
+                                placeholder="Choose or search student name *"
+                                autocomplete="off"
+                            >
+                            <datalist id="enrolledStudentsList"></datalist>
+                        </div>
+
+                        <div class="reg-field">
+                            <label>Student Full Name *</label>
+                            <input
+                                type="text"
+                                id="registerStudentName"
+                                placeholder="Full Name (auto-fills)"
+                            >
+                        </div>
+
+                        <div class="reg-field">
+                            <label>Programme / Degree</label>
+                            <input
+                                type="text"
+                                id="registerStudentCourse"
+                                placeholder="e.g. B.Tech - Computer Science"
+                            >
+                        </div>
+
+                        <div class="reg-field">
+                            <label>Department / Branch *</label>
+                            <input
+                                type="text"
+                                id="registerStudentClass"
+                                placeholder="e.g. CSE / AI-ML / IT *"
+                            >
+                        </div>
+
+                        <div class="reg-field">
+                            <label>Year / Semester *</label>
+                            <input
+                                type="text"
+                                id="registerStudentSection"
+                                placeholder="e.g. 1st Year - Sem 1 *"
+                            >
+                        </div>
+
+                        <div class="reg-field">
+                            <label>Register / Roll Number</label>
+                            <input
+                                type="text"
+                                id="registerStudentRollNo"
+                                placeholder="e.g. 23CSE045"
+                            >
+                        </div>
+
+                        <div class="reg-field full-field">
+                            <label>Lab / Campus Centre *</label>
+                            <select id="registerCentreId">
+                                <option value="C001" selected>Centre 01 – Downtown AI Tech Lab</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Verified Student Quick Preview Card -->
+                    <div id="studentVerifyCard" class="student-verify-card" style="display:none;">
+                        <div class="verify-avatar" id="verifyCardAvatar">ST</div>
+                        <div class="verify-details">
+                            <div class="verify-name-row">
+                                <strong id="verifyCardName">Student Name</strong>
+                                <span id="verifyCardId" class="verify-id-pill">STU101</span>
+                            </div>
+                            <p id="verifyCardDept">Department &amp; Programme</p>
+                            <p id="verifyCardSem" style="font-size:12px;color:var(--text-muted);">Year / Semester · Roll Number</p>
+                        </div>
+                        <div id="verifyCardBadge" class="verify-status-badge">Ready</div>
+                    </div>
+
+                    <div class="reg-actions">
+                        <label style="display:flex; align-items:center; gap:8px; font-size:12.5px; color:#334155; cursor:pointer; width:100%;">
+                            <input type="checkbox" id="faceConsentCheckbox" style="width:16px; height:16px;" checked>
+                            <span>I confirm student biometric consent for capturing facial recognition template linked to Student ID.</span>
+                        </label>
+                        <button type="button" id="verifyStudentBtn" class="btn-verify-student">
+                            <i class="fa-solid fa-shield-halved"></i> Verify Details
+                        </button>
+                        <button type="button" id="registerFace">
+                            <i class="fa-solid fa-camera"></i> Capture &amp; Register Face
+                        </button>
+                    </div>
+
+                    <p id="recognitionMessage" class="verify-status-box">Select an enrolled student to verify details and capture Face ID.</p>
+                </div>
+
+                <div class="section-title-row">
+                    <h3><i class="fa-solid fa-clock-rotate-left"></i> Live Lab Attendance Activity Records</h3>
+                    <span class="record-count" id="attendanceRecordCount">0 records today</span>
+                </div>
+
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Student ID</th>
+                                <th>Student Name</th>
+                                <th>Department &amp; Programme</th>
+                                <th>Year / Semester &amp; Roll Number</th>
+                                <th>Lab Centre</th>
+                                <th>Date &amp; Time</th>
+                                <th>Attendance Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendanceTable"></tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+
+        <footer style="text-align:center;color:var(--text-muted);padding:24px;font-size:12px;">
+            AI Training Centre Monitor &nbsp;·&nbsp; AI Face Recognition Terminal &nbsp;·&nbsp; Centralized Biometric Engine
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- Face API Library & Attendance Script -->
+<script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+<script src="attendance.js?v=3.7"></script>
+
+</body>
+</html>
